@@ -107,6 +107,18 @@ test("standalone HTML comments are dropped", () => {
   assert.equal(html, "<p>Teks</p>\n");
 });
 
+test("central site links resolve through the gearx link scheme", () => {
+  const html = renderMarkdown("[repo](gearx://github)", true, "en");
+  assert.equal(
+    html,
+    '<p><a href="https://github.com/gearx-lang/gearx">repo</a></p>\n'
+  );
+  assert.equal(
+    renderMarkdown("[missing](gearx://missing)", true, "en"),
+    '<p><a href="#">missing</a></p>\n'
+  );
+});
+
 test("warning callouts become styled callouts with a localized production warning", () => {
   const html = renderMarkdown("> [!WARNING]\n> **Early software.** Do not use in production.", true, "en");
   assert.match(html, /<blockquote class="warning-callout" data-footer="Do not use in production">/);

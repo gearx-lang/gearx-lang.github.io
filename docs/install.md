@@ -12,7 +12,7 @@ Compiler Gear-X bernama `rotor`. Compiler ini menerjemahkan kode sumber `.gex` m
 > [!WARNING]
 > **Catatan jujur:** Pengembangan dan build saat ini masih difokuskan untuk Linux `x86_64` terlebih dahulu karena Gear-X masih eksperimental. Platform dan arsitektur lain, termasuk Windows (dengan atau tanpa WSL2), belum teruji atau terjamin dan bisa rusak tanpa pemberitahuan.
 
-[!HELP] Menemukan masalah? [Bantu kami di GitHub](https://github.com).
+[!HELP] Menemukan masalah? [Bantu kami di GitHub](gearx://github).
 
 ## 2. Membangun `rotor` dari Source
 

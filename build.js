@@ -11,6 +11,7 @@
 const fs = require("fs");
 const path = require("path");
 const MarkdownIt = require("markdown-it");
+const SITE_LINKS = require("./site-links");
 
 const ROOT_DIR = __dirname;
 const DOCS_DIR = path.join(ROOT_DIR, "docs");
@@ -91,6 +92,11 @@ function sanitizeHumanMarkdown(md) {
 
 function rewriteHref(href, isInsideDocsDir, lang) {
   if (!href) return "#";
+  const siteLinkMatch = String(href).match(/^gearx:\/\/([a-z0-9_-]+)\/?$/i);
+  if (siteLinkMatch) {
+    const key = siteLinkMatch[1].toLowerCase();
+    return SITE_LINKS[key] || "#";
+  }
   if (/^(https?:|mailto:|#)/i.test(href)) return href;
 
   const hashIdx = href.indexOf("#");
@@ -118,7 +124,9 @@ markdown.validateLink = (url) => {
   const compact = String(url).trim().replace(/[\u0000-\u0020]+/g, "").toLowerCase();
   if (/^(?:javascript|vbscript|file|data):/.test(compact)) return false;
   const scheme = compact.match(/^([a-z][a-z0-9+.-]*):/);
-  if (scheme) return scheme[1] === "http" || scheme[1] === "https" || scheme[1] === "mailto";
+  if (scheme) {
+    return scheme[1] === "http" || scheme[1] === "https" || scheme[1] === "mailto" || scheme[1] === "gearx";
+  }
   return true;
 };
 
@@ -914,12 +922,12 @@ function buildAll() {
 
     // 4. Write /support<suffix>.html as the support-links page.
     const supportChannels = [
-      { key: "github", label: "GitHub", href: "https://github.com/" },
-      { key: "patreon", label: "Patreon", href: "" },
-      { key: "kofi", label: "Ko-fi", href: "" },
-      { key: "trakteer", label: "Trakteer", href: "" },
-      { key: "btc", label: "BTC", href: "" }
-    ];
+      { key: "github", label: "GitHub" },
+      { key: "patreon", label: "Patreon" },
+      { key: "kofi", label: "Ko-fi" },
+      { key: "trakteer", label: "Trakteer" },
+      { key: "btc", label: "BTC" }
+    ].map((channel) => ({ ...channel, href: SITE_LINKS[channel.key] || "" }));
     const supportPage =
       lang === "id"
         ? {

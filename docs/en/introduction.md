@@ -3,7 +3,7 @@
 > [!WARNING]
 > **Gear-X is early pre-alpha software.** The language, compiler (`rotor`), and standard library will change a lot, with no backward compatibility before 1.0. Ownership and memory checks still have known gaps, cryptography and TLS are unaudited, and security hardening and performance are not yet mature. Do not use Gear-X in production or for security-critical systems yet.
 
-[!HELP] Find an issue? [Help us on GitHub](https://github.com).
+[!HELP] Find an issue? [Help us on GitHub](gearx://github).
 
 **Gear-X is a general-purpose systems programming language designed to be auditable.** There is no hidden allocator: the cost, failure, allocation, and behavior of a program must be readable from the source and listable by tools.
 

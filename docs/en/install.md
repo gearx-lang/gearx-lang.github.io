@@ -12,7 +12,7 @@ The Gear-X compiler is called `rotor`. It translates `.gex` source code into C11
 > [!WARNING]
 > **Honest note:** Development and builds currently focus on Linux `x86_64` first because Gear-X is still experimental. Other platforms and architectures, including Windows (with or without WSL2), are not yet tested or guaranteed and may break without notice.
 
-[!HELP] Find an issue? [Help us on GitHub](https://github.com).
+[!HELP] Find an issue? [Help us on GitHub](gearx://github).
 
 ## 2. Building `rotor` from Source
 

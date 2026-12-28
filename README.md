@@ -28,6 +28,7 @@ The site is built with JavaScript on both sides:
 - `assets/` — stylesheets, logos, scripts, and example data.
 - `content/` — developer log entries and related source content.
 - `build.js` — static site generator.
+- `site-links.js` — single source for external links such as GitHub.
 - `server.js` — local preview server.
 - `tests/` — parser, highlighter, feed, and browser checks.
 - `.github/workflows/` — continuous integration configuration.

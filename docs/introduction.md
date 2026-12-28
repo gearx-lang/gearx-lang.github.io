@@ -3,7 +3,7 @@
 > [!WARNING]
 > **Gear-X masih dalam tahap pra-alpha awal (early pre-alpha).** Bahasa, compiler (`rotor`), dan standard library akan banyak berubah, tanpa jaminan kompatibilitas mundur sebelum 1.0. Pemeriksaan kepemilikan dan memori masih memiliki celah yang diketahui, kriptografi dan TLS belum diaudit, serta pengerasan keamanan dan performa belum matang. Jangan gunakan Gear-X di produksi atau untuk sistem yang kritis terhadap keamanan untuk saat ini.
 
-[!HELP] Menemukan masalah? [Bantu kami di GitHub](https://github.com).
+[!HELP] Menemukan masalah? [Bantu kami di GitHub](gearx://github).
 
 **Gear-X adalah bahasa pemrograman sistem serba guna yang dirancang untuk bisa diaudit.** Tidak ada allocator tersembunyi: biaya, kegagalan, alokasi, dan perilaku program harus bisa dibaca dari kode sumber dan didaftar oleh alat.
 
