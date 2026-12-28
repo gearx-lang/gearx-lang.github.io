@@ -64,52 +64,52 @@ out = "build"
   arti program tidak bergantung pada mode build berlaku untuk flag optimasi dan debug biasa: `-O0`, `-O1`, `-O2`, `-O3`, `-Os`, dan `-g`. Flag lain bisa
   mengubah arti program (misalnya `-ffast-math` atau `-D`). Rotor tidak menolak flag mana pun, tetapi memberi peringatan untuk
   flag di tabel di bawah.
-- **Peringatan `cflags`.** Tepat sebelum memanggil compiler C, yaitu hanya untuk program tanpa error, rotor membaca token `cflags` (pemecahan
+- **Peringatan `cflags`.** Tepat sebelum memanggil compiler sistem, yaitu hanya untuk program tanpa error, rotor membaca token `cflags` (pemecahan
   yang sama dengan argumen `cc`) dan menulis satu peringatan ke stderr untuk setiap token di tabel, menurut urutan kemunculan pertama; teks token yang
-  sama hanya sekali. Kode keluar, stdout, C yang ditulis, dan argumen `cc` tidak berubah; build tetap berjalan, dan `E0706` dicetak sesudah peringatan
-  bila compiler C menolak C-nya. Bentuknya (token dikutip seperti `cflags = %q` di `E0706`):
+  sama hanya sekali. Kode keluar, stdout, kode hasil terjemahan, dan argumen `cc` tidak berubah; build tetap berjalan, dan `E0706` dicetak sesudah peringatan
+  bila compiler sistem menolak kode hasil terjemahan. Bentuknya (token dikutip seperti `cflags = %q` di `E0706`):
 
   ```text
   rotor.toml: warning[W0701]: cflags has "-ffast-math", which can change floating-point results
-      hint: rotor passes cflags to the C compiler as they are; the language guarantees hold only with -O0, -O1, -O2, -O3, -Os and -g
+      hint: rotor passes cflags to the system compiler as they are; the language guarantees hold only with -O0, -O1, -O2, -O3, -Os and -g
   ```
 
   Hint sama untuk semua peringatan. Huruf besar dan kecil dibedakan; `…` berarti awalan, selain itu token harus sama persis. Satu token paling banyak
   satu peringatan; `W0701` diperiksa lebih dulu. Token yang membatalkan token sebelumnya (`-ffast-math -fno-fast-math`) tidak menghapus peringatan, dan
-  rotor tidak mengenali jenis compiler C.
+  rotor tidak mengenali jenis compiler sistem.
 
   | Kode | Token | Alasan di pesan (`which ...`) |
   |---|---|---|
   | `W0701` | `-ffast-math`, `--fast-math`, `-Ofast`, `-funsafe-math-optimizations`, `-ffinite-math-only`, `-ffp-model=fast`, `-ffp-model=aggressive`, `-fassociative-math`, `-freciprocal-math`, `-fno-signed-zeros`, `-fno-honor-nans`, `-fno-honor-infinities`, `-fexcess-precision=fast` | `can change floating-point results` |
-  | `W0701` | `-ffp-contract=on`, `-ffp-contract=fast`, `-std=gnu…`, `--std=gnu…`, dan `--std` yang diikuti token berawalan `gnu` (keduanya dikutip bersama, `"--std gnu11"`) | `lets the C compiler fuse floating-point operations` |
+  | `W0701` | `-ffp-contract=on`, `-ffp-contract=fast`, `-std=gnu…`, `--std=gnu…`, dan `--std` yang diikuti token berawalan `gnu` (keduanya dikutip bersama, `"--std gnu11"`) | `lets the system compiler fuse floating-point operations` |
   | `W0701` | `-mdaz-ftz` | `flushes subnormal floating-point values to zero` |
   | `W0701` | `-fsingle-precision-constant` | `rounds f64 constants to f32` |
   | `W0701` | `-mfpmath=…` dengan nilai selain `sse`, `-mno-sse`, `-mno-sse2`, `-m32` | `can compute floating-point operations with more precision than their type` |
   | `W0701` | `-fexec-charset=…` | `can change the bytes of strings` |
   | `W0701` | `-fsanitize=…` yang daftarnya memuat `float-divide-by-zero` | `reports float division by zero, which has a defined result, as an error` |
-  | `W0701` | `-D…`, `-U…` | `can change the generated C before it is compiled` |
+  | `W0701` | `-D…`, `-U…` | `can change the generated target code before it is compiled` |
   | `W0702` | token yang tidak diawali `-` (berkas masukan tambahan, berkas respons `@…`); token yang diawali `-I…`, `-i…`, `-B…`, `-L…`, `-l…`, `-T…`, `-X…`, `-Wp,…`, `-Wa,…`, `-Wl,…`, `--config…`, `-specs…`, `--specs…`, `--sysroot…`; token `-nostdinc`, `-nostdlib`, `-nostartfiles`, `-nodefaultlibs`, `-nolibc` | `brings in files, code or options that rotor does not check` |
 
-  Tidak diperingatkan: flag yang dijamin di atas, flag lain di luar tabel (misalnya `-Wall`, `-march=native`, `-ffp-contract=off`, `-std=c11`), dan
+  Tidak diperingatkan: flag yang dijamin di atas, flag lain di luar tabel (misalnya `-Wall`, `-march=native`, `-ffp-contract=off`), dan
   anggota keluarga fast-math yang tidak mengubah apa pun di v0.1 (`-fno-math-errno`, `-fno-trapping-math`, `-fcx-limited-range`, `-fapprox-func`).
-  Rotor hanya membaca teks `cflags`: flag dari skrip pembungkus `cc`, berkas konfigurasi bawaan compiler C, dan variabel lingkungan tidak terlihat.
+  Rotor hanya membaca teks `cflags`: flag dari skrip pembungkus `cc`, berkas konfigurasi bawaan compiler sistem, dan variabel lingkungan tidak terlihat.
   Peringatan ini bukan batas keamanan; model kepercayaan di bawah tidak berubah.
 - **Model kepercayaan.** `rotor.toml` dipercaya seperti Makefile: `rotor build` menjalankan program `cc` dengan `cflags` milik
   proyek, dan `rotor run` menjalankan biner proyek. Membangun proyek berarti mempercayai `rotor.toml` dan sumbernya; periksa keduanya sebelum membangun
   proyek orang lain.
 - `build.out` **MUST** path relatif ke folder proyek, tanpa segmen `..` dan tanpa awalan `/` atau huruf drive (`E0701`). Tidak ada segmen yang diawali
-  `-` atau `@` (`E0701`, pesan persis `build.out "-ofoo" has a segment that starts with '-' or '@', which the C compiler would read as an option or a response file`,
+  `-` atau `@` (`E0701`, pesan yang menjelaskan bahwa compiler sistem membacanya sebagai opsi atau berkas respons,
   hint sama dengan aturan `..`). Setiap path berkas yang rotor tulis di argumen `cc` diawali `/` atau `./`, jadi tidak pernah dibaca sebagai opsi atau berkas
   respons, juga bila folder di `rotor build <dir>` diawali `-` atau `@`. Teks yang dicetak rotor sendiri (`rotor: built ...`, diagnostik) tidak berubah.
-- Kalau compiler C menolak C yang dihasilkan, `rotor build` melaporkan `E0706` dan mencetak keluaran compiler C apa adanya beserta
-  `cc` dan `cflags` yang dipakai, dengan hint persis `if cflags is empty or has only optimization flags, this is a bug in rotor or a limit of the C compiler (for example a very large or deeply nested program): please report it`. Rotor tidak menebak sebabnya dari keluaran compiler C. Kegagalan itu bukan ICE, karena penyebabnya bisa `cflags` user
-  (misalnya `-Werror`) atau batas compiler C itu sendiri.
+- Kalau compiler sistem menolak kode yang dihasilkan, `rotor build` melaporkan `E0706` dan mencetak keluaran compiler sistem apa adanya beserta
+  `cc` dan `cflags` yang dipakai, dengan hint yang menjelaskan bahwa kegagalan bisa berasal dari bug rotor atau batas compiler sistem (misalnya program yang sangat besar atau sangat bersarang) dan meminta pengguna melaporkannya. Rotor tidak menebak sebabnya dari keluaran compiler sistem. Kegagalan itu bukan ICE, karena penyebabnya bisa `cflags` user
+  (misalnya `-Werror`) atau batas compiler sistem itu sendiri.
 
 ## 12.4 CLI `rotor`
 
 | Perintah | Arti |
 |---|---|
-| `rotor build <dir>` | Compile proyek di `<dir>`. Hasil: biner `<out>/bin/<name>`, dan C di `<out>/gen/` (`<name>.gex.c`, `gx_rt.c`, `gx_rt.h`, `gx_std.h`) |
+| `rotor build <dir>` | Compile proyek di `<dir>`. Hasil: biner `<out>/bin/<name>`, dan kode hasil terjemahan di `<out>/gen/` (`<name>.gex.c`, `gx_rt.c`, `gx_rt.h`, `gx_std.h`) |
 | `rotor run <dir>` | `build`, lalu jalankan binary. Kode keluar diteruskan. Program yang dihentikan sinyal N: rotor mencetak `rotor run: program killed by signal N` ke stderr dan keluar dengan kode 128 + N, seperti shell |
 | `rotor test <dir>` | Compile dan jalankan semua blok `test` (§12.2) |
 | `rotor --version` | Cetak `rotor 0.1.0-draft` |
@@ -119,5 +119,5 @@ out = "build"
   Symlink ke berkas biasa diterima.
 - **Pohon keluaran.** Setiap komponen jalur dari folder proyek sampai `<out>`, serta `<out>/gen` dan `<out>/bin`, yang berupa symlink adalah `E0708`, tanpa menulis apa pun. Berkas hasil dihapus lebih dulu, lalu
   dibuat baru; rotor tidak pernah menulis lewat symlink atau hard link. Balapan dengan proses lain yang mengubah folder pada saat yang sama tidak dicakup.
-- Nama paket `gen`, `bin`, dan `gx_rt` sah: biner dan C tidak berbagi direktori induk, dan berkas C program berakhiran `.gex.c`.
+- Nama paket `gen`, `bin`, dan `gx_rt` sah: biner dan kode hasil terjemahan tidak berbagi direktori induk, dan berkas hasil terjemahan program berakhiran `.gex.c`.
 - `rotor expand` dicadangkan: mencetak `expand is not available in v0.1` dan keluar dengan kode 2.

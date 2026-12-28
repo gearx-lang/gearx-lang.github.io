@@ -64,51 +64,51 @@ out = "build"
   the meaning of the program does not depend on the build mode holds for ordinary optimization and debug flags: `-O0`, `-O1`, `-O2`, `-O3`, `-Os`, and `-g`. Other flags can
   change the meaning of the program (for example `-ffast-math` or `-D`). Rotor does not reject any flag, but warns for
   flags in the table below.
-- **`cflags` warnings.** Just before invoking the C compiler, that is, only for programs without errors, rotor reads the tokens of `cflags` (the same splitting
+- **`cflags` warnings.** Just before invoking the system compiler, that is, only for programs without errors, rotor reads the tokens of `cflags` (the same splitting
   as for `cc` arguments) and writes one warning to stderr for each token in the table, in order of first occurrence; the same token text
-  only once. The exit code, stdout, the generated C, and the `cc` arguments do not change; the build still runs, and `E0706` is printed after the warnings
-  if the C compiler rejects the C. Its form (the token is quoted like `cflags = %q` in `E0706`):
+  only once. The exit code, stdout, the generated target code, and the `cc` arguments do not change; the build still runs, and `E0706` is printed after the warnings
+  if the system compiler rejects the generated target code. Its form (the token is quoted like `cflags = %q` in `E0706`):
 
   ```text
   rotor.toml: warning[W0701]: cflags has "-ffast-math", which can change floating-point results
-      hint: rotor passes cflags to the C compiler as they are; the language guarantees hold only with -O0, -O1, -O2, -O3, -Os and -g
+      hint: rotor passes cflags to the system compiler as they are; the language guarantees hold only with -O0, -O1, -O2, -O3, -Os and -g
   ```
 
   The hint is the same for all warnings. Case is significant; `…` means a prefix, otherwise the token must match exactly. At most one warning per
   token; `W0701` is checked first. Tokens that cancel a previous token (`-ffast-math -fno-fast-math`) do not remove the warning, and
-  rotor does not recognize the kind of C compiler.
+  rotor does not recognize the kind of system compiler.
 
   | Code | Token | Reason in the message (`which ...`) |
   |---|---|---|
   | `W0701` | `-ffast-math`, `--fast-math`, `-Ofast`, `-funsafe-math-optimizations`, `-ffinite-math-only`, `-ffp-model=fast`, `-ffp-model=aggressive`, `-fassociative-math`, `-freciprocal-math`, `-fno-signed-zeros`, `-fno-honor-nans`, `-fno-honor-infinities`, `-fexcess-precision=fast` | `can change floating-point results` |
-  | `W0701` | `-ffp-contract=on`, `-ffp-contract=fast`, `-std=gnu…`, `--std=gnu…`, and `--std` followed by a token starting with `gnu` (both quoted together, `"--std gnu11"`) | `lets the C compiler fuse floating-point operations` |
+  | `W0701` | `-ffp-contract=on`, `-ffp-contract=fast`, `-std=gnu…`, `--std=gnu…`, and `--std` followed by a token starting with `gnu` (both quoted together, `"--std gnu11"`) | `lets the system compiler fuse floating-point operations` |
   | `W0701` | `-mdaz-ftz` | `flushes subnormal floating-point values to zero` |
   | `W0701` | `-fsingle-precision-constant` | `rounds f64 constants to f32` |
   | `W0701` | `-mfpmath=…` with a value other than `sse`, `-mno-sse`, `-mno-sse2`, `-m32` | `can compute floating-point operations with more precision than their type` |
   | `W0701` | `-fexec-charset=…` | `can change the bytes of strings` |
   | `W0701` | `-fsanitize=…` whose list contains `float-divide-by-zero` | `reports float division by zero, which has a defined result, as an error` |
-  | `W0701` | `-D…`, `-U…` | `can change the generated C before it is compiled` |
+  | `W0701` | `-D…`, `-U…` | `can change the generated target code before it is compiled` |
   | `W0702` | tokens not starting with `-` (extra input files, response files `@…`); tokens starting with `-I…`, `-i…`, `-B…`, `-L…`, `-l…`, `-T…`, `-X…`, `-Wp,…`, `-Wa,…`, `-Wl,…`, `--config…`, `-specs…`, `--specs…`, `--sysroot…`; tokens `-nostdinc`, `-nostdlib`, `-nostartfiles`, `-nodefaultlibs`, `-nolibc` | `brings in files, code or options that rotor does not check` |
 
-  Not warned: the guaranteed flags above, other flags outside the table (for example `-Wall`, `-march=native`, `-ffp-contract=off`, `-std=c11`), and
+  Not warned: the guaranteed flags above, other flags outside the table (for example `-Wall`, `-march=native`, `-ffp-contract=off`), and
   fast-math family members that change nothing in v0.1 (`-fno-math-errno`, `-fno-trapping-math`, `-fcx-limited-range`, `-fapprox-func`).
-  Rotor only reads the text of `cflags`: flags from a `cc` wrapper script, the C compiler's built-in configuration files, and environment variables are not visible.
+  Rotor only reads the text of `cflags`: flags from a `cc` wrapper script, the system compiler's built-in configuration files, and environment variables are not visible.
   These warnings are not a security boundary; the trust model below does not change.
 - **Trust model.** `rotor.toml` is trusted like a Makefile: `rotor build` runs the `cc` program with the project's `cflags`, and `rotor run` runs the project's binary. Building a project means trusting `rotor.toml` and its sources; inspect both before building
   someone else's project.
 - `build.out` **MUST** be a path relative to the project folder, with no `..` segments and without a leading `/` or drive letter (`E0701`). No segment may start with
-  `-` or `@` (`E0701`, exact message `build.out "-ofoo" has a segment that starts with '-' or '@', which the C compiler would read as an option or a response file`,
+  `-` or `@` (`E0701`, a message explaining that the system compiler would read it as an option or a response file,
   same hint as the `..` rule). Every file path rotor writes in `cc` arguments begins with `/` or `./`, so it is never read as an option or response
   file, also when the folder in `rotor build <dir>` starts with `-` or `@`. The text rotor itself prints (`rotor: built ...`, diagnostics) does not change.
-- If the C compiler rejects the generated C, `rotor build` reports `E0706` and prints the C compiler's output as-is along with the
-  `cc` and `cflags` used, with the exact hint `if cflags is empty or has only optimization flags, this is a bug in rotor or a limit of the C compiler (for example a very large or deeply nested program): please report it`. Rotor does not guess the cause from the C compiler's output. That failure is not an ICE, because its cause may be the user's `cflags`
-  (for example `-Werror`) or a limit of the C compiler itself.
+- If the system compiler rejects the generated target code, `rotor build` reports `E0706` and prints the system compiler's output as-is along with the
+  `cc` and `cflags` used, with a hint explaining that the failure may be a bug in rotor or a system compiler limit (for example a very large or deeply nested program) and asking the user to report it. Rotor does not guess the cause from the system compiler's output. That failure is not an ICE, because its cause may be the user's `cflags`
+  (for example `-Werror`) or a limit of the system compiler itself.
 
 ## 12.4 The `rotor` CLI
 
 | Command | Meaning |
 |---|---|
-| `rotor build <dir>` | Compile the project in `<dir>`. Result: binary `<out>/bin/<name>`, and C in `<out>/gen/` (`<name>.gex.c`, `gx_rt.c`, `gx_rt.h`, `gx_std.h`) |
+| `rotor build <dir>` | Compile the project in `<dir>`. Result: binary `<out>/bin/<name>`, and translated code in `<out>/gen/` (`<name>.gex.c`, `gx_rt.c`, `gx_rt.h`, `gx_std.h`) |
 | `rotor run <dir>` | `build`, then run the binary. The exit code is passed through. A program terminated by signal N: rotor prints `rotor run: program killed by signal N` to stderr and exits with code 128 + N, like a shell |
 | `rotor test <dir>` | Compile and run all `test` blocks (§12.2) |
 | `rotor --version` | Print `rotor 0.1.0-draft` |
@@ -118,5 +118,5 @@ out = "build"
   Symlinks to regular files are accepted.
 - **Output tree.** Every path component from the project folder to `<out>`, as well as `<out>/gen` and `<out>/bin`, that is a symlink is `E0708`, without writing anything. Result files are deleted first, then
   created new; rotor never writes through a symlink or hard link. Races with other processes that modify folders at the same time are not covered.
-- Package names `gen`, `bin`, and `gx_rt` are valid: the binary and C do not share a parent directory, and program C files end with `.gex.c`.
+- Package names `gen`, `bin`, and `gx_rt` are valid: the binary and translated code do not share a parent directory, and translated program files end with `.gex.c`.
 - `rotor expand` is reserved: prints `expand is not available in v0.1` and exits with code 2.
