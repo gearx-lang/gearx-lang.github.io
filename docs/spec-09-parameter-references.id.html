@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9. Referensi Parameter (lend) - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="DevLog Gear-X RSS" href="../feed.id.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Navigasi Utama">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.id.html">Install</a>
+          <a class="nav-link active" href="../docs.id.html">Docs</a>
+          <a class="nav-link" href="../support.id.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.id.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.id.html">Community</a>
+          <a class="nav-link" href="../blog.id.html">Blog</a>
+          <a class="nav-link" href="../devlog.id.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.id.html">Pengantar</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.id.html">Panduan Belajar Gear-X</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.id.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.id.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Materi Dasar Bahasa</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#1-memulai">1. Memulai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#2-leksikal">2. Leksikal dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#3-tipe">3. Tipe dan batas nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#4-fungsi">4. Fungsi dan akhir body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#5-binding">5. Binding dan nama</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#6-operator">6. Operator integer</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#7-shift-logika">7. Bitwise, logika, dan presedensi</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#8-konversi">8. Konversi eksplisit</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#9-kontrol">9. Kontrol alur dan label</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#10-panic">10. Main, never, dan panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#11-error">11. Error, propagasi, dan match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#12-output">12. Output standar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#lampiran-a-kode-error">Lampiran A — Kode error</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, Referensi (lend), Method (Inject), dan Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#2-deklarasi-dan-literal">2. Deklarasi dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#3-salinan-dan-akar-assignment">3. Salinan dan akar assignment</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#4-parameter-salinan">4. Parameter salinan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#5-mengubah-beberapa-field-dan-seluruh-nilai">5. Mengubah beberapa field dan seluruh nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#6-referensi-field-yang-terpisah">6. Referensi field yang terpisah</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#7-tabel-konfigurasi-immune-tanpa-array">7. Tabel konfigurasi immune tanpa array</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#8-enkapsulasi-dua-modul-datar">8. Enkapsulasi dua modul datar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#9-mengembalikan-struct-dengan-error-bawaan">9. Mengembalikan struct dengan error bawaan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#10-kegagalan-menghentikan-literal">10. Kegagalan menghentikan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#11-urutan-evaluasi-dan-snapshot-nilai">11. Urutan evaluasi dan snapshot nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#a-diagnostik-yang-diperiksa">A. Diagnostik yang diperiksa</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#12-method-dan-blok-inject-pada-struct">12. Method dan blok Inject pada struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#13-penggantian-seluruh-nilai-self-dan-rantai-tempat-field-p-g-f">13. Penggantian seluruh nilai self dan rantai tempat field (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#14-method-dan-fungsi-terkait-lintas-modul">14. Method dan fungsi terkait lintas modul</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#15-enum-perbandingan-match-dan-immune">15. enum, perbandingan ==/!=, match, dan immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#16-blok-inject-pada-enum-dan-kualifikasi-lintas-modul-modul-enum-varian">16. Blok Inject pada enum dan kualifikasi lintas modul (modul.Enum.Varian)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Spesifikasi Bahasa v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.id.html">0. Ringkasan</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.id.html">1. Struktur program dan modul</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.id.html">2. Leksikal</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.id.html">3. Tipe</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.id.html">4. Deklarasi</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.id.html">5. Binding dan visibilitas</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.id.html">6. Ekspresi dan operator</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.id.html">7. Konversi</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.id.html">8. Array, slice, indeks</a></li>
+<li><a class="sidebar-doc-link active" href="spec-09-parameter-references.id.html">9. Referensi Parameter (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.id.html">10. Statement dan kontrol</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.id.html">11. Error handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.id.html">12. Library standar, test, rotor.toml, CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.id.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.id.html">14. Ditunda dan dicadangkan</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.id.html">15. Contoh lengkap</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.id.html">16. Diagnostik</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.id.html">Panduan Diagnostik &amp; Dukungan</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="9-referensi-parameter-lend">9. Referensi Parameter (<code>lend</code>)</h1>
+<p>v0.1 mendukung referensi <strong>hanya sebagai parameter</strong>. Karena referensi tidak bisa keluar dari pemanggilan, pengecekannya cukup lokal di setiap call site.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x: T</code></td>
+<td>Nilai di-copy</td>
+</tr>
+<tr>
+<td><code>x: lend T</code></td>
+<td>Akses baca. Tidak bisa diubah lewat <code>x</code> (<code>E0551</code>)</td>
+</tr>
+<tr>
+<td><code>x: lend mut T</code></td>
+<td>Akses tulis. Perubahan terlihat oleh pemanggil</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aturan di call site:</p>
+<ol>
+<li>Mode <strong>MUST</strong> ditulis dan cocok dengan parameter (<code>E0552</code>): <code>f(lend a)</code>, <code>f(lend mut b)</code>, <code>f(c)</code>.</li>
+<li>Argumen <code>lend</code>/<code>lend mut</code> <strong>MUST</strong> berupa <em>place</em>: variabel, parameter, rantai field (<code>a.b.c</code>), atau indeks terbukti (<code>a[2]</code>). Bukan ekspresi sementara (<code>E0553</code>).</li>
+<li>Akar place untuk <code>lend mut</code> <strong>MUST</strong> <code>var</code> lokal atau parameter <code>lend mut</code> (<code>E0550</code>).</li>
+<li><strong>Eksklusif:</strong> place yang dioper <code>lend mut</code> <strong>MUST NOT</strong> sama atau tumpang tindih (salah satu prefiks dari yang lain) dengan place lain yang dioper <code>lend</code> atau <code>lend mut</code> di panggilan yang sama (<code>E0554</code>). <code>f(lend mut a, lend a.x)</code> ditolak. <code>f(lend mut a, a.x)</code> diterima, karena <code>a.x</code> di-copy sebelum pemanggilan. Field yang berbeda tidak tumpang tindih: <code>f(lend mut p.x, lend p.y)</code> diterima; <code>f(lend mut p.a, lend p.a.b)</code> ditolak (<code>E0554</code>). Indeks di dalam place: dua indeks literal sama bila <strong>nilainya</strong> sama (<code>a[0]</code> dan <code>a[0x0]</code> tumpang tindih). Indeks yang bukan literal dianggap bisa bernilai berapa pun, jadi tumpang tindih dengan indeks apa pun di langkah yang sama: <code>f(lend mut a[0], lend a[i])</code>, <code>f(lend mut a[i], lend a[j])</code>, dan <code>mut a[0].f(lend a[i])</code> ditolak. Indeks di array yang berbeda tidak tumpang tindih: <code>f(lend mut a[0], lend b[i])</code> diterima. Teks place di pesan <code>E0554</code> menulis indeks literal seperti di sumber dan indeks lain sebagai <code>[]</code>: <code>exclusive borrow violation: 'a.[]' overlaps with 'a.[0]' in the same call</code>.</li>
+<li>Parameter <code>lend</code> boleh diteruskan: <code>g(lend p)</code> untuk <code>p: lend T</code> atau <code>p: lend mut T</code>; <code>g(lend mut p)</code> hanya untuk <code>p: lend mut T</code>.</li>
+</ol>
+<p>Larangan: <code>lend</code> <strong>MUST NOT</strong> muncul di tipe kembalian, field, binding lokal, atau elemen array (<code>E0555</code>).</p>
+<p>Akses lewat parameter <code>lend</code>: langsung, <code>p.field</code>, <code>p[i]</code>. Tidak ada <code>.*</code> di lapisan bisnis.</p>
+<p>Penerima fungsi <code>Inject</code> (§4.7) adalah argumen referensi pertama: <code>o.f()</code> = <code>f(lend o)</code>, <code>mut o.f()</code> = <code>f(lend mut o)</code>. Aturan 1 sampai 5 berlaku dengan kode yang sama.</p>
+<p><strong>Urutan place yang dipinjam.</strong> Place argumen <code>lend</code>/<code>lend mut</code>, termasuk penerima, dievaluasi seluruhnya (indeks dan rantai field) pada gilirannya dalam urutan argumen (§6.11). Alamat yang dipinjam tidak berubah walaupun argumen sesudahnya mengubah variabel yang dipakai di indeksnya: <code>f(lend a[i], g(lend mut i))</code> meminjam <code>a[i]</code> dengan <code>i</code> sebelum <code>g</code> dijalankan.</p>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.id.html">Install</a>
+        <a href="../docs.id.html">Docs</a>
+        <a href="../support.id.html">Support</a>
+        <a href="../community.id.html">Community</a>
+        <a href="../blog.id.html">Blog</a>
+        <a href="../devlog.id.html">DevLog</a>
+        <a class="footer-rss" href="../feed.id.xml" type="application/rss+xml" title="Feed RSS DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

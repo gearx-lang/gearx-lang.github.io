@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>16. Diagnostik - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="DevLog Gear-X RSS" href="../feed.id.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Navigasi Utama">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.id.html">Install</a>
+          <a class="nav-link active" href="../docs.id.html">Docs</a>
+          <a class="nav-link" href="../support.id.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.id.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.id.html">Community</a>
+          <a class="nav-link" href="../blog.id.html">Blog</a>
+          <a class="nav-link" href="../devlog.id.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.id.html">Pengantar</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.id.html">Panduan Belajar Gear-X</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.id.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.id.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Materi Dasar Bahasa</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#1-memulai">1. Memulai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#2-leksikal">2. Leksikal dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#3-tipe">3. Tipe dan batas nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#4-fungsi">4. Fungsi dan akhir body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#5-binding">5. Binding dan nama</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#6-operator">6. Operator integer</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#7-shift-logika">7. Bitwise, logika, dan presedensi</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#8-konversi">8. Konversi eksplisit</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#9-kontrol">9. Kontrol alur dan label</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#10-panic">10. Main, never, dan panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#11-error">11. Error, propagasi, dan match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#12-output">12. Output standar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#lampiran-a-kode-error">Lampiran A — Kode error</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, Referensi (lend), Method (Inject), dan Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#2-deklarasi-dan-literal">2. Deklarasi dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#3-salinan-dan-akar-assignment">3. Salinan dan akar assignment</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#4-parameter-salinan">4. Parameter salinan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#5-mengubah-beberapa-field-dan-seluruh-nilai">5. Mengubah beberapa field dan seluruh nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#6-referensi-field-yang-terpisah">6. Referensi field yang terpisah</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#7-tabel-konfigurasi-immune-tanpa-array">7. Tabel konfigurasi immune tanpa array</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#8-enkapsulasi-dua-modul-datar">8. Enkapsulasi dua modul datar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#9-mengembalikan-struct-dengan-error-bawaan">9. Mengembalikan struct dengan error bawaan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#10-kegagalan-menghentikan-literal">10. Kegagalan menghentikan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#11-urutan-evaluasi-dan-snapshot-nilai">11. Urutan evaluasi dan snapshot nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#a-diagnostik-yang-diperiksa">A. Diagnostik yang diperiksa</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#12-method-dan-blok-inject-pada-struct">12. Method dan blok Inject pada struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#13-penggantian-seluruh-nilai-self-dan-rantai-tempat-field-p-g-f">13. Penggantian seluruh nilai self dan rantai tempat field (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#14-method-dan-fungsi-terkait-lintas-modul">14. Method dan fungsi terkait lintas modul</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#15-enum-perbandingan-match-dan-immune">15. enum, perbandingan ==/!=, match, dan immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#16-blok-inject-pada-enum-dan-kualifikasi-lintas-modul-modul-enum-varian">16. Blok Inject pada enum dan kualifikasi lintas modul (modul.Enum.Varian)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Spesifikasi Bahasa v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.id.html">0. Ringkasan</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.id.html">1. Struktur program dan modul</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.id.html">2. Leksikal</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.id.html">3. Tipe</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.id.html">4. Deklarasi</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.id.html">5. Binding dan visibilitas</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.id.html">6. Ekspresi dan operator</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.id.html">7. Konversi</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.id.html">8. Array, slice, indeks</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.id.html">9. Referensi Parameter (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.id.html">10. Statement dan kontrol</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.id.html">11. Error handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.id.html">12. Library standar, test, rotor.toml, CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.id.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.id.html">14. Ditunda dan dicadangkan</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.id.html">15. Contoh lengkap</a></li>
+<li><a class="sidebar-doc-link active" href="spec-16-diagnostics.id.html">16. Diagnostik</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.id.html">Panduan Diagnostik &amp; Dukungan</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="16-diagnostik">16. Diagnostik</h1>
+<ul>
+<li>Setiap kesalahan di program dilaporkan tepat satu kali, dengan satu kode error. Diagnostik yang hanya akibat dari kesalahan lain tidak dicetak.</li>
+<li><strong>Batas kedalaman bersarang: 128</strong> (<code>E0233</code>; RFC-005). Kedalaman di satu titik adalah jumlah blok <code>{ }</code>, kurung <code>( )</code>, kurung siku <code>[ ]</code>, dan operator prefiks <code>not</code>, <code>-</code>, <code>~</code> yang saling berisi di titik itu; badan fungsi atau test adalah tingkat 1. Konstruksi yang melewati 128 adalah satu <code>E0233</code> di titik pertama yang melewati, tanpa diagnostik turunan; tahap sintaks untuk berkas itu berhenti. Rantai <code>else if</code> dan rantai operator biner datar tidak menambah kedalaman.</li>
+<li>Compiler bekerja dalam tahap berurutan: (0) <strong>nama dan lokasi berkas modul</strong> (<code>E0308</code>, <code>E0309</code>, §1; sebelum satu berkas pun dibaca; semua pelanggar dilaporkan menurut urutan jalur, lalu build berhenti), (1) leksikal, (2) sintaks, (3) <strong>modul dan nama top-level</strong> (<code>use</code>, siklus import, duplikat dan visibilitas: <code>E0303</code>–<code>E0306</code>; <code>E0301</code> dan <code>E0302</code> dipensiunkan oleh RFC-014), (4) <strong>nama di dalam ekspresi, tipe, dan aturan semantik</strong> (satu tahap, termasuk <code>E0307</code>, <code>E0312</code>, kode struct <code>E0421</code>–<code>E0424</code> dan <code>E0432</code>, kode deklarasi <code>E0426</code> dan <code>E0427</code>, serta <code>E0305</code> untuk field privat), lalu (5) entry point (§11.6). Tahap pertama yang menemukan error adalah tahap terakhir yang dijalankan. Contoh: <code>use nope;</code> (<code>E0303</code>, tahap 3) dan <code>immune X: u8 = 256;</code> (<code>E0410</code>, tahap 4) di file yang sama hanya menghasilkan <code>E0303</code>. Di dalam tahap 4, setiap statement punya batas sendiri (butir berikut) dan <code>use</code> yang hilang dilaporkan sekali per file.</li>
+<li>Dalam satu item top-level dilaporkan paling banyak satu error sintaks. Dalam satu statement dilaporkan paling banyak satu error tipe atau semantik; statement di dalam blok sebuah statement punya batas sendiri.</li>
+<li>Ekspresi yang kesalahannya sudah dilaporkan tidak menimbulkan error lagi di tempat ia dipakai.</li>
+<li>Modul yang dipakai tanpa <code>use</code> dilaporkan sekali per file, di rujukan pertama.</li>
+<li>Akibatnya, dua kesalahan yang terpisah tapi berada di statement atau item yang sama baru dilaporkan setelah yang pertama diperbaiki.</li>
+<li><strong>Peringatan.</strong> Selain error, rotor menulis peringatan berbentuk <code>warning[Wxxxx]</code> (saat ini hanya <code>W0701</code> dan <code>W0702</code> untuk <code>cflags</code>, §12.3). Peringatan tidak menghentikan build, tidak mengubah kode keluar, dan bukan kesalahan dalam aturan &quot;setiap kesalahan dilaporkan tepat satu kali&quot;. Format sama dengan error, dengan kata <code>warning</code>.</li>
+</ul>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.id.html">Install</a>
+        <a href="../docs.id.html">Docs</a>
+        <a href="../support.id.html">Support</a>
+        <a href="../community.id.html">Community</a>
+        <a href="../blog.id.html">Blog</a>
+        <a href="../devlog.id.html">DevLog</a>
+        <a class="footer-rss" href="../feed.id.xml" type="application/rss+xml" title="Feed RSS DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

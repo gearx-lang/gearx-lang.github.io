@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>13. Grammar (EBNF) - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="Gear-X DevLog RSS" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.html">Install</a>
+          <a class="nav-link active" href="../docs.html">Documentation</a>
+          <a class="nav-link" href="../support.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.html">Community</a>
+          <a class="nav-link" href="../blog.html">Blog</a>
+          <a class="nav-link" href="../devlog.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.html">Introduction</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.html">Gear-X Learning Guide</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Language Fundamentals</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#1-memulai">1. Getting started</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#2-leksikal">2. Lexical and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#3-tipe">3. Types and value bounds</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#4-fungsi">4. Functions and the end of a body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#5-binding">5. Bindings and names</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#6-operator">6. Integer operators</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#7-shift-logika">7. Bitwise, logic, and precedence</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#8-konversi">8. Explicit conversion</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#9-kontrol">9. Control flow and labels</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#10-panic">10. Main, never, and panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#11-error">11. Errors, propagation, and match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#12-output">12. Standard output</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#appendix-a-error-codes">Appendix A — Error codes</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, References (lend), Methods (Inject), and Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#2-declarations-and-literals">2. Declarations and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#3-copies-and-assignment-roots">3. Copies and assignment roots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#4-copy-parameters">4. Copy parameters</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#5-modifying-multiple-fields-and-whole-values">5. Modifying multiple fields and whole values</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#6-references-to-separate-fields">6. References to separate fields</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#7-immune-configuration-table-without-arrays">7. immune configuration table without arrays</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#8-two-module-flat-encapsulation">8. Two-module flat encapsulation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#9-returning-a-struct-with-built-in-errors">9. Returning a struct with built-in errors</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#10-failure-stops-the-literal">10. Failure stops the literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#11-evaluation-order-and-value-snapshots">11. Evaluation order and value snapshots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#a-diagnostics-checked">A. Diagnostics checked</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#12-methods-and-inject-blocks-on-struct">12. Methods and Inject blocks on struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#13-replacing-the-whole-self-value-and-field-place-chains-p-g-f">13. Replacing the whole self value and field place chains (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#14-cross-module-methods-and-related-functions">14. Cross-module methods and related functions</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#15-enum-comparison-match-and-immune">15. enum, ==/!= comparison, match, and immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#16-inject-blocks-on-enum-and-cross-module-qualification-module-enum-variant">16. Inject blocks on enum and cross-module qualification (module.Enum.Variant)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Language Specification v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.html">0. Overview</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.html">1. Program Structure and Modules</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.html">2. Lexical</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.html">3. Types</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.html">4. Declarations</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.html">5. Bindings and Visibility</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.html">6. Expressions and Operators</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.html">7. Conversions</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.html">8. Arrays, Slices, and Indexing</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.html">9. Parameter References (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.html">10. Statements and Control</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.html">11. Error Handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.html">12. Standard Library, Testing, rotor.toml, and CLI</a></li>
+<li><a class="sidebar-doc-link active" href="spec-13-grammar.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.html">14. Deferred and Reserved</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.html">15. Complete Examples</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.html">16. Diagnostics</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.html">Diagnostics &amp; Support Guide</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="13-grammar-ebnf">13. Grammar (EBNF)</h1>
+<p>Notation: <code>{ x }</code> zero or more, <code>[ x ]</code> optional, <code>|</code> choice, <code>&quot;x&quot;</code> literal token.</p>
+<pre><code class="language-ebnf">(* ===== file ===== *)
+file          = { use_decl } { item } ;
+use_decl      = &quot;use&quot; mod_path &quot;;&quot; ;
+mod_path      = IDENT { &quot;.&quot; IDENT } ;
+item          = [ &quot;pub&quot; ] decl | test_decl | domain_block | inject_block ;   (* without &quot;pub&quot; = private (§4) *)
+inject_block   = &quot;Inject&quot; &quot;:&quot; IDENT &quot;{&quot; { [ &quot;pub&quot; ] fn_decl } &quot;}&quot; ;
+decl          = fn_decl | type_decl | immune_decl | surface_decl ;
+
+(* ===== declarations ===== *)
+fn_decl       = &quot;fn&quot; IDENT &quot;(&quot; [ params ] &quot;)&quot; &quot;-&gt;&quot; ret_type block ;
+params        = ( self_param | param ) { &quot;,&quot; param } [ &quot;,&quot; ] ;
+self_param    = &quot;self&quot; &quot;:&quot; &quot;lend&quot; [ &quot;mut&quot; ] ;   (* only functions in inject_block; &quot;self&quot; = receiver keyword, §2.2 *)
+param         = IDENT &quot;:&quot; [ &quot;lend&quot; [ &quot;mut&quot; ] ] type ;
+ret_type      = type [ &quot;?&quot; path ] ;
+
+type_decl     = &quot;type&quot; IDENT ( struct_def | enum_def | union_def | error_def ) ;
+struct_def    = &quot;struct&quot; [ &quot;align&quot; &quot;(&quot; INT &quot;)&quot; ] &quot;{&quot; [ field { &quot;,&quot; field } [ &quot;,&quot; ] ] &quot;}&quot; ;   (* empty list rejected by checker (E0421); align rejected in v0.0.2 (E0290) *)
+field         = [ &quot;pub&quot; ] IDENT &quot;:&quot; type ;
+enum_def      = &quot;enum&quot; &quot;{&quot; IDENT { &quot;,&quot; IDENT } [ &quot;,&quot; ] &quot;}&quot; ;
+union_def     = &quot;union&quot; &quot;{&quot; [ variant { &quot;,&quot; variant } [ &quot;,&quot; ] ] &quot;}&quot; ;   (* empty list rejected by checker (E0421), RFC-011 *)
+variant       = IDENT &quot;:&quot; type ;
+error_def     = &quot;error&quot; &quot;{&quot; [ err_variant { &quot;,&quot; err_variant } [ &quot;,&quot; ] ] &quot;}&quot; ;   (* empty list passed to checker: E0421, RFC-012 *)
+err_variant   = IDENT [ &quot;{&quot; pfield { &quot;,&quot; pfield } [ &quot;,&quot; ] &quot;}&quot; ] ;
+pfield        = IDENT &quot;:&quot; type ;
+
+immune_decl   = &quot;immune&quot; IDENT &quot;:&quot; type &quot;=&quot; expr &quot;;&quot; ;
+test_decl     = &quot;test&quot; STRING block ;
+
+domain_block  = &quot;#&quot; &quot;[&quot; IDENT &quot;]&quot; &quot;{&quot; ... &quot;}&quot; ;   (* &quot;#&quot; is directly attached to &quot;[&quot; (§2.4). In v0.1 the entire block is rejected (§11.5):
+                                                    blueprint, cpu, os = E0290; other names = E0201 *)
+surface_decl  = &quot;surface&quot; IDENT &quot;:&quot; path &quot;-&gt;&quot; path
+                &quot;{&quot; surface_arm { &quot;,&quot; surface_arm } [ &quot;,&quot; ] &quot;}&quot; ;
+surface_arm   = IDENT &quot;=&gt;&quot; path ;
+
+(* ===== types ===== *)
+type          = path                         (* primitive, uN, or named type *)
+              | &quot;[&quot; INT &quot;]&quot; type
+              | &quot;[&quot; &quot;]&quot; type
+              | &quot;void&quot; | &quot;never&quot; ;
+path          = IDENT { &quot;.&quot; IDENT } ;
+
+(* ===== statements ===== *)
+block         = &quot;{&quot; { stmt } &quot;}&quot; ;
+stmt          = binding | assign | call_stmt | return_stmt
+              | if_stmt | match_expr | loop_stmt | while_stmt | for_stmt
+              | break_stmt | continue_stmt | panic_stmt | block ;
+binding       = ( &quot;const&quot; | &quot;var&quot; ) IDENT [ &quot;:&quot; type ] &quot;=&quot; expr &quot;;&quot; ;
+assign        = place [ &quot;?&quot; [ &quot;(&quot; path &quot;)&quot; ] ] &quot;=&quot; expr &quot;;&quot; ;
+place         = IDENT { &quot;.&quot; IDENT | &quot;[&quot; expr &quot;]&quot; } ;
+call_stmt     = postfix_expr &quot;;&quot; ;            (* MUST end with a call *)
+return_stmt   = &quot;return&quot; [ expr | &quot;error&quot; err_value ] &quot;;&quot; ;
+err_value     = path [ &quot;{&quot; [ field_inits ] &quot;}&quot; ] | IDENT ;   (* empty &quot;{ }&quot; passed to checker: E0430, RFC-012 *)
+panic_stmt    = &quot;panic&quot; &quot;(&quot; expr &quot;)&quot; &quot;;&quot; ;
+if_stmt       = &quot;if&quot; expr block { &quot;else&quot; &quot;if&quot; expr block } [ &quot;else&quot; block ] ;
+loop_stmt     = [ IDENT &quot;:&quot; ] &quot;loop&quot; block ;
+while_stmt    = [ IDENT &quot;:&quot; ] &quot;while&quot; expr block ;
+for_stmt      = [ IDENT &quot;:&quot; ] &quot;for&quot; for_bind &quot;in&quot; ( range | expr ) block ;
+for_bind      = ( IDENT | &quot;_&quot; ) [ &quot;:&quot; type ] ;
+range         = expr &quot;..&quot; expr ;
+break_stmt    = &quot;break&quot; [ IDENT ] &quot;;&quot; ;
+continue_stmt = &quot;continue&quot; [ IDENT ] &quot;;&quot; ;
+
+(* ===== expressions ===== *)
+expr          = or_expr ;
+or_expr       = and_expr { &quot;or&quot; and_expr } ;
+and_expr      = cmp_expr { &quot;and&quot; cmp_expr } ;
+cmp_expr      = bor_expr [ cmp_op bor_expr ] ;
+cmp_op        = &quot;==&quot; | &quot;!=&quot; | &quot;&lt;&quot; | &quot;&lt;=&quot; | &quot;&gt;&quot; | &quot;&gt;=&quot; ;
+bor_expr      = bxor_expr { &quot;|&quot; bxor_expr } ;
+bxor_expr     = band_expr { &quot;^&quot; band_expr } ;
+band_expr     = shift_expr { &quot;&amp;&quot; shift_expr } ;
+              (* a &amp; b | c, and similar mixtures without parentheses, rejected with E0523 (§6.4) *)
+shift_expr    = add_expr { ( &quot;&lt;&lt;&quot; | &quot;&gt;&gt;&quot; ) add_expr } ;
+add_expr      = mul_expr { add_op mul_expr } ;
+add_op        = &quot;+%&quot; | &quot;+|&quot; | &quot;+?&quot; | &quot;+~&quot; | &quot;-%&quot; | &quot;-|&quot; | &quot;-?&quot; | &quot;-~&quot; ;
+mul_expr      = unary_expr { mul_op unary_expr } ;
+mul_op        = &quot;*%&quot; | &quot;*|&quot; | &quot;*?&quot; | &quot;*~&quot; | &quot;/?&quot; | &quot;%?&quot; | &quot;/~&quot; ;
+unary_expr    = ( &quot;-?&quot; | &quot;-%&quot; | &quot;~&quot; | &quot;not&quot; ) unary_expr | postfix_expr ;
+postfix_expr  = primary { call_args | &quot;.&quot; IDENT | &quot;[&quot; index &quot;]&quot; | try_op } ;
+call_args     = &quot;(&quot; [ arg { &quot;,&quot; arg } [ &quot;,&quot; ] ] &quot;)&quot; ;
+arg           = [ &quot;lend&quot; [ &quot;mut&quot; ] ] expr ;
+index         = expr | [ expr ] &quot;..&quot; [ expr ] ;
+try_op        = &quot;?&quot; [ &quot;(&quot; path &quot;)&quot; ] ;
+primary       = literal | path | &quot;(&quot; expr &quot;)&quot;
+              | struct_lit | array_lit
+              | if_expr | match_expr | mut_call ;
+mut_call      = &quot;mut&quot; postfix_expr ;   (* postfix_expr MUST end with a call place &quot;.&quot; IDENT call_args, §4.7 *)
+struct_lit    = path &quot;{&quot; field_inits &quot;}&quot; ;
+field_inits   = IDENT &quot;:&quot; expr { &quot;,&quot; IDENT &quot;:&quot; expr } [ &quot;,&quot; ] ;
+array_lit     = &quot;[&quot; expr { &quot;,&quot; expr } [ &quot;,&quot; ] &quot;]&quot; ;
+if_expr       = &quot;if&quot; expr &quot;{&quot; expr &quot;}&quot; &quot;else&quot; &quot;{&quot; expr &quot;}&quot; ;
+match_expr    = &quot;match&quot; expr &quot;{&quot; arm { &quot;,&quot; arm } [ &quot;,&quot; ] &quot;}&quot; ;
+arm           = pattern &quot;=&gt;&quot; ( expr | block ) ;
+pattern       = IDENT [ &quot;(&quot; ( IDENT | &quot;_&quot; ) &quot;)&quot; | &quot;{&quot; [ field_pat { &quot;,&quot; field_pat } [ &quot;,&quot; ] ] &quot;}&quot; ] ;
+              (* ok(v) and err(e) on result T ? E are this form; ok/err are not keywords, the checker decides from the subject type *)
+field_pat     = IDENT &quot;:&quot; ( IDENT | &quot;_&quot; ) ;   (* RFC-012: data-carrying error variant pattern; form and number of fields checked by the checker (E0613, E0430);
+                                                 short form &quot;IDENT&quot; without &quot;:&quot; and literal values = E0201 *)
+literal       = INT | NEG_INT | FLOAT | NEG_FLOAT | CHAR | STRING | &quot;true&quot; | &quot;false&quot; ;
+</code></pre>
+<p>Notes for the parser:</p>
+<ul>
+<li><code>call_stmt</code> and <code>assign</code> are distinguished by looking at the <code>=</code> token after place.</li>
+<li><code>if</code> in expression position (after <code>=</code>, in arguments, in arms) is parsed as <code>if_expr</code>; in statement position as <code>if_stmt</code>.</li>
+<li><code>match</code> in statement position is a match-statement (§10.6).</li>
+<li>Full reserved words (§2.3) in any position → <code>E0290</code>.</li>
+</ul>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.html">Install</a>
+        <a href="../docs.html">Documentation</a>
+        <a href="../support.html">Support</a>
+        <a href="../community.html">Community</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../devlog.html">DevLog</a>
+        <a class="footer-rss" href="../feed.xml" type="application/rss+xml" title="RSS feed for DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

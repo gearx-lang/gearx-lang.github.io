@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6. Expressions and Operators - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="Gear-X DevLog RSS" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.html">Install</a>
+          <a class="nav-link active" href="../docs.html">Documentation</a>
+          <a class="nav-link" href="../support.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.html">Community</a>
+          <a class="nav-link" href="../blog.html">Blog</a>
+          <a class="nav-link" href="../devlog.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.html">Introduction</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.html">Gear-X Learning Guide</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Language Fundamentals</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#1-memulai">1. Getting started</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#2-leksikal">2. Lexical and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#3-tipe">3. Types and value bounds</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#4-fungsi">4. Functions and the end of a body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#5-binding">5. Bindings and names</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#6-operator">6. Integer operators</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#7-shift-logika">7. Bitwise, logic, and precedence</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#8-konversi">8. Explicit conversion</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#9-kontrol">9. Control flow and labels</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#10-panic">10. Main, never, and panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#11-error">11. Errors, propagation, and match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#12-output">12. Standard output</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#appendix-a-error-codes">Appendix A — Error codes</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, References (lend), Methods (Inject), and Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#2-declarations-and-literals">2. Declarations and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#3-copies-and-assignment-roots">3. Copies and assignment roots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#4-copy-parameters">4. Copy parameters</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#5-modifying-multiple-fields-and-whole-values">5. Modifying multiple fields and whole values</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#6-references-to-separate-fields">6. References to separate fields</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#7-immune-configuration-table-without-arrays">7. immune configuration table without arrays</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#8-two-module-flat-encapsulation">8. Two-module flat encapsulation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#9-returning-a-struct-with-built-in-errors">9. Returning a struct with built-in errors</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#10-failure-stops-the-literal">10. Failure stops the literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#11-evaluation-order-and-value-snapshots">11. Evaluation order and value snapshots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#a-diagnostics-checked">A. Diagnostics checked</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#12-methods-and-inject-blocks-on-struct">12. Methods and Inject blocks on struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#13-replacing-the-whole-self-value-and-field-place-chains-p-g-f">13. Replacing the whole self value and field place chains (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#14-cross-module-methods-and-related-functions">14. Cross-module methods and related functions</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#15-enum-comparison-match-and-immune">15. enum, ==/!= comparison, match, and immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#16-inject-blocks-on-enum-and-cross-module-qualification-module-enum-variant">16. Inject blocks on enum and cross-module qualification (module.Enum.Variant)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Language Specification v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.html">0. Overview</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.html">1. Program Structure and Modules</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.html">2. Lexical</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.html">3. Types</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.html">4. Declarations</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.html">5. Bindings and Visibility</a></li>
+<li><a class="sidebar-doc-link active" href="spec-06-expressions-and-operators.html">6. Expressions and Operators</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.html">7. Conversions</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.html">8. Arrays, Slices, and Indexing</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.html">9. Parameter References (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.html">10. Statements and Control</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.html">11. Error Handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.html">12. Standard Library, Testing, rotor.toml, and CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.html">14. Deferred and Reserved</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.html">15. Complete Examples</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.html">16. Diagnostics</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.html">Diagnostics &amp; Support Guide</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="6-expressions-and-operators">6. Expressions and Operators</h1>
+<h2 id="6-1-principles">6.1 Principles</h2>
+<blockquote>
+<p>An operation that can fail has no plain form. The intent MUST be written out.</p>
+</blockquote>
+<ul>
+<li>Both operands of a binary operator <strong>MUST</strong> have identical types (<code>E0412</code>). There is no type promotion. For arithmetic and bitwise operators the message is <code>cannot operate on u16 and u8 without explicit conversion</code>. The hint names a valid conversion function (§7) for the left operand to the right operand's type, in the order <code>widen</code>, <code>narrow</code>, <code>wrap</code>, <code>bitcast</code>, written with the text of that operand: with <code>a: u16</code> and <code>b: u8</code>, <code>a +% b</code> gives <code>use narrow(a) or wrap(a)</code>; with <code>a: u8</code> and <code>b: u16</code>, <code>use widen(a)</code>. If there is no valid function for the left operand, the right operand to the left operand's type (<code>a: f64</code>, <code>b: f32</code>, <code>a +~ b</code> → <code>use widen(b)</code>). If there is none on either side (<code>i64</code> and <code>f64</code>), no hint. Forms not yet available (<code>narrow</code> from float, D-105 (1)) are not named. The operand text is written as in other hints that name an expression: name, literal, field access, and parentheses as-is; calls as the called text followed by <code>(...)</code> (<code>g() +% b</code> → <code>use narrow(g(...)) or wrap(g(...))</code>); other expressions as <code>expression</code> (<code>~w +% b</code> → <code>use narrow(expression) or wrap(expression)</code>). The full source text for those hints is scheduled for v0.0.3.</li>
+<li>The result of an arithmetic operator has the same type as its operands.</li>
+<li><strong>Behavior does not depend on build mode.</strong></li>
+</ul>
+<h2 id="6-2-integer-arithmetic-all-un-in-usize">6.2 Integer arithmetic (all <code>uN</code>, <code>iN</code>, <code>usize</code>)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Result type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a +% b</code>, <code>-%</code>, <code>*%</code></td>
+<td>Wrap modulo 2^N</td>
+<td><code>T</code></td>
+</tr>
+<tr>
+<td>`a +</td>
+<td>b<code>, </code>-</td>
+<td><code>, </code>*</td>
+</tr>
+<tr>
+<td><code>a +? b</code>, <code>-?</code>, <code>*?</code></td>
+<td>Checked</td>
+<td><code>T ? ArithE</code> (<code>Overflow</code>)</td>
+</tr>
+<tr>
+<td><code>a /? b</code></td>
+<td>Divide, rounded <strong>toward zero</strong></td>
+<td><code>T ? ArithE</code> (<code>DivZero</code>; <code>Overflow</code> for <code>MIN /? -1</code>)</td>
+</tr>
+<tr>
+<td><code>a %? b</code></td>
+<td>Remainder; its sign follows <code>a</code></td>
+<td><code>T ? ArithE</code> (<code>DivZero</code>; <code>Overflow</code> for <code>MIN %? -1</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>/</code> and <code>%</code> have no wrap or saturating form.</li>
+<li>For <code>uN</code> with N other than 8/16/32/64, the bounds are 0 and 2^N − 1.</li>
+<li>Saturating <code>+|</code> <code>-|</code> <code>*|</code> on <code>usize</code> are <strong>not yet available</strong> until <code>usize</code> is certified (v0.0.4): <code>E0290</code> <code>saturating operator '+|' on usize is not available yet</code>, hint <code>use '+?' (checked) or '+%' (wrap)</code>.</li>
+</ul>
+<h2 id="6-3-float-arithmetic-f32-f64">6.3 Float arithmetic (<code>f32</code>, <code>f64</code>)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Result type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a +~ b</code>, <code>-~</code>, <code>*~</code>, <code>/~</code></td>
+<td>Raw IEEE 754, the result may be <code>inf</code> / <code>NaN</code></td>
+<td><code>T</code></td>
+</tr>
+<tr>
+<td><code>a +? b</code>, <code>-?</code>, <code>*?</code>, <code>/?</code></td>
+<td>The result MUST be finite</td>
+<td><code>T ? ArithE</code> (<code>NotFinite</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Rounding: round-to-nearest-even. No other mode in v0.1.</li>
+<li><strong>No contraction).</strong> Each float operation is rounded separately to its type. Two operations are never fused into a single rounding (contraction, for example FMA for <code>a *~ b +~ c</code>), neither at compile time (<code>immune</code> values) nor at runtime. This guarantee holds with flags guaranteed by §12.3; flags that can violate it are warned about with <code>W0701</code>.</li>
+<li><code>%?</code> on float = <code>E0415</code>.</li>
+<li>Checked operators <code>+?</code> <code>-?</code> <code>*?</code> <code>/?</code> on float are <strong>not yet available</strong> until float is certified (v0.0.4): <code>E0290</code> <code>checked operator '+?' on f64 is not available yet</code>, hint <code>use '+~' (IEEE arithmetic)</code> (the corresponding raw operator; D-105). The meaning in the table above applies from v0.0.4.</li>
+</ul>
+<h2 id="6-4-bitwise-and-shift">6.4 Bitwise and shift</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Applies to</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a &amp; b</code>, `a</td>
+<td>b<code>, </code>a ^ b`</td>
+<td>Integers (signed and unsigned)</td>
+</tr>
+<tr>
+<td><code>~a</code></td>
+<td>Integer</td>
+<td>Bitwise NOT</td>
+</tr>
+<tr>
+<td><code>a &lt;&lt; n</code>, <code>a &gt;&gt; n</code></td>
+<td><strong>Unsigned only</strong> (<code>E0416</code> for signed)</td>
+<td>Shift; bits shifted out are discarded, incoming bits are 0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Type of the shift amount <code>n</code></strong> (<code>E0417</code> if violated):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type of <code>a</code></th>
+<th>Accepted type of <code>n</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>u8</code></td>
+<td><code>u3</code></td>
+</tr>
+<tr>
+<td><code>u16</code></td>
+<td><code>u4</code></td>
+</tr>
+<tr>
+<td><code>u32</code></td>
+<td><code>u5</code></td>
+</tr>
+<tr>
+<td><code>u64</code></td>
+<td><code>u6</code></td>
+</tr>
+<tr>
+<td>Other <code>uN</code>, <code>usize</code></td>
+<td>Constant literal with a value &lt; N (for <code>usize</code>: &lt; 32)</td>
+</tr>
+</tbody>
+</table></div>
+<p>With this rule, a shift by an amount exceeding the type's width is <strong>impossible by type</strong>.</p>
+<p><strong>One way for one thing.</strong> XOR is only <code>^</code> (there is no <code>xor</code> keyword, <code>E0108</code>). Bitwise NOT is only <code>~a</code>; prefix <code>^a</code> = <code>E0232</code>. There is no AND-NOT operator: write <code>a &amp; ~b</code> (<code>a &amp;^ b</code> = <code>E0107</code>).</p>
+<p><strong>Must not be mixed (<code>E0523</code>).</strong> Adjacent <code>&amp;</code>, <code>|</code>, <code>^</code> without parentheses must be of one kind. <code>a &amp; b &amp; c</code> is valid; <code>a &amp; b | c</code> is rejected, <code>(a &amp; b) | c</code> is accepted. One diagnostic per chain, at the first operator whose kind differs from the chain's first operator. Operators outside this family may be mixed: <code>a &amp; b &lt;&lt; 1</code> means <code>a &amp; (b &lt;&lt; 1)</code>, and <code>a ^ b == c</code> means <code>(a ^ b) == c</code>. <code>and</code> and <code>or</code> are unaffected (§6.5, <code>E0521</code>).</p>
+<h2 id="6-5-logic">6.5 Logic</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Applies to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a and b</code>, <code>a or b</code></td>
+<td><code>bool</code>, short-circuit</td>
+</tr>
+<tr>
+<td><code>not a</code></td>
+<td><code>bool</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The right operand of <code>and</code> / <code>or</code> <strong>MUST NOT</strong> contain a function call (<code>E0520</code>). A call here is every form <code>nama(...)</code>: user functions and <code>std</code>, <code>len</code>, conversion functions (<code>widen</code>, <code>narrow</code>, <code>wrap</code>, <code>bitcast</code>), and data-carrying union construction <code>U.V(e)</code>, even if it has no side effects. Enum values and dataless union variants (<code>U.V</code>) are not calls. If side effects are needed, write it with <code>if</code>.</li>
+<li><code>and</code> and <code>or</code> <strong>MUST NOT</strong> be mixed without parentheses (<code>E0521</code>): <code>a and b or c</code> is rejected, <code>(a and b) or c</code> is accepted.</li>
+<li>No truthiness: <code>if x</code> with <code>x</code> not <code>bool</code> = <code>E0413</code>.</li>
+</ul>
+<h2 id="6-6-comparison">6.6 Comparison</h2>
+<ul>
+<li><code>==</code> <code>!=</code> for: integer, float, <code>bool</code>, enum. <strong>Not</strong> for struct, union, array, slice, error (<code>E0414</code>).</li>
+<li><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code> for: integer and float.</li>
+<li>Float follows IEEE: <code>NaN == NaN</code> is <code>false</code>.</li>
+<li>Comparisons <strong>cannot be chained</strong>: <code>a &lt; b &lt; c</code> = <code>E0522</code>.</li>
+</ul>
+<h2 id="6-7-unary">6.7 Unary</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Applies to</th>
+<th>Result type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-?x</code></td>
+<td>Signed integer, float</td>
+<td><code>T ? ArithE</code> (<code>Overflow</code> for <code>-?MIN</code>; float <code>NaN</code> → <code>NotFinite</code>)</td>
+</tr>
+<tr>
+<td><code>-%x</code></td>
+<td>Integer</td>
+<td><code>T</code> (wrap; <code>-%MIN == MIN</code>; unsigned: 2^N − x)</td>
+</tr>
+<tr>
+<td><code>~x</code></td>
+<td>Integer</td>
+<td><code>T</code></td>
+</tr>
+<tr>
+<td><code>not x</code></td>
+<td><code>bool</code></td>
+<td><code>bool</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>There is no plain <code>-x</code> (except negative literals §2.5) and no <code>+x</code>.</p>
+<p><code>-?x</code> on float is <strong>not yet available</strong> until float is certified (v0.0.4): <code>E0290</code> <code>checked negation '-?' on f64 is not available yet</code>, with no hint.</p>
+<h2 id="6-8-typing-literals-from-context">6.8 Typing literals from context</h2>
+<p><strong>Literal</strong> numbers, strings, array literals, <strong>and <code>widen</code>/<code>narrow</code>/<code>wrap</code>/<code>bitcast</code> conversions</strong> get a type from:</p>
+<ol>
+<li>Binding annotation: <code>const x: u16 = 5;</code></li>
+<li>Parameter type when called: <code>f(5)</code> with <code>f(a: u8)</code>.</li>
+<li>Function return type: <code>return 5;</code></li>
+<li>The other operand in a binary operator whose type is already known, on either side: <code>x +% 1</code> and <code>1 +% x</code> with <code>x: u32</code> → <code>1: u32</code>; <code>0 == x</code> with <code>x: u16</code> → <code>0: u16</code>. If both operands are literals, there is no context (<code>E0403</code>). For shift, the left operand gets its type from the outer context, and the right operand from the table in §6.4. This rule applies to conversions on <strong>both sides</strong> of a binary operator, including comparisons: <code>wrap(x) == b</code> and <code>b == wrap(x)</code> are both valid if <code>b</code> has a clear type. If there is no context from either side: <code>E0403</code>.</li>
+<li>Field type in a struct literal, element type in an array literal, variant type in union construction.</li>
+</ol>
+<p>If there is no context: <code>E0403</code>. There is no default type like <code>i32</code> in C.</p>
+<p>Character literals are always <code>u8</code> (§2.5); a type from context means implicit conversion. <code>const c: u16 = widen('a');</code></p>
+<h2 id="6-9-precedence-high-low">6.9 Precedence (high → low)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Operator</th>
+<th>Associativity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Postfix: call <code>()</code>, field <code>.</code>, index <code>[]</code>, <code>?</code>, <code>?(S)</code></td>
+<td>Left</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Prefix: <code>-?</code> <code>-%</code> <code>~</code> <code>not</code></td>
+<td>Right</td>
+</tr>
+<tr>
+<td>3</td>
+<td>`*% *</td>
+<td>*? *~ /? %? /~`</td>
+</tr>
+<tr>
+<td>4</td>
+<td>`+% +</td>
+<td>+? +~ -% -</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>&lt;&lt; &gt;&gt;</code></td>
+<td>Left</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>&amp;</code></td>
+<td>Left</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>^</code></td>
+<td>Left</td>
+</tr>
+<tr>
+<td>8</td>
+<td>`</td>
+<td>`</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>== != &lt; &lt;= &gt; &gt;=</code></td>
+<td>Non-associative</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>and</code></td>
+<td>Left</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>or</code></td>
+<td>Left</td>
+</tr>
+</tbody>
+</table></div>
+<p>An important consequence: <code>?</code> binds tighter than binary operators. <code>a +? b?</code> means <code>a +? (b?)</code>, which is an error because <code>b</code> is not a result (<code>E0601</code>). <strong>Write <code>(a +? b)?</code>.</strong></p>
+<p><code>&amp;</code> binds tighter than comparison (like Go and Rust, unlike C): <code>x &amp; 1 == 1</code> means <code>(x &amp; 1) == 1</code>. The same applies to <code>^</code> and <code>|</code>.</p>
+<p>Because <code>&amp;</code>, <code>^</code>, and <code>|</code> may not be mixed without parentheses (<code>E0523</code>, §6.4), levels 6, 7, and 8 only determine their relation to other operators (shift, arithmetic, comparison), not the relation among the three.</p>
+<h2 id="6-10-other-expressions">6.10 Other expressions</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>f(a, lend b, lend mut c)</code></td>
+<td>Function call (§9 for <code>lend</code>)</td>
+</tr>
+<tr>
+<td><code>s.field</code></td>
+<td>Struct field access</td>
+</tr>
+<tr>
+<td><code>o.f(a)</code>, <code>mut o.f(a)</code>, <code>T.f(a)</code></td>
+<td>Method call on a type (§4.7): receiver <code>self: lend</code>, receiver <code>self: lend mut</code>, no receiver</td>
+</tr>
+<tr>
+<td><code>T { f: e, ... }</code></td>
+<td>Struct literal. <strong>All</strong> fields are required exactly once (<code>E0430</code>). There are no default values. Fields are evaluated in written order (§6.11). Struct literal with private fields only in the owning module (<code>E0432</code>, §4.2)</td>
+</tr>
+<tr>
+<td><code>[a, b, c]</code></td>
+<td>Array literal. The number of elements MUST equal <code>N</code> from context (<code>E0431</code>)</td>
+</tr>
+<tr>
+<td><code>U.V(e)</code>, <code>U.V</code>, <code>m.U.V(e)</code>, <code>m.U.V</code></td>
+<td>Union construction; <code>m.U.V</code> for a <code>pub</code> union from module <code>m</code></td>
+</tr>
+<tr>
+<td><code>E.V</code>, <code>m.E.V</code> (enum)</td>
+<td>Enum value; <code>m.E.V</code> for a <code>pub</code> enum from module <code>m</code></td>
+</tr>
+<tr>
+<td><code>if c { e1 } else { e2 }</code></td>
+<td>If-expression (§10.4)</td>
+</tr>
+<tr>
+<td><code>match x { ... }</code></td>
+<td>Match-expression (§10.6)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Struct literals <strong>MUST NOT</strong> appear in an <code>if</code>/<code>while</code> condition or a <code>match</code> subject (<code>E0230</code>), anywhere inside it, except inside <code>( )</code>, <code>[ ]</code>, or call arguments): <code>if (P { x: 3 }).x == 3 { }</code> and <code>if f(P { x: 3 }) { }</code> are valid, <code>if P { x: 3 }.x == 3 { }</code> = <code>E0230</code>.</p>
+<h2 id="6-11-order-of-evaluation">6.11 Order of evaluation</h2>
+<ul>
+<li>Expressions are evaluated left to right, in reading order: left operand before right operand, call arguments from left to right, and subexpressions before the expressions containing them.</li>
+<li>The right-hand side of <code>and</code> / <code>or</code> is evaluated only if the result is not yet determined by the left-hand side. Of the branches of an <code>if</code>-expression, only the selected branch is evaluated.</li>
+<li>If an operand of <code>?</code> fails, evaluation stops at that point and the error is propagated: effects that occurred before that point have already happened, those after it have not.</li>
+<li>The <code>for</code> range bounds are evaluated exactly once, <code>start</code> then <code>end</code>, before the first iteration.</li>
+</ul>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.html">Install</a>
+        <a href="../docs.html">Documentation</a>
+        <a href="../support.html">Support</a>
+        <a href="../community.html">Community</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../devlog.html">DevLog</a>
+        <a class="footer-rss" href="../feed.xml" type="application/rss+xml" title="RSS feed for DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

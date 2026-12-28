@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4. Declarations - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="Gear-X DevLog RSS" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.html">Install</a>
+          <a class="nav-link active" href="../docs.html">Documentation</a>
+          <a class="nav-link" href="../support.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.html">Community</a>
+          <a class="nav-link" href="../blog.html">Blog</a>
+          <a class="nav-link" href="../devlog.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.html">Introduction</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.html">Gear-X Learning Guide</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Language Fundamentals</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#1-memulai">1. Getting started</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#2-leksikal">2. Lexical and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#3-tipe">3. Types and value bounds</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#4-fungsi">4. Functions and the end of a body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#5-binding">5. Bindings and names</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#6-operator">6. Integer operators</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#7-shift-logika">7. Bitwise, logic, and precedence</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#8-konversi">8. Explicit conversion</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#9-kontrol">9. Control flow and labels</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#10-panic">10. Main, never, and panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#11-error">11. Errors, propagation, and match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#12-output">12. Standard output</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#appendix-a-error-codes">Appendix A — Error codes</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, References (lend), Methods (Inject), and Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#2-declarations-and-literals">2. Declarations and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#3-copies-and-assignment-roots">3. Copies and assignment roots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#4-copy-parameters">4. Copy parameters</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#5-modifying-multiple-fields-and-whole-values">5. Modifying multiple fields and whole values</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#6-references-to-separate-fields">6. References to separate fields</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#7-immune-configuration-table-without-arrays">7. immune configuration table without arrays</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#8-two-module-flat-encapsulation">8. Two-module flat encapsulation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#9-returning-a-struct-with-built-in-errors">9. Returning a struct with built-in errors</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#10-failure-stops-the-literal">10. Failure stops the literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#11-evaluation-order-and-value-snapshots">11. Evaluation order and value snapshots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#a-diagnostics-checked">A. Diagnostics checked</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#12-methods-and-inject-blocks-on-struct">12. Methods and Inject blocks on struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#13-replacing-the-whole-self-value-and-field-place-chains-p-g-f">13. Replacing the whole self value and field place chains (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#14-cross-module-methods-and-related-functions">14. Cross-module methods and related functions</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#15-enum-comparison-match-and-immune">15. enum, ==/!= comparison, match, and immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#16-inject-blocks-on-enum-and-cross-module-qualification-module-enum-variant">16. Inject blocks on enum and cross-module qualification (module.Enum.Variant)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Language Specification v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.html">0. Overview</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.html">1. Program Structure and Modules</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.html">2. Lexical</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.html">3. Types</a></li>
+<li><a class="sidebar-doc-link active" href="spec-04-declarations.html">4. Declarations</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.html">5. Bindings and Visibility</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.html">6. Expressions and Operators</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.html">7. Conversions</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.html">8. Arrays, Slices, and Indexing</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.html">9. Parameter References (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.html">10. Statements and Control</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.html">11. Error Handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.html">12. Standard Library, Testing, rotor.toml, and CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.html">14. Deferred and Reserved</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.html">15. Complete Examples</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.html">16. Diagnostics</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.html">Diagnostics &amp; Support Guide</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="4-declarations">4. Declarations</h1>
+<p><strong>Visibility.</strong> Top-level items (<code>fn</code>, <code>type</code>, <code>immune</code>, <code>surface</code>) without <code>pub</code> are <strong>private</strong>: they can only be used in their module; from another module = <code>E0305</code>. <code>pub</code> makes them usable from other modules. The same rule applies to functions in an <code>Inject</code> block (§4.7) and struct fields (§4.2).</p>
+<ul>
+<li><code>use</code>, <code>test</code>, <code>Inject:</code>, and domain markers <code>#[...]</code> have no visibility: <code>pub</code> in front of them = <code>E0201</code> with hint <code>use, test, Inject, and #[...] have no visibility; remove pub</code>.</li>
+<li>Variants and their contents (union payload, error set payload field) have no visibility of their own; they follow the visibility of their type. <code>pub</code> in front of a variant or payload field = <code>E0201</code> with hint <code>the data of a variant follows the visibility of its type</code>.</li>
+<li><code>pb</code> and <code>pv</code> at the start of an item or field = <code>E0201</code> with hint <code>items are private by default; write pub for a public item</code> (§2.2).</li>
+</ul>
+<p>The private default is an <strong>exception</strong> to the &quot;no default&quot; principle (struct literal without default values §6.10, <code>var</code> must be initialized <code>E0501</code>, <code>rotor.toml</code> without default values <code>E0701</code>). It is valid because its default is the most restrictive and its mistakes are always caught at compile time (<code>E0305</code>). It is not a precedent for other defaults.</p>
+<h2 id="4-1-functions">4.1 Functions</h2>
+<pre><code class="language-gex">pub fn name(a: T, b: lend U, c: lend mut V) -&gt; R { ... }
+pub fn name(...) -&gt; R ? E { ... }
+</code></pre>
+<ul>
+<li>The return type <strong>MUST</strong> be written, including <code>-&gt; void</code>.</li>
+<li>Functions <code>-&gt; void</code> and <code>-&gt; void ? E</code> may end without <code>return;</code>. Reaching the end of the body is the same as <code>return;</code>: success, with no value.</li>
+<li>Value-returning functions (<code>-&gt; T</code>, <code>-&gt; T ? E</code>) <strong>MUST</strong> <code>return</code> on every path. A path that can reach the end of the body = <code>E0510</code>.</li>
+<li>Functions <code>-&gt; never</code> <strong>MUST NOT</strong> be able to reach the end of the body or <code>return</code> (<code>E0511</code>).</li>
+<li>These rules also apply to <code>main</code> (§11.6): <code>main -&gt; void</code> and <code>main -&gt; void ? E</code> may end without <code>return;</code>.</li>
+<li>There is no overloading, default parameters, or variadics.</li>
+<li>Parameter types <strong>MUST NOT</strong> be <code>void</code> or <code>never</code>, also through an array or slice element (<code>E0426</code>, §3.1; position: parameter name, or <code>[</code> of an array or slice). One signature reports at most one type error, in this order: other type errors (<code>E0401</code>) first, then <code>E0426</code> in the return type, then parameters from the left.</li>
+<li>Top-level functions are called <code>name(...)</code> or <code>module.name(...)</code>. Type-owned functions are written in an <code>Inject</code> block and called <code>o.f(...)</code>, <code>mut o.f(...)</code>, or <code>Type.f(...)</code> (§4.7, §6.10).</li>
+</ul>
+<h2 id="4-2-struct">4.2 Struct</h2>
+<pre><code class="language-gex">pub type User struct {
+    pub id: u32,
+    name_len: u8,
+}
+</code></pre>
+<ul>
+<li>Fields without <code>pub</code> are private: they can only be read or written from the same module; from another module = <code>E0305</code>.</li>
+<li>A struct <strong>MUST</strong> have at least one field (<code>E0421</code>); <code>struct { }</code> is rejected.</li>
+<li>Field names <strong>MUST</strong> be unique within one struct (<code>E0422</code>; the message names the location of the first field).</li>
+<li>Field names <strong>MUST NOT</strong> equal a name in the built-in name table §5.1 (<code>E0423</code>; for <code>trunc</code> with the hint in §5.1). <code>IoE</code> is not in that table (it belongs to <code>std</code>, §11) and is valid as a field name. <strong>Variant</strong> names (enum, union, error) are not subject to this rule, except <code>ok</code> and <code>err</code> (§10.6); <strong>error payload field</strong> names are subject to it. Keywords (§2.2, including <code>void</code> and <code>never</code>) cannot be field names at all: the parser rejects them first with <code>E0201</code>, full reserved words with <code>E0290</code> (§2.3).</li>
+<li>Field types <strong>MUST NOT</strong> be <code>[]T</code> (<code>E0530</code>).</li>
+<li>Field types <strong>MUST NOT</strong> be <code>void</code> or <code>never</code> (<code>E0426</code>, RFC-011): neither has a value that can be stored. Checked at declaration time, also if the struct is never used.</li>
+<li>In v0.0.2 field types <strong>MUST NOT</strong> be an array <code>[N]T</code> and <strong>MUST NOT</strong> be a struct or union that contains an array directly or indirectly (<code>E0424</code>: &quot;arrays inside composite types are available in v0.0.3&quot;). This prohibition is temporary; it is lifted in v0.0.3.</li>
+<li>A struct <strong>MUST NOT</strong> contain itself directly or indirectly, including through a union (<code>E0420</code>; struct <code>S { u: U }</code> with union <code>U { S1: S }</code> = <code>E0420</code>). All declaration prohibitions above are checked at declaration time, not at use time.</li>
+<li>A <code>pub</code> field's type <strong>MUST</strong> be a <code>pub</code> type (<code>E0312</code>: &quot;make the type pub, or make this field private&quot;). A private field may have a private type.</li>
+<li>A <code>pub</code> field may be read and written from another module, even if the struct has private fields.</li>
+<li><strong>A struct literal with at least one private field may only be written in the module that owns the struct</strong> (<code>E0432</code>; the message names the blocking private field and suggests a <code>pub</code> constructor function, e.g. <code>order.new_order(...)</code>). A struct whose fields are all <code>pub</code> may be constructed with a literal anywhere. Copying an entire value (<code>p = q</code>, <code>p = f()</code>) is not subject to this prohibition.</li>
+<li>The <code>align(N)</code> syntax is written immediately after <code>struct</code>: <code>pub type S struct align(16) { ... }</code> (<code>align</code> is a contextual keyword, not a keyword). In v0.0.2 the parser recognizes it and the compiler rejects it with <code>E0290</code> (&quot;align is available in v0.0.3&quot;). The compiler never reorders fields.</li>
+</ul>
+<h2 id="4-3-enum">4.3 Enum</h2>
+<pre><code class="language-gex">pub type Mode enum { Auto, Manual, Off }
+
+pub fn label(m: Mode) -&gt; u32 {
+    return match m {
+        Auto =&gt; 1,
+        Manual =&gt; 2,
+        Off =&gt; 3,
+    };
+}
+</code></pre>
+<ul>
+<li><code>enum</code> is a closed choice <strong>with no data and no visible numeric value</strong>. There is no enum ↔ integer or <code>bool</code> conversion (§6.7), also not through <code>widen</code>/<code>narrow</code>/<code>wrap</code>/<code>bitcast</code>. Size and memory representation are not guaranteed (§3.4; <code>layout</code> in the blueprint).</li>
+<li>At least one variant: empty enum = <code>E0421</code>. Duplicate variant names = <code>E0422</code>. Variant names are <code>PascalCase</code> by convention; variant names are not subject to the built-in name prohibition (§5.1). A variant named <code>ok</code> or <code>err</code> = <code>E0423</code> with hint <code>ok/err are reserved for result patterns; choose another variant name</code>, checked at declaration time, also if the enum is not used.</li>
+<li>Values are written <code>Mode.Auto</code>; from another module <code>m.Mode.Auto</code> (<code>pub</code> enum). A variant that does not exist = <code>E0425</code>.</li>
+<li>Operators: only <code>==</code> and <code>!=</code>, and only when both sides have the <strong>same</strong> enum type: different enums or an integer = <code>E0412</code>. Other operators do not apply to enums.</li>
+<li>An enum is a value type: it may be the type of a <code>const</code>/<code>var</code>, a struct field, a parameter (copy, <code>lend</code>, <code>lend mut</code>), a return value, an error payload, and <code>immune</code> (§4.6). Arrays of enum follow the v0.0.2 array restrictions.</li>
+<li>A private enum <strong>MUST NOT</strong> appear in a <code>pub</code> signature or field (<code>E0312</code>, rule A3).</li>
+<li><code>match</code> on an enum: §10.6. Type-owned functions for an enum: §4.7.</li>
+</ul>
+<h2 id="4-4-union">4.4 Union</h2>
+<pre><code class="language-gex">pub type Cmd union {
+    Set: SetCmd,
+    Target: i32,
+    Status: void,
+}
+</code></pre>
+<ul>
+<li><code>union</code> is a closed choice: each variant carries exactly one value of its type, or carries no data (<code>void</code>). Size and memory representation are not guaranteed (§3.4; <code>layout</code> in the blueprint).</li>
+<li><strong>Declarations</strong> are checked at declaration time, also if the union is never used:
+<ul>
+<li>at least one variant; empty union = <code>E0421</code>;</li>
+<li>duplicate variant names = <code>E0422</code> (the message names &quot;variant&quot; and the location of the first);</li>
+<li>a union <strong>MUST NOT</strong> contain itself, directly (<code>L { Next: L }</code>) or indirectly through another struct or union (<code>E0420</code>);</li>
+<li>in v0.0.2 variant types <strong>MUST NOT</strong> be an array <code>[N]T</code> or a struct/union that contains an array (<code>E0424</code>, temporary until v0.0.3, D-059);</li>
+<li>variant types <strong>MUST NOT</strong> be <code>never</code> (<code>E0426</code>); <code>void</code> only means &quot;variant without data&quot;;</li>
+<li>variant types <strong>MUST NOT</strong> be <code>[]T</code> (<code>E0530</code>);</li>
+<li>a <code>pub</code> union <strong>MUST NOT</strong> have a variant with a private type (<code>E0312</code>, rule A3 RFC-006);</li>
+<li>a variant named <code>ok</code> or <code>err</code> = <code>E0423</code> with hint <code>ok/err are reserved for result patterns; choose another variant name</code>.</li>
+</ul>
+</li>
+<li>Variant names are <code>PascalCase</code> by convention, not enforced (same as enum); variant names are not subject to the built-in name prohibition (§5.1), except <code>ok</code> and <code>err</code> (above). There are no additional prohibitions because of C names: cgen keeps C names from colliding, so variants named <code>tag</code>, <code>payload</code>, <code>Tag</code>, <code>None</code>, <code>p_Set</code>, and <code>Set</code> may exist in one union.</li>
+<li><strong>Construction:</strong> <code>Cmd.Set(x)</code>, <code>Cmd.Target(2500)</code>; a <code>void</code> variant: <code>Cmd.Status</code> without parentheses. From another module: <code>m.Cmd.Set(x)</code>, <code>m.Cmd.Status</code>, only for a <code>pub</code> union (a private union of another module = <code>E0305</code>).
+<ul>
+<li>Arguments <strong>MUST</strong> have exactly the variant's type; there is no implicit conversion (<code>E0412</code>; a literal that does not fit = <code>E0410</code>).</li>
+<li>The argument count <strong>MUST</strong> match the variant (<code>E0412</code>, same as a function call with the wrong number of arguments): a variant with data and no argument (<code>Cmd.Set</code>), a <code>void</code> variant with an argument (<code>Cmd.Status(1)</code>), or more than one argument (<code>Cmd.Set(1, 2)</code>). The message uses one pattern, <code>variant Set of union Cmd ...</code>.</li>
+<li>The payload is not a reference: <code>Cmd.Set(lend x)</code> = <code>E0552</code> (§9 rule 1).</li>
+<li>Arguments are evaluated exactly once, before the union is created. The union stores a <strong>copy</strong>: changing the source variable afterwards does not change the union.</li>
+<li>A variant that does not exist (<code>Cmd.Nope(1)</code>, <code>Cmd.Nope</code>, <code>m.Cmd.Nope</code>) = <code>E0425</code>.</li>
+</ul>
+</li>
+<li>Union contents can only be read through <code>match</code> (§10.6). Direct access <code>c.Set</code> = <code>E0412</code> (hint: <code>the data of a union is read with match</code>).</li>
+<li>A union is a value type: it may be the type of a <code>const</code>/<code>var</code>, a struct field, another union's payload, a parameter (copy, <code>lend</code>, <code>lend mut</code>), a return value, an error payload, and <code>immune</code> (§4.6). A <code>var</code> of union type may be replaced as a whole (<code>c = Cmd.Status;</code>). Arrays of union follow the v0.0.2 array restrictions.</li>
+<li>Operators: none. <code>==</code>/<code>!=</code> on a union = <code>E0414</code>.</li>
+<li><code>match</code> on a union: §10.6. Type-owned functions for a union: §4.7.</li>
+</ul>
+<h2 id="4-5-error-set">4.5 Error set</h2>
+<p>See §11.1.</p>
+<h2 id="4-6-immune">4.6 <code>immune</code></h2>
+<pre><code class="language-gex">pub immune MAX_USERS: u32 = 1_000;
+pub immune ORIGIN: Point = Point { x: 0, y: 0 };
+</code></pre>
+<ul>
+<li>Only at top level. <code>immune</code> inside a function = <code>E0201</code> with hint <code>immune is top-level only; inside a function use const</code>.</li>
+<li>Its value <strong>MUST</strong> be computable at compile time (<code>E0440</code>): literals, another <code>immune</code>, a field of an <code>immune</code> (<code>ORIGIN.x</code>), an enum value (<code>Mode.Off</code>, <code>m.Mode.Off</code>; RFC-008), a union construction whose arguments are constant (<code>Cmd.Status</code>, <code>Cmd.Set(5)</code>, <code>Cmd.Move(Point { x: 1, y: 2 })</code>, <code>Cmd.Set(LIMIT)</code>, <code>m.Cmd.Set(5)</code>; RFC-011), struct/array literals, and wrap/saturating/bitwise/comparison operators. Checked operators here are evaluated at compile time; if they fail, the result is a compile error (<code>E0441</code>).</li>
+<li>Float comparisons (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>) in an <code>immune</code> value are computed as at runtime: NaN is not equal to anything and every comparison with NaN is false except <code>!=</code>; <code>+0</code> equals <code>−0</code>; ±inf compares as a number; <code>f32</code> operands are compared as <code>f32</code>. Float operations in an <code>immune</code> value follow §6.3, including with no contraction.</li>
+<li>Forms not yet available (§6.2, §6.3, §6.7, §7; D-105 (1)) are also <code>E0290</code> in an <code>immune</code> value, with the same text: <code>immune K: f64 = (1.5 +? 2.0)?;</code>, <code>immune K: usize = 1 +| 2;</code>, and <code>narrow</code> from a float (previously <code>E0440</code>).</li>
+<li>A <code>usize</code> value <strong>MUST</strong> be the same on 32-bit and 64-bit targets (§7). Every <code>usize</code> operation in an <code>immune</code> value is computed for both widths; if the results differ, or a checked operation fails on only one width, <code>E0440</code> at that operation (the left operand for binary operators, the operator for unary), with the message <code>result of '-%' on usize depends on whether usize has 32 or 64 bits</code> and hint <code>an immune value must be the same on every target; use u64 for this value</code>. The operator names in the message are those of that operation. Examples: <code>0 -% 1</code>, <code>65536 *% 65536</code>, <code>65536 &lt;&lt; 16</code>, <code>~0</code>, <code>-%1</code>, <code>(4294967295 +? 1)?</code>, and <code>A +% 1</code> with <code>immune A: usize = 4294967295;</code>. A checked operation that fails on both widths, for example <code>(0 -? 1)?</code>, remains <code>E0441</code>.</li>
+<li>The type <strong>MUST NOT</strong> be <code>[]T</code>.</li>
+<li>In v0.0.2 the type <strong>MUST NOT</strong> be an array or a struct that contains an array (<code>E0424</code>); the example <code>immune GREETING: [5]u8 = &quot;hello&quot;;</code> applies from v0.0.3.</li>
+<li>The type of a <code>pub immune</code> <strong>MUST</strong> be a <code>pub</code> type (<code>E0312</code>).</li>
+<li>The type <strong>MUST NOT</strong> be <code>void</code> or <code>never</code> (<code>E0426</code> at the start of the declaration, §3.1).</li>
+<li>An <code>immune</code>'s type is checked before its value, and one <code>immune</code> reports at most one error (§16): <code>E0401</code>, <code>E0424</code>, <code>E0426</code>, and <code>E0312</code> beat <code>E0410</code>, <code>E0440</code>, and <code>E0441</code>.</li>
+<li>An <code>immune</code> of struct type is valid, including nested structs; its fields may be read in functions and in other <code>immune</code> values. <code>ORIGIN.x = 5</code> = <code>E0502</code> and <code>lend mut ORIGIN</code> = <code>E0550</code>.</li>
+<li>An <code>immune</code> of union type is valid (<code>pub immune DEFAULT_CMD: Cmd = Cmd.Status;</code>); its contents are read through <code>match DEFAULT_CMD { ... }</code>. <code>DEFAULT_CMD = ...</code> = <code>E0502</code> and <code>lend mut DEFAULT_CMD</code> = <code>E0550</code>. A construction argument that is not a constant = <code>E0440</code>.</li>
+<li>An <code>immune</code> literal that has a private field from another module = <code>E0432</code> (§4.2); such a constant is provided by the owning module.</li>
+<li><strong>Guarantee boundary</strong>:
+<ul>
+<li><strong>Guaranteed by the language:</strong> no Gear-X code, including blueprints, can write through the name of an <code>immune</code> (<code>E0502</code>, <code>E0550</code>). This rule <strong>MUST</strong> still hold when blueprints, raw, and FFI arrive (v0.2): a blueprint <strong>MUST NOT</strong> take a writable address of an <code>immune</code>.</li>
+<li><strong>Not guaranteed:</strong> physical location (<code>.rodata</code>, flash, RAM) and protection from raw pointers or external C code. That is the concern of the target, linker, and later <code>layout</code> in the blueprint (v0.0.6). In v0.0.2 <code>immune</code> is translated to C <code>static const</code>; its placement is determined by the target and linker (on many AVR chips, <code>const</code> data is copied to RAM; with optimization, the value may be folded).</li>
+</ul>
+</li>
+<li>In v0.1 there is no <code>const</code> or <code>var</code> at top level. <strong>There is no mutable global state.</strong></li>
+</ul>
+<h2 id="4-7-inject-block-type-owned-functions">4.7 <code>Inject</code> Block (type-owned functions)</h2>
+<pre><code class="language-gex">pub type Counter struct {
+    value: u32,
+}
+
+Inject: Counter {
+    pub fn new() -&gt; Counter {
+        return Counter { value: 0 };
+    }
+
+    pub fn get(self: lend) -&gt; u32 {
+        return self.value;
+    }
+
+    pub fn bump(self: lend mut) -&gt; void ? ArithE {
+        self.value = (self.value +? 1)?;
+    }
+}
+
+pub fn main() -&gt; void ? ArithE {
+    var c = Counter.new();
+    mut c.bump()?;
+    const v: u32 = c.get();
+}
+</code></pre>
+<ul>
+<li><code>Inject: Name { ... }</code> is a top-level declaration <strong>without</strong> visibility (<code>pub Inject:</code> = <code>E0201</code>, §4). <code>Name</code> <strong>MUST</strong> be a user-made <code>struct</code>, <code>enum</code>, or <code>union</code> type in the <strong>same module</strong>; primitive types, error sets, and types from other modules = <code>E0313</code>; an unknown name = <code>E0307</code>. <code>Inject</code> for a <code>union</code> is valid since RFC-011 (the temporary <code>E0290</code> rule is revoked).</li>
+<li>At most one <code>Inject</code> block per type (<code>E0314</code>). The block's contents are <strong>only</strong> functions (<code>E0245</code>), each private or <code>pub</code> (§4) and following all rules of §4.1.</li>
+<li>Two functions with the same name in one block = <code>E0306</code> (no overloading). Function names <strong>MUST NOT</strong> equal the name of a <strong>member</strong> of that type, field or variant (<code>E0315</code>; for variants rule P7, RFC-008: <code>Mode.Auto</code> already means the variant). In an enum function with <code>self: lend mut</code>, <code>self = Mode.Manual;</code> is valid and <code>match self { ... }</code> is valid; <code>Mode.Auto.f()</code> = <code>E0553</code> (temporary value). Same for a union: <code>self = Cmd.Status;</code> and <code>match self { ... }</code> are valid; <code>Cmd.Status.f()</code> and <code>Cmd.Set(1).f()</code> = <code>E0553</code>; a function name equal to a variant name = <code>E0315</code>.</li>
+<li><strong>Receiver.</strong> A function with a receiver writes the receiver keyword (§2.2) as the <strong>first</strong> parameter with a mode only: <code>self: lend</code> or <code>self: lend mut</code>. Its type is not written; its type is always <code>Name</code>. With a type = <code>E0241</code>; without a mode = <code>E0242</code>; not the first parameter = <code>E0243</code>; in a function outside an <code>Inject</code> block = <code>E0244</code>; the receiver keyword used as any name = <code>E0240</code>. Error messages about a receiver always mention the word &quot;receiver&quot; and its keyword.</li>
+<li>There are no type aliases (<code>Self</code>). Fields and other functions are accessed only through <code>self.</code>; a bare field name never means <code>self.field</code>.</li>
+<li><code>self: lend</code> = read reference (<code>self.value = ...</code> = <code>E0551</code>); <code>self: lend mut</code> = write reference. There is no copy receiver.</li>
+<li>A function without a receiver (for example <code>new</code>) is a regular function; <code>new</code> is not a special name and there is no automatic constructor.</li>
+<li>Calls (§6.10): a <code>self: lend</code> function only via <code>o.f(...)</code>; a <code>self: lend mut</code> function only via <code>mut o.f(...)</code>; a function without a receiver only via <code>Type.f(...)</code> (across modules <code>module.Type.f(...)</code>). Without <code>mut</code> for <code>self: lend mut</code> = <code>E0570</code>; <code>mut</code> elsewhere = <code>E0571</code>; wrong-kind forms (<code>Type.f(lend o)</code>, <code>o.new()</code>) = <code>E0572</code>; <code>mut</code> not followed by <code>place.f(...)</code> = <code>E0246</code>; a name not in the block = <code>E0317</code>.</li>
+<li><code>o</code> <strong>MUST</strong> be a place (§9 rule 2). A temporary value receiver (<code>make().get()</code>, <code>a[i]?.get()</code>) = <code>E0553</code>, also for read functions; reading a field from a temporary value (<code>make().x</code>) remains valid.</li>
+<li>The receiver is the first reference argument: <code>o.f(a)</code> = <code>f(lend o, a)</code> and <code>mut o.f(a)</code> = <code>f(lend mut o, a)</code>, with all the rules and codes of §9 (<code>E0550</code>, <code>E0553</code>, <code>E0554</code>). Inside the function, <code>mut self.g()</code> and <code>g(lend mut self)</code> only when <code>self: lend mut</code>.</li>
+<li>Visibility: a private type <strong>MUST NOT</strong> have a <code>pub</code> function in its <code>Inject</code> block, and a <code>pub</code> function <strong>MUST NOT</strong> use a private type in its signature, including a private error set in <code>-&gt; T ? E</code> (<code>E0312</code>, RFC-012). A private function from another module = <code>E0305</code>. Functions in the block may use private fields of its type (same module); another module cannot add functions to that type.</li>
+<li>Static dispatch: one call = one function known at compile time; no interfaces, inheritance, or vtables. The cost of <code>o.f()</code> is the same as <code>f(lend o)</code>.</li>
+<li>An <code>Inject</code> block is outside <code>Obey</code> and cannot be changed by a blueprint. <code>Inject</code> is not dependency injection.</li>
+</ul>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.html">Install</a>
+        <a href="../docs.html">Documentation</a>
+        <a href="../support.html">Support</a>
+        <a href="../community.html">Community</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../devlog.html">DevLog</a>
+        <a class="footer-rss" href="../feed.xml" type="application/rss+xml" title="RSS feed for DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

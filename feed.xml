@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Gear-X DevLog</title>
+    <link>devlog.html</link>
+    <atom:link href="feed.xml" rel="self" type="application/rss+xml"/>
+    <description>A record of changes to the Gear-X language and compiler over time.</description>
+    <language>en</language>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <generator>gearx-web-v2</generator>
+    <item>
+      <title>Beta Release v0.0.1 — December 2, 2026</title>
+      <link>devlog.html#december-2-2026</link>
+      <guid isPermaLink="false">gearx-devlog-en-beta-release-v0-0-1-2026-12-02</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;
+&lt;li&gt;Errors for non-UTF-8 bytes in character literals are now reported at the start of the literal, matching other character literal errors.&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Beta Release v0.0.1 — November 30, 2026</title>
+      <link>devlog.html#november-30-2026</link>
+      <guid isPermaLink="false">gearx-devlog-en-beta-release-v0-0-1-2026-11-30</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;
+&lt;li&gt;Checking of string contents, character literals, and comments was tightened. Escape errors are now reported at the &lt;code&gt;\&lt;/code&gt; position, and a line break right after &lt;code&gt;\&lt;/code&gt; ends the string.&lt;/li&gt;
+&lt;li&gt;Bidirectional text direction characters inside strings and comments are handled safely in line with CVE-2021-42574 protection.&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Beta Release v0.0.1 — November 27, 2026</title>
+      <link>devlog.html#november-27-2026</link>
+      <guid isPermaLink="false">gearx-devlog-en-beta-release-v0-0-1-2026-11-27</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;
+&lt;li&gt;Raw text direction characters in strings and comments are now rejected with &lt;code&gt;E0101&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;u64&lt;/code&gt; indices are never treated as safe without checks, and non-literal indices are considered able to overlap any other index.&lt;/li&gt;
+&lt;li&gt;Build configuration was hardened: &lt;code&gt;build.out&lt;/code&gt; segments starting with &lt;code&gt;-&lt;/code&gt; or &lt;code&gt;@&lt;/code&gt; are rejected, and the file path passed to the C compiler must be a valid relative or absolute path.&lt;/li&gt;
+&lt;li&gt;Programs terminated by a signal now report exit code 128 + signal number instead of 255.&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Beta Release v0.0.1 — November 26, 2026</title>
+      <link>devlog.html#november-26-2026</link>
+      <guid isPermaLink="false">gearx-devlog-en-beta-release-v0-0-1-2026-11-26</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;
+&lt;li&gt;The &lt;code&gt;E0410&lt;/code&gt; hint for &lt;code&gt;usize&lt;/code&gt; literals now only appears when the value fits in &lt;code&gt;u64&lt;/code&gt;; negative values and values above &lt;code&gt;18446744073709551615&lt;/code&gt; no longer get a misleading hint.&lt;/li&gt;
+&lt;li&gt;The hint text for mixed-type operands in &lt;code&gt;E0412&lt;/code&gt; was adjusted to match compiler behavior.&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Beta Release v0.0.1 — November 25, 2026</title>
+      <link>devlog.html#november-25-2026</link>
+      <guid isPermaLink="false">gearx-devlog-en-beta-release-v0-0-1-2026-11-25</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;
+&lt;li&gt;Integer literals typed &lt;code&gt;f32&lt;/code&gt; or &lt;code&gt;f64&lt;/code&gt; are now rounded correctly regardless of length, and values that become infinite are reported as &lt;code&gt;E0410&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Float literals are rounded directly to the target type without double rounding.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;usize&lt;/code&gt; operations inside &lt;code&gt;immune&lt;/code&gt; are no longer computed with 64-bit width, and width-dependent operations are rejected with &lt;code&gt;E0440&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Hints for arithmetic and overflow operations were made more accurate for the operand types.&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Beta Release v0.0.1 — November 24, 2026</title>
+      <link>devlog.html#november-24-2026</link>
+      <guid isPermaLink="false">gearx-devlog-en-beta-release-v0-0-1-2026-11-24</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;usize&lt;/code&gt; literals must fit in 32 bits; larger values are rejected with &lt;code&gt;E0410&lt;/code&gt; and a suggestion to use &lt;code&gt;u64&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Float literals that overflow or become zero after rounding are rejected with &lt;code&gt;E0410&lt;/code&gt;, including inside &lt;code&gt;immune&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Conversion hints for mixed-type operands now name the correct conversion function for the left operand, then the right.&lt;/li&gt;
+&lt;li&gt;Saturating and checked arithmetic operators on &lt;code&gt;usize&lt;/code&gt; and float, as well as some narrowing float conversions, are temporarily rejected with &lt;code&gt;E0290&lt;/code&gt; until the next release.&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Beta Release v0.0.1 — November 23, 2026</title>
+      <link>devlog.html#november-23-2026</link>
+      <guid isPermaLink="false">gearx-devlog-en-beta-release-v0-0-1-2026-11-23</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;
+&lt;li&gt;Conversion hints on &lt;code&gt;E0412&lt;/code&gt; now only appear for bool, enum, struct, and union.&lt;/li&gt;
+&lt;li&gt;Using &lt;code&gt;wrap&lt;/code&gt; and &lt;code&gt;bitcast&lt;/code&gt; with floats, and unsupported &lt;code&gt;narrow&lt;/code&gt; cases, are reported with &lt;code&gt;E0412&lt;/code&gt;; converting to the same type uses &lt;code&gt;E0450&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;The error message for &lt;code&gt;#[blueprint]&lt;/code&gt; was fixed to say it is not available yet rather than not available in v0.1.&lt;/li&gt;
+&lt;li&gt;Integer type names only accept canonical spelling; names like &lt;code&gt;u08&lt;/code&gt; are rejected with a hint for the correct spelling.&lt;/li&gt;
+&lt;li&gt;Error messages for &lt;code&gt;return error&lt;/code&gt;, built-in module names, and unknown error variants were made clearer.&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Beta Release v0.0.1 — November 22, 2026</title>
+      <link>devlog.html#november-22-2026</link>
+      <guid isPermaLink="false">gearx-devlog-en-beta-release-v0-0-1-2026-11-22</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;
+&lt;li&gt;The &lt;code&gt;std&lt;/code&gt; module name and conflicting built-in names are now reported with &lt;code&gt;E0308&lt;/code&gt; and a hint.&lt;/li&gt;
+&lt;li&gt;The hint on &lt;code&gt;E0105&lt;/code&gt; no longer points users to &lt;code&gt;#[blueprint]&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;A binding of the wrong type in &lt;code&gt;return error e;&lt;/code&gt; is reported as &lt;code&gt;E0620&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Duplicate source variants in &lt;code&gt;surface&lt;/code&gt; are reported as &lt;code&gt;E0611&lt;/code&gt;, &lt;code&gt;#[sail]&lt;/code&gt; is rejected with &lt;code&gt;E0290&lt;/code&gt;, and &lt;code&gt;#!&lt;/code&gt; produces only one error.&lt;/li&gt;
+&lt;li&gt;The hint for build error &lt;code&gt;E0706&lt;/code&gt; now mentions a possible compiler bug or C compiler limitation.&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Beta Release v0.0.1 — November 21, 2026</title>
+      <link>devlog.html#november-21-2026</link>
+      <guid isPermaLink="false">gearx-devlog-en-beta-release-v0-0-1-2026-11-21</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;
+&lt;li&gt;The language was cleaned up: &lt;code&gt;pub&lt;/code&gt; is a new keyword and visibility is private by default.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ok&lt;/code&gt; and &lt;code&gt;err&lt;/code&gt; are no longer keywords and can be used as ordinary names.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;#[blueprint]&lt;/code&gt; is limited to the memory domain only.&lt;/li&gt;
+&lt;li&gt;The entry point must be written as &lt;code&gt;pub fn main&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;The &lt;code&gt;wrap&lt;/code&gt; conversion function replaces &lt;code&gt;trunc&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Visibility rules for fields, variants, error sets, and cross-module construction were clarified, including error codes &lt;code&gt;E0201&lt;/code&gt;, &lt;code&gt;E0305&lt;/code&gt;, &lt;code&gt;E0503&lt;/code&gt;, &lt;code&gt;E0613&lt;/code&gt;, and &lt;code&gt;E0705&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;All code examples were updated to follow the new rules.&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Beta Release v0.0.1 — November 19, 2026</title>
+      <link>devlog.html#november-19-2026</link>
+      <guid isPermaLink="false">gearx-devlog-en-beta-release-v0-0-1-2026-11-19</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;
+&lt;li&gt;The language specification document was cleaned up and its filename simplified.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;immune&lt;/code&gt; rules were clarified, including read-only memory guarantees and use inside functions.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;const&lt;/code&gt; is only allowed inside functions; top-level &lt;code&gt;const&lt;/code&gt; is rejected with &lt;code&gt;E0201&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;match&lt;/code&gt; handling for &lt;code&gt;T ? E&lt;/code&gt; results was clarified, and unknown error variants are now reported as &lt;code&gt;E0425&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Built-in error sets got stricter rules, including rejection of &lt;code&gt;[]E&lt;/code&gt; with &lt;code&gt;E0427&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+  </channel>
+</rss>

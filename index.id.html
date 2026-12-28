@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title" >Gear-X the programming language</title>
+  <meta name="description" data-i18n-content="description" content="Kenali Gear-X, bahasa sistem tingkat rendah dengan aritmatika dan penanganan error yang eksplisit. Lihat contoh kode dan cakupan rilis v0.0.1.">
+  <link rel="icon" type="image/png" href="assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="DevLog Gear-X RSS" href="feed.id.xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/home.css">
+</head>
+<body>
+  <a data-i18n="skip" class="skip-link" href="#main">Langsung ke isi</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" data-i18n-aria-label="nav" aria-label="Navigasi utama">
+        <div class="nav-group"><a data-i18n="install" class="nav-link" href="install.id.html">Instalasi</a>
+<a data-i18n="docs" class="nav-link" href="docs.id.html">Dokumentasi</a>
+<a data-i18n="support" class="nav-link" href="support.id.html">Dukungan</a></div>
+        <a class="brand-center" href="index.id.html" data-i18n-aria-label="home" aria-label="Beranda Gear-X">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group"><a data-i18n="community" class="nav-link" href="community.id.html">Komunitas</a>
+<a data-i18n="blog" class="nav-link" href="blog.id.html">Blog</a>
+<a data-i18n="devlog" class="nav-link" href="devlog.id.html">DevLog</a></div>
+      </nav>
+      <div class="language-control" hidden></div>
+      <noscript><p><a href="index.html" lang="en">English</a> | <a href="index.id.html" lang="id">Bahasa Indonesia</a></p></noscript>
+    </div>
+  </header>
+  <main class="site-main" id="main">
+    <section class="hero-grid">
+      <div class="hero-left">
+        <h1 data-i18n="heading" class="hero-title">Gear-X the programming language</h1>
+        <div class="hero-tagline"><p data-i18n="tagline" >Kegembiraan membangun, kebebasan memilih.</p><p data-i18n="audience" >Untuk mereka yang menikmati membangun perangkat lunak.</p></div>
+        <p data-i18n="intro" class="hero-lead">Gear-X adalah bahasa pemrograman <u>general-purpose</u> yang masih dalam pengembangan, dirancang untuk <u>auditability</u>: biaya, kegagalan, dan alokasi sebuah program dapat dibaca dari kode sumbernya. Compilernya, rotor, menerjemahkan kode .gex ke C11 dan menggunakan compiler C untuk menghasilkan executable. C adalah target output, bukan definisi perilaku bahasa.</p>
+        <section class="language-principle" aria-labelledby="explicit-heading">
+          <h2 data-i18n="explicitTitle" id="explicit-heading">Eksplisit sejak dirancang</h2>
+          <p data-i18n="explicitIntro" >Gear-X dirancang agar perilaku program dapat dipahami dari kode sumber, dengan prinsip berikut.</p>
+          <ul><li data-i18n="explicitControlFlow" >Tanpa alur kontrol tersembunyi.</li>
+<li data-i18n="explicitAllocations" >Tanpa alokasi memori tersembunyi.</li>
+<li data-i18n="explicitConversions" >Tanpa konversi tipe implisit.</li>
+<li data-i18n="explicitErrors" >Kontrak error yang eksplisit.</li></ul>
+        </section>
+        <section class="language-principle" aria-labelledby="memory-heading">
+          <div class="principle-heading"><h2 data-i18n="memoryTitle" id="memory-heading">Memori sesuai pilihan Anda</h2><span data-i18n="planned" class="planned-label">Rencana</span></div>
+          <p data-i18n="memoryIntro" >Pilih strategi memori yang sesuai dengan program Anda.</p>
+          <ul><li data-i18n="memoryOptional" >Fasilitas pengelolaan memori yang bersifat opsional.</li>
+<li data-i18n="memoryAllocation" >Alokasi yang dinyatakan secara eksplisit.</li>
+<li data-i18n="memoryGc" >Tanpa garbage collector.</li></ul>
+          <p data-i18n="memoryPlan" class="plan-note">Matrix direncanakan sebagai fasilitas pengelolaan memori opsional. Bagian ini menjelaskan arah pengembangan, bukan fitur yang tersedia pada rilis v0.0.1.</p>
+        </section>
+        <div class="release-note">
+          <h2 data-i18n="statusTitle" >Status dan batasan saat ini</h2><p data-i18n="scopeBody" >Rilis ini mencakup fungsi, const dan var, percabangan, loop, aritmatika integer, error bawaan, dan output teks. Contoh di halaman ini memakai cakupan tersebut.</p><p data-i18n="statusBody" >v0.0.1 diuji pada Linux x86_64, termasuk WSL, dengan GCC dan Clang. Dukungan Windows native belum termasuk cakupan pengujian rilis ini. v0.0.2 sedang dikembangkan; fitur dan sintaksnya masih dapat berubah.</p><p data-i18n="memoryBody" >Rancangan Gear-X menempatkan pengelolaan memori pada kode blueprint yang ditulis programmer. Compiler tidak membuktikan bahwa isi blueprint benar. Blueprint belum termasuk fitur yang disertifikasi pada v0.0.1.</p>
+        </div>
+        <div class="hero-actions"><a data-i18n="docsAction" class="btn btn-primary" href="docs.id.html">Pelajari bahasanya</a> <a data-i18n="installAction" class="btn" href="install.id.html">Cara memasang rotor</a></div>
+      </div>
+      <section class="code-showcase" aria-labelledby="sample-heading">
+        <h2 data-i18n="samples" id="sample-heading" class="sample-heading">Contoh kode:</h2>
+        <div class="showcase-topbar"><div class="showcase-tabs" id="home-tabs" hidden></div></div>
+        <div id="home-example">
+          <p data-i18n="helloNote" id="example-note" class="sample-note">Cetak satu baris. Tanda ? meneruskan error penulisan jika output gagal.</p>
+          <div class="showcase-code-pane"><pre><code id="home-code" class="language-gex">use std;
+
+pub fn main() -&gt; void ? std.IoE {
+    std.print(&quot;Hello, Gear-X!\n&quot;)?;
+}
+</code></pre></div>
+          <div class="showcase-output-wrap">
+            <div class="output-section"><h3 data-i18n="output" class="output-label">Hasil program</h3><pre class="output-body" id="home-output">Hello, Gear-X!
+</pre></div>
+            <div class="output-section"><h3 data-i18n="hex" class="output-label">Byte keluaran (heksadesimal)</h3><pre class="output-body" id="home-hex">48 65 6c 6c 6f 2c 20 47 65 61 72 2d 58 21 0a</pre></div>
+          </div>
+        </div>
+        <noscript>
+          <section>
+            <h3 data-i18n="wrapTab" >Wrap</h3>
+            <p data-i18n="wrapNote" >Operasi +%, -%, dan *% memakai hasil wrap ketika nilai melewati rentang tipe.</p>
+            <pre><code>use std;
+
+pub fn main() -&gt; void ? std.IoE {
+    const counter: u8 = 250;
+    const small: u8 = 5;
+    const factor: u8 = 20;
+    const signed_max: i8 = 127;
+    std.print_uint(widen(counter +% 10))?;
+    std.print(&quot;\n&quot;)?;
+    std.print_uint(widen(small -% 9))?;
+    std.print(&quot;\n&quot;)?;
+    std.print_uint(widen(factor *% 20))?;
+    std.print(&quot;\n&quot;)?;
+    std.print_int(widen(signed_max +% 1))?;
+    std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+            <h4 data-i18n="output" >Hasil program</h4><pre>4
+252
+144
+-128
+</pre>
+            <h4 data-i18n="hex" >Byte keluaran (heksadesimal)</h4><pre>34 0a 32 35 32 0a 31 34 34 0a 2d 31 32 38 0a</pre>
+          </section>
+<section>
+            <h3 data-i18n="checkedTab" >Error aritmatika</h3>
+            <p data-i18n="checkedNote" >Pembagian dengan nol menghasilkan DivZero. Pembagian dan sisa bagi minimum i8 dengan -1 menghasilkan Overflow.</p>
+            <pre><code>use std;
+
+pub fn main() -&gt; void ? std.IoE {
+    const minimum: i8 = -128;
+    const negative_one: i8 = -1;
+    const zero: i8 = 0;
+    match (minimum /? zero) {
+        ok(_) =&gt; std.print(&quot;Unexpected success\n&quot;)?,
+        err(problem) =&gt; explain_arithmetic(problem)?,
+    }
+    match (minimum /? negative_one) {
+        ok(_) =&gt; std.print(&quot;Unexpected success\n&quot;)?,
+        err(problem) =&gt; explain_arithmetic(problem)?,
+    }
+    match (minimum %? negative_one) {
+        ok(_) =&gt; std.print(&quot;Unexpected success\n&quot;)?,
+        err(problem) =&gt; explain_arithmetic(problem)?,
+    }
+}
+fn explain_arithmetic(problem: ArithE) -&gt; void ? std.IoE {
+    match problem {
+        Overflow =&gt; std.print(&quot;Overflow\n&quot;)?,
+        DivZero =&gt; std.print(&quot;DivZero\n&quot;)?,
+        NotFinite =&gt; std.print(&quot;NotFinite\n&quot;)?,
+    }
+}
+</code></pre>
+            <h4 data-i18n="output" >Hasil program</h4><pre>DivZero
+Overflow
+Overflow
+</pre>
+            <h4 data-i18n="hex" >Byte keluaran (heksadesimal)</h4><pre>44 69 76 5a 65 72 6f 0a 4f 76 65 72 66 6c 6f 77
+0a 4f 76 65 72 66 6c 6f 77 0a</pre>
+          </section>
+<section>
+            <h3 data-i18n="conversionTab" >Konversi</h3>
+            <p data-i18n="conversionNote" >widen memperlebar tipe tanpa kehilangan nilai, narrow memeriksa apakah nilai muat di tipe tujuan, wrap mengambil nilai modulo 2^N, dan bitcast mempertahankan pola bit untuk tanda berbeda.</p>
+            <pre><code>use std;
+
+pub fn main() -&gt; void ? std.IoE {
+    const small: u8 = 200;
+    const widened: u16 = widen(small);
+    const packet: u16 = 0x1234;
+    const low_byte: u8 = wrap(packet);
+    std.print_uint(widen(widened))?; std.print(&quot;\n&quot;)?;
+    std.print_uint(widen(low_byte))?; std.print(&quot;\n&quot;)?;
+    match fit_byte(255) {
+        ok(value) =&gt; {
+            std.print_uint(widen(value))?;
+            std.print(&quot;\n&quot;)?;
+        },
+        err(problem) =&gt; explain_arithmetic(problem)?,
+    }
+    match fit_byte(256) {
+        ok(value) =&gt; {
+            std.print_uint(widen(value))?;
+            std.print(&quot;\n&quot;)?;
+        },
+        err(problem) =&gt; explain_arithmetic(problem)?,
+    }
+}
+
+fn fit_byte(value: u16) -&gt; u8 ? ArithE {
+    return narrow(value)?;
+}
+fn explain_arithmetic(problem: ArithE) -&gt; void ? std.IoE {
+    match problem {
+        Overflow =&gt; std.print(&quot;Overflow\n&quot;)?,
+        DivZero =&gt; std.print(&quot;DivZero\n&quot;)?,
+        NotFinite =&gt; std.print(&quot;NotFinite\n&quot;)?,
+    }
+}
+</code></pre>
+            <h4 data-i18n="output" >Hasil program</h4><pre>200
+52
+255
+Overflow
+</pre>
+            <h4 data-i18n="hex" >Byte keluaran (heksadesimal)</h4><pre>32 30 30 0a 35 32 0a 32 35 35 0a 4f 76 65 72 66
+6c 6f 77 0a</pre>
+          </section>
+        </noscript>
+      </section>
+    </section>
+    <section class="dive-card" aria-labelledby="dive-heading">
+      <div class="dive-inner">
+      <h2 data-i18n="diveTitle" id="dive-heading">Menyelam lebih dalam bersama Gear-X</h2>
+      <div class="dive-grid">
+        <article class="dive-column">
+          <h3 data-i18n="diveDocsTitle" >Kenalan lebih jauh dengan Gear-X</h3>
+          <p data-i18n="diveDocsBody" >Kami menyediakan sarana dan dokumentasi untuk mengenal Gear-X dan filosofi di baliknya. Baca lebih lengkap di dokumentasi kami.</p>
+          <a data-i18n="diveDocsAction" class="dive-button" href="docs.id.html">Baca Dokumentasi</a>
+        </article>
+        <article class="dive-column">
+          <h3 data-i18n="diveContributeTitle" >Kontribusi untuk Gear-X</h3>
+          <p data-i18n="diveContributeBody" >Gear-X terbuka untuk semua komunitas. Setiap kontribusi Anda sangat kami hargai. Mari bersama-sama menjadikan Gear-X lebih baik.</p>
+          <a data-i18n="diveContributeAction" class="dive-button" href="#">Kontribusi sekarang</a>
+        </article>
+      </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner">
+    <div class="footer-brand"><img class="footer-logo-img" src="assets/gearx-logo-white.png" data-i18n-alt="logoAlt" alt="Logo Gear-X"><span data-i18n="footer" >Bahasa pemrograman Gear-X</span></div>
+    <div class="footer-links"><a data-i18n="install" class="nav-link" href="install.id.html">Instalasi</a>
+<a data-i18n="docs" class="nav-link" href="docs.id.html">Dokumentasi</a>
+<a data-i18n="support" class="nav-link" href="support.id.html">Dukungan</a>
+<a data-i18n="community" class="nav-link" href="community.id.html">Komunitas</a>
+<a data-i18n="blog" class="nav-link" href="blog.id.html">Blog</a><a class="footer-rss" href="feed.id.xml" type="application/rss+xml" title="Feed RSS DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a></div>
+  </div></footer>
+  <script src="assets/highlight.js"></script>
+  <script src="assets/home-content.js"></script>
+  <script src="assets/home-examples.js"></script>
+  <script src="assets/home.js"></script>
+</body>
+</html>

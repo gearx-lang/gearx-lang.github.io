@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Installing Gear-X - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="Gear-X DevLog RSS" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <a class="nav-link active" href="../install.html">Install</a>
+          <a class="nav-link" href="../docs.html">Documentation</a>
+          <a class="nav-link" href="../support.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.html">Community</a>
+          <a class="nav-link" href="../blog.html">Blog</a>
+          <a class="nav-link" href="../devlog.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.html">Introduction</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.html">Gear-X Learning Guide</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link active" href="install.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Language Fundamentals</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#1-memulai">1. Getting started</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#2-leksikal">2. Lexical and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#3-tipe">3. Types and value bounds</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#4-fungsi">4. Functions and the end of a body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#5-binding">5. Bindings and names</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#6-operator">6. Integer operators</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#7-shift-logika">7. Bitwise, logic, and precedence</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#8-konversi">8. Explicit conversion</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#9-kontrol">9. Control flow and labels</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#10-panic">10. Main, never, and panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#11-error">11. Errors, propagation, and match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#12-output">12. Standard output</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#appendix-a-error-codes">Appendix A — Error codes</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, References (lend), Methods (Inject), and Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#2-declarations-and-literals">2. Declarations and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#3-copies-and-assignment-roots">3. Copies and assignment roots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#4-copy-parameters">4. Copy parameters</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#5-modifying-multiple-fields-and-whole-values">5. Modifying multiple fields and whole values</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#6-references-to-separate-fields">6. References to separate fields</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#7-immune-configuration-table-without-arrays">7. immune configuration table without arrays</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#8-two-module-flat-encapsulation">8. Two-module flat encapsulation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#9-returning-a-struct-with-built-in-errors">9. Returning a struct with built-in errors</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#10-failure-stops-the-literal">10. Failure stops the literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#11-evaluation-order-and-value-snapshots">11. Evaluation order and value snapshots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#a-diagnostics-checked">A. Diagnostics checked</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#12-methods-and-inject-blocks-on-struct">12. Methods and Inject blocks on struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#13-replacing-the-whole-self-value-and-field-place-chains-p-g-f">13. Replacing the whole self value and field place chains (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#14-cross-module-methods-and-related-functions">14. Cross-module methods and related functions</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#15-enum-comparison-match-and-immune">15. enum, ==/!= comparison, match, and immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#16-inject-blocks-on-enum-and-cross-module-qualification-module-enum-variant">16. Inject blocks on enum and cross-module qualification (module.Enum.Variant)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Language Specification v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.html">0. Overview</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.html">1. Program Structure and Modules</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.html">2. Lexical</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.html">3. Types</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.html">4. Declarations</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.html">5. Bindings and Visibility</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.html">6. Expressions and Operators</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.html">7. Conversions</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.html">8. Arrays, Slices, and Indexing</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.html">9. Parameter References (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.html">10. Statements and Control</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.html">11. Error Handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.html">12. Standard Library, Testing, rotor.toml, and CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.html">14. Deferred and Reserved</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.html">15. Complete Examples</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.html">16. Diagnostics</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.html">Diagnostics &amp; Support Guide</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="installing-gear-x">Installing Gear-X</h1>
+<p>The Gear-X compiler is called <code>rotor</code>. It translates <code>.gex</code> source code into C11, then invokes the C compiler on your system to produce a binary program.</p>
+<h2 id="1-system-requirements">1. System Requirements</h2>
+<ul>
+<li><strong>Operating System:</strong> Linux (<code>x86_64</code>) is the current primary target. Windows through WSL2 is only a workaround; native Windows builds are not covered yet.</li>
+<li><strong>C Compiler:</strong> GCC (version 9 minimum) or Clang (version 10 minimum).</li>
+<li><strong>Go:</strong> Version 1.22 minimum (see <code>go.mod</code>).</li>
+<li><strong>Build tools:</strong> <code>git</code> and <code>make</code>.</li>
+</ul>
+<blockquote class="warning-callout" data-footer="Do not use in production">
+<p><strong>Honest note:</strong> Development and builds currently focus on Linux <code>x86_64</code> first because Gear-X is still experimental. Other platforms and architectures, including Windows (with or without WSL2), are not yet tested or guaranteed and may break without notice.</p>
+</blockquote>
+<p class="warning-help">Find an issue? <a href="https://github.com">Help us on GitHub</a>.</p>
+<h2 id="2-building-rotor-from-source">2. Building <code>rotor</code> from Source</h2>
+<p><code>rotor</code> is written in Go. The Makefile's <code>build</code> target runs <code>go build -o bin/rotor ./cmd/rotor</code>.</p>
+<pre><code class="language-bash">git clone https://example.org/gearx.git
+cd gearx
+make build
+</code></pre>
+<p>This produces the binary at <code>bin/rotor</code> (on native Windows: <code>bin/rotor.exe</code>). Check whether the <code>rotor</code> binary is ready to run:</p>
+<pre><code class="language-bash">./bin/rotor --version
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">rotor 0.0.2
+</code></pre>
+<p>Optionally, run the tests or the project's full checks:</p>
+<pre><code class="language-bash">make test
+make check
+</code></pre>
+<p><code>make check</code> runs the hidden-character check, <code>gofmt</code>, <code>go vet</code>, and the full test suite. The Makefile has no <code>install</code> target; run <code>./bin/rotor</code> directly or copy the binary into a directory on <code>PATH</code>, for example:</p>
+<pre><code class="language-bash">sudo install -m 755 bin/rotor /usr/local/bin/rotor
+</code></pre>
+<h2 id="3-creating-your-first-project">3. Creating Your First Project</h2>
+<p>Create a project folder containing a <code>rotor.toml</code> configuration file and a <code>src/</code> folder:</p>
+<pre><code class="language-text">hello/
+├── rotor.toml
+└── src/
+    └── main.gex
+</code></pre>
+<p>Contents of <code>rotor.toml</code>:</p>
+<pre><code class="language-toml">[package]
+name = &quot;hello&quot;
+version = &quot;0.1.0&quot;
+
+[build]
+entry = &quot;src/main.gex&quot;
+cc = &quot;cc&quot;
+cflags = &quot;-O2&quot;
+out = &quot;build&quot;
+</code></pre>
+<p>Contents of <code>src/main.gex</code>:</p>
+<pre><code class="language-gex">use std;
+
+pub fn main() -&gt; void ? std.IoE {
+    std.print(&quot;let's build and soar 🚀\n&quot;)?;
+}
+</code></pre>
+<h2 id="4-running-the-program">4. Running the Program</h2>
+<p>Use <code>rotor run</code> to build and run the program at once, or <code>rotor build</code> to produce only the binary:</p>
+<pre><code class="language-bash">rotor run ./hello
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">let's build and soar 🚀
+</code></pre>
+<p>The compiled output is stored in <code>build/bin/hello</code>, while the translated C11 code can be viewed in <code>build/gen/</code>.</p>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.html">Install</a>
+        <a href="../docs.html">Documentation</a>
+        <a href="../support.html">Support</a>
+        <a href="../community.html">Community</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../devlog.html">DevLog</a>
+        <a class="footer-rss" href="../feed.xml" type="application/rss+xml" title="RSS feed for DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

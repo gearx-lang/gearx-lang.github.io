@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2. Lexical - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="Gear-X DevLog RSS" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.html">Install</a>
+          <a class="nav-link active" href="../docs.html">Documentation</a>
+          <a class="nav-link" href="../support.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.html">Community</a>
+          <a class="nav-link" href="../blog.html">Blog</a>
+          <a class="nav-link" href="../devlog.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.html">Introduction</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.html">Gear-X Learning Guide</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Language Fundamentals</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#1-memulai">1. Getting started</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#2-leksikal">2. Lexical and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#3-tipe">3. Types and value bounds</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#4-fungsi">4. Functions and the end of a body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#5-binding">5. Bindings and names</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#6-operator">6. Integer operators</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#7-shift-logika">7. Bitwise, logic, and precedence</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#8-konversi">8. Explicit conversion</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#9-kontrol">9. Control flow and labels</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#10-panic">10. Main, never, and panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#11-error">11. Errors, propagation, and match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#12-output">12. Standard output</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#appendix-a-error-codes">Appendix A — Error codes</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, References (lend), Methods (Inject), and Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#2-declarations-and-literals">2. Declarations and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#3-copies-and-assignment-roots">3. Copies and assignment roots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#4-copy-parameters">4. Copy parameters</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#5-modifying-multiple-fields-and-whole-values">5. Modifying multiple fields and whole values</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#6-references-to-separate-fields">6. References to separate fields</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#7-immune-configuration-table-without-arrays">7. immune configuration table without arrays</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#8-two-module-flat-encapsulation">8. Two-module flat encapsulation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#9-returning-a-struct-with-built-in-errors">9. Returning a struct with built-in errors</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#10-failure-stops-the-literal">10. Failure stops the literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#11-evaluation-order-and-value-snapshots">11. Evaluation order and value snapshots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#a-diagnostics-checked">A. Diagnostics checked</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#12-methods-and-inject-blocks-on-struct">12. Methods and Inject blocks on struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#13-replacing-the-whole-self-value-and-field-place-chains-p-g-f">13. Replacing the whole self value and field place chains (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#14-cross-module-methods-and-related-functions">14. Cross-module methods and related functions</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#15-enum-comparison-match-and-immune">15. enum, ==/!= comparison, match, and immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#16-inject-blocks-on-enum-and-cross-module-qualification-module-enum-variant">16. Inject blocks on enum and cross-module qualification (module.Enum.Variant)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Language Specification v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.html">0. Overview</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.html">1. Program Structure and Modules</a></li>
+<li><a class="sidebar-doc-link active" href="spec-02-lexical.html">2. Lexical</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.html">3. Types</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.html">4. Declarations</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.html">5. Bindings and Visibility</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.html">6. Expressions and Operators</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.html">7. Conversions</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.html">8. Arrays, Slices, and Indexing</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.html">9. Parameter References (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.html">10. Statements and Control</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.html">11. Error Handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.html">12. Standard Library, Testing, rotor.toml, and CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.html">14. Deferred and Reserved</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.html">15. Complete Examples</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.html">16. Diagnostics</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.html">Diagnostics &amp; Support Guide</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="2-lexical">2. Lexical</h1>
+<h2 id="2-1-characters-and-identifiers">2.1 Characters and identifiers</h2>
+<ul>
+<li>
+<p>Source files: UTF-8. Outside string literals and comments, only ASCII characters are allowed. Outside string literals and comments, one non-ASCII character is <strong>one</strong> <code>E0101</code> error naming that character. A UTF-8 byte order mark (<code>EF BB BF</code>) at the start of a file is also one <code>E0101</code> with the hint &quot;save the file without a BOM&quot;; it is not skipped silently.</p>
+</li>
+<li>
+<p><strong>Bytes that are not valid UTF-8 are rejected anywhere</strong>: in identifiers, strings, character literals, comments, and between tokens (<code>E0101</code>, &quot;byte 0xNN is not UTF-8&quot;). A single contiguous run of bytes that does not form valid UTF-8 is <strong>one</strong> error, reported at its first byte (in a character literal: at the start of the literal, like all character literal errors, §2.5, Q-071); two runs separated by valid bytes are two errors. The lexer continues after that run without follow-on diagnostics. The <code>\xHH</code> escape in strings remains valid (its source is ASCII); valid UTF-8 in strings and comments is accepted and its bytes reach the output.</p>
+</li>
+<li>
+<p><strong>Bidirectional text characters</strong> (U+202A through U+202E and U+2066 through U+2069) <strong>MUST NOT</strong> appear raw in string literals and comments (<code>E0101</code>): such a character makes the source display differently from what rotor reads (&quot;Trojan Source&quot;). Each such character is one <code>E0101</code> at its position, with the exact message <code>bidirectional text control character U+202E is not allowed in a string literal or comment</code> (four-digit hexadecimal code point in uppercase) and the exact hint <code>it can make the source display differently from what rotor reads; in a string, write its bytes with \xHH escapes</code>. The same byte can still be written in a string with <code>\xHH</code>. Other Unicode characters in strings and comments remain valid. Raw C0 control characters and DEL in strings and comments are not yet decided.</p>
+</li>
+<li>
+<p><strong>Every character in the contents of a string literal, character literal, and comment is checked at its own position before being read as an escape</strong>. For every character, including the character immediately after <code>\</code>, the order is:</p>
+<ol>
+<li>End of line or end of file ends the string literal or character literal. A literal that is not closed is <code>unterminated string literal</code> or <code>unterminated character literal</code> at the start of the literal, even if that end of line is immediately after <code>\</code>.</li>
+<li>A byte that is not valid UTF-8: the byte message above, at the position of that byte; in a character literal at the start of the literal (§2.5, Q-071).</li>
+<li>In string literals and comments, a bidirectional text character: the bidirectional text character message above, at the position of that character. In a character literal, a character that is not ASCII: <code>character literal '&lt;c&gt;' is not ASCII</code> with hint <code>character literals hold ASCII only</code>, at the start of the literal; a character that is not printable is displayed as an escape (<code>'\u202e'</code>).</li>
+<li>Only after that is the character after <code>\</code> read as an escape (§2.5).</li>
+</ol>
+<p>A character rejected in steps 1 to 3 is not read as part of an escape: the preceding <code>\</code> gets no escape message, and reading continues after that character. So in a string, a <code>\</code> followed by U+202E is one <code>E0101</code> bidirectional text character at the position of U+202E; <code>\x</code> followed by U+202E is <code>E0101</code> bad hexadecimal escape at the position of <code>\</code> plus <code>E0101</code> bidirectional text character at its position. The character literal <code>'</code>, <code>\</code>, U+202E, <code>'</code> is one <code>E0101</code> <code>character literal '\u202e' is not ASCII</code>. This protection does not depend on the escape list. The list of nine bidirectional text characters is the same as the Trojan Source list (CVE-2021-42574).</p>
+</li>
+<li>
+<p>Whitespace is space, tab, CR, and LF. Other control characters (VT, FF, NUL, DEL, ESC) outside string literals and comments = <code>E0101</code>. Lines are counted from LF alone: CRLF is one line separator, a lone CR is only whitespace.</p>
+</li>
+<li>
+<p>Identifiers: <code>[A-Za-z_][A-Za-z0-9_]*</code>. Uppercase/lowercase carry no meaning to the compiler (they do not control visibility). <code>a</code> and <code>A</code> are two different names.</p>
+</li>
+<li>
+<p><code>_</code> alone is not an identifier. It is used only as a discarded binding in patterns (<code>ok(_)</code>) and in <code>for _ in</code>.</p>
+</li>
+<li>
+<p>Style conventions (not checked by compiler v0.1): types <code>PascalCase</code>, functions and variables <code>snake_case</code>, enum/union/error variants <code>PascalCase</code>, <code>immune</code> <code>UPPER_SNAKE_CASE</code>.</p>
+</li>
+</ul>
+<h2 id="2-2-active-keywords-v0-1">2.2 Active keywords v0.1</h2>
+<pre><code class="language-text">fn type struct enum union error
+pub const var immune use test
+return if else match loop while for in break continue panic
+lend mut and or not true false void never
+surface
+Inject self
+</code></pre>
+<p><code>Inject</code> opens the function block of a type (§4.7); its spelling is exact and case-sensitive, with no alias (<code>inject</code> and other spellings are ordinary identifiers). The old spelling <code>Injct</code> was replaced by RFC-012 with no transition period: <code>Injct: T { ... }</code> is an ordinary syntax error (<code>E0201</code>). <code>self</code> is the <strong>receiver keyword</strong> (§4.7): its spelling is defined in one place and can be changed through an RFC without changing semantics. Other parts of the spec refer to it as the &quot;receiver keyword&quot;.</p>
+<p><strong>Not keywords.</strong> The following words are ordinary identifiers outside their special places:</p>
+<ul>
+<li><code>ok</code> and <code>err</code>: meaningful only as result variants in the <code>match</code> arm over <code>T ? E</code> (§10.6, §11.4). Elsewhere both are ordinary names: variables, parameters, fields, functions, modules.</li>
+<li><code>blueprint</code>, <code>cpu</code>, <code>os</code>: domain names, only inside <code>#[...]</code> (§2.3, §11.5).</li>
+<li><code>align</code>: only immediately after <code>struct</code> (§4.2).</li>
+<li><code>pb</code> and <code>pv</code>: old visibility markers, now ordinary identifiers (<code>var pv: u8 = 0;</code> is valid). Written at the start of an item or field (<code>pb fn f</code>, <code>pv x: u8</code>) = <code>E0201</code> with hint <code>items are private by default; write pub for a public item</code>.</li>
+</ul>
+<h2 id="2-3-reserved-words-and-contextual-keywords">2.3 Reserved words and contextual keywords</h2>
+<p><strong>Fully reserved words</strong> (11 words, rejected with <code>E0290</code> in any position, including as names):</p>
+<pre><code class="language-text">Obey sail anchor row cancel secret declassify budget range collect acute
+</code></pre>
+<p>The <code>E0290</code> message for a reserved word used as a name is neutral and promises no feature: <code>&quot;sail&quot; is a reserved word and cannot be used as a name</code>. The message for features that are indeed postponed (for example <code>struct align</code>, §4.2) does not change.</p>
+<p><strong>Contextual keywords</strong> are special only in the places mentioned; elsewhere they are ordinary identifiers:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Special in</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pg</code> <code>layout</code> <code>map</code> <code>mmio</code> <code>slot</code> <code>bind</code> <code>static</code> <code>noinit</code></td>
+<td>inside a <code>#[blueprint] { ... }</code> block</td>
+<td>blueprint RFC (v0.0.6)</td>
+</tr>
+<tr>
+<td><code>asm</code></td>
+<td>inside a <code>#[cpu] { ... }</code> block</td>
+<td>CPU domain (v0.2+)</td>
+</tr>
+<tr>
+<td><code>blueprint</code> <code>cpu</code> <code>os</code></td>
+<td>as a domain name inside <code>#[...]</code></td>
+<td>§11.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Because all of <code>#[blueprint]</code>, <code>#[cpu]</code>, and <code>#[os]</code> are rejected in v0.1 (§11.5), the contextual keywords in this table are in practice ordinary names in v0.1; the table records the places where they will later be special.</p>
+<p><strong>Memory model keyword rule.</strong> Memory model keywords <strong>MUST</strong> in the future be contextual inside <code>#[blueprint]</code>, never fully reserved.</p>
+<p><strong>Freed words:</strong> <code>expand</code>, <code>targets</code>, <code>with</code>, <code>handle</code>, <code>gpu</code>, <code>ownership</code>, <code>own</code>, <code>linear</code>, <code>copy</code>, <code>move</code> are ordinary identifiers.</p>
+<p><code>Obey</code> is reserved for memory rule approval blocks; the block awaits the blueprint RFC v0.0.6. Its spelling is exact and case-sensitive: <code>obey</code> and other spellings are ordinary identifiers. <code>Inject</code> is active since RFC-007 (§2.2, §4.7).</p>
+<p><strong>Removed keyword.</strong> <code>xor</code> is neither an active keyword nor a postponed feature: it is removed from the language. Using it any where, as an operator or as a name, is <code>E0108</code> (&quot;XOR is written <code>^</code>&quot;), not <code>E0290</code>.</p>
+<p><strong>Domain names.</strong> Inside <code>#[...]</code> (§2.4), the names <code>blueprint</code>, <code>cpu</code>, and <code>os</code> are reserved (<code>E0290</code>, §11.5); other names, including <code>gpu</code>, = <code>E0201</code>. Outside <code>#[...]</code> the three are ordinary identifiers.</p>
+<h2 id="2-4-operators-and-punctuation">2.4 Operators and punctuation</h2>
+<pre><code class="language-text">+%  -%  *%          wrap (integer)
++|  -|  *|          saturation (integer)
++?  -?  *?  /?  %?  checked (integer and float, %? integer only)
++~  -~  *~  /~      raw IEEE (float)
+&amp;  |  ^  ~  &lt;&lt;  &gt;&gt;  bitwise (not is a keyword; XOR is written ^)
+==  !=  &lt;  &lt;=  &gt;  &gt;=
+=   .   ..   ,   :   ;   -&gt;   =&gt;   ?
+(  )  [  ]  {  }
+#[                  domain marker (§11.5): # must be directly attached to [
+</code></pre>
+<p>The lexer <strong>MUST</strong> reject tokens that are not in the list, with a helpful message:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Found</th>
+<th>Code</th>
+<th>Message / hint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code> <code>*</code> <code>/</code> <code>%</code> alone</td>
+<td><code>E0102</code></td>
+<td>plain operators do not exist; use <code>+%</code>, `+</td>
+</tr>
+<tr>
+<td><code>-</code> alone (not a negative literal, §2.5)</td>
+<td><code>E0102</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>!</code> alone</td>
+<td><code>E0103</code></td>
+<td>use <code>not</code></td>
+</tr>
+<tr>
+<td><code>&amp;&amp;</code>, `</td>
+<td></td>
+<td>`</td>
+</tr>
+<tr>
+<td>the exact sequence <code>^[blueprint]</code></td>
+<td><code>E0105</code></td>
+<td>old form; hint <code>^[blueprint] is the old spelling of #[blueprint], which is not available yet; write surface as a top-level item</code></td>
+</tr>
+<tr>
+<td><code>/*</code></td>
+<td><code>E0106</code></td>
+<td>block comments do not exist; use <code>//</code></td>
+</tr>
+<tr>
+<td><code>&amp;^</code> (<code>&amp;</code> immediately followed by <code>^</code>)</td>
+<td><code>E0107</code></td>
+<td>AND-NOT does not exist; write <code>a &amp; ~b</code></td>
+</tr>
+<tr>
+<td><code>xor</code> (anywhere)</td>
+<td><code>E0108</code></td>
+<td><code>xor</code> is removed; XOR is written <code>^</code></td>
+</tr>
+<tr>
+<td><code>#</code> not immediately followed by <code>[</code></td>
+<td><code>E0101</code></td>
+<td><code>#</code> is valid only as <code>#[domain]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><code>E0102</code> hint by operation type.</strong> The hint mentions only the forms valid for the operation's type; if there are none, no hint (as in D-105 (6)). The message does not change.</p>
+<ul>
+<li>
+<p><code>+</code> <code>-</code> <code>*</code> with both operands of the same integer type <code>uN</code> or <code>iN</code>: three-line typed text, unchanged. For <code>usize</code>, the saturation line is not written while <code>usize</code> saturation is not yet available (§6.2):</p>
+<pre><code class="language-text">src/main.gex:2:14: error[E0102]: Gear-X has no plain '+': choose what happens when a + b does not fit in usize
+    hint: want the exact sum or an error?     write a +? b   (checked)
+          want it to wrap around from 0?      write a +% b   (wrap)
+</code></pre>
+<p>The form and label columns remain aligned according to the longest question in the lines that are written.</p>
+</li>
+<li>
+<p><code>/</code> <code>%</code> with one integer type, including <code>usize</code>: single-form text, unchanged.</p>
+</li>
+<li>
+<p>Both operands of the same float type: <code>plain '+' operator is not allowed</code>, hint <code>use '+~' (IEEE arithmetic)</code> (likewise <code>-</code> <code>*</code> <code>/</code> with <code>-~</code> <code>*~</code> <code>/~</code>). <code>%</code> on floats has no hint: floating-point remainder does not exist yet (§6.3).</p>
+</li>
+<li>
+<p>Both operands of another single type (<code>bool</code>, enum, struct, union, array, and so on): the same message, with no hint.</p>
+</li>
+<li>
+<p>Operands of different types, or unknown type: old text, unchanged (<code>use '+%', '+|', '+?', or '+~'</code>; <code>/</code> <code>use '/?' or '/~'</code>; <code>%</code> <code>use '%?'</code>).</p>
+</li>
+<li>
+<p><code>-x</code> (plain unary minus): <code>plain '-' operator is not allowed</code>, hint by operand type: signed integer <code>use '-?' (checked) or '-%' (wrap)</code>; unsigned integer and <code>usize</code> <code>use '-%' (wrap)</code>; float and other types no hint; unknown type <code>use '-?' (checked) or '-%' (wrap)</code>. (<code>-|</code> and <code>-~</code> are not unary operators, §6.7.)</p>
+</li>
+</ul>
+<p>The <code>E0201</code> hint for compound assignment (<code>x += 1</code>) is reported by the parser before the type is known and does not change.</p>
+<p><code>^</code> is always a binary operator token; the lexer does not guess its position and is not whitespace-sensitive. The only exception is the exact character sequence <code>^[blueprint]</code> (<code>E0105</code>). <code>^</code> in prefix position (<code>^x</code>) is rejected by the parser (<code>E0232</code>, §6.4).</p>
+<h2 id="2-5-literals">2.5 Literals</h2>
+<p><strong>Integer</strong></p>
+<ul>
+<li>Decimal <code>123</code>, hexadecimal <code>0xFF</code>, binary <code>0b1010</code>. The <code>_</code> separator may appear <strong>exactly once</strong>, between two digits: <code>1_000</code> is valid; <code>1_</code>, <code>1__0</code>, <code>0x_F</code>, <code>0xF_</code>, <code>0b_1</code> = <code>E0101</code>. (<code>_1</code> is not a numeric literal: per §2.1 it is a valid identifier, and an unknown name is reported as <code>E0307</code>.) Prefixes are lowercase only, <code>0x</code> and <code>0b</code> (hexadecimal digits may be uppercase or lowercase); <code>0XFF</code> and <code>0B1</code> = <code>E0101</code>. Decimal literals must not start with zero except <code>0</code> itself (<code>007</code>, <code>0_7</code> = <code>E0101</code>; there is no octal).</li>
+<li>Literals are <strong>untyped</strong> until they receive a type from context (§6.8). Their value <strong>MUST</strong> fit in that type (<code>E0410</code>). For <code>usize</code>, &quot;fit&quot; means fit in 32 bits, <code>[0, 4294967295]</code>, because <code>usize</code> may be 32 or 64 bits (§7, D-105). The message is <code>literal value '4294967296' does not fit in usize (range [0, 4294967295])</code> with hint <code>usize may have only 32 bits on the target; use u64 for larger values</code>. That hint is only for literals that fit in <code>u64</code>, <code>[4294967296, 18446744073709551615]</code>. Negative literals and literals above <code>18446744073709551615</code> get the same range message without a hint, like <code>u8</code> through <code>u64</code>: <code>literal value '-1' does not fit in usize (range [0, 4294967295])</code>. For <code>f32</code> and <code>f64</code> (§6.8), integer literals are rounded to that type like float literals (round-to-nearest-even), whatever their length: <code>const g: f64 = 18446744073709551616;</code> has value 2^64, and <code>const i: f32 = 16777217;</code> has value 16777216. A literal that after rounding becomes infinity = <code>E0410</code> with the float literal message: <code>literal value '340282366920938463463374607431768211456' does not fit in f32 (its magnitude is above the largest finite f32)</code>.</li>
+<li><strong>Negative literals:</strong> a <code>-</code> token immediately attached (without whitespace) to a numeric literal, at the start position of an expression or after an operator/punctuation, forms a negative literal: <code>-5</code>, <code>-0x10</code>, <code>-1.5</code>. Other than this form, a lone <code>-</code> is <code>E0102</code>.</li>
+</ul>
+<p><strong>Float</strong></p>
+<ul>
+<li><code>digit+ &quot;.&quot; digit+ [ (&quot;e&quot;|&quot;E&quot;) [&quot;+&quot;|&quot;-&quot;] digit+ ]</code>, examples <code>1.5</code>, <code>0.25</code>, <code>6.02e23</code>. The dot and digits on both sides are required.</li>
+<li>There are no <code>NaN</code> or <code>inf</code> literals.</li>
+<li>The value is rounded to the type from context (round-to-nearest-even) and <strong>MUST</strong> fit (<code>E0410</code>, D-105): a literal that after rounding becomes infinity is rejected (<code>literal value '1.0e39' does not fit in f32 (its magnitude is above the largest finite f32)</code>), and so is a nonzero literal that becomes zero (<code>literal value '1.0e-50' does not fit in f32 (it would round to zero)</code>). Normal rounding is valid: <code>0.1</code>, and nonzero subnormal values. Literals written as zero (<code>0.0</code>, <code>-0.0</code>) are valid. This rule applies in all positions, including <code>immune</code>.</li>
+<li>The value after rounding directly to the type is the <strong>only</strong> literal value: used for <code>E0410</code>, for <code>immune</code> values, and in the program. Literals are never rounded twice (for example to <code>f64</code> and then to <code>f32</code>): <code>const a: f32 = 1.00000005960464477550;</code> has value 1.00000011920928955078125, not 1.0; <code>340282356779733661637539395458142568447.0</code> as <code>f32</code> is the largest finite <code>f32</code>; its midpoint <code>340282356779733661637539395458142568448.0</code> rounds to even, becomes infinity, and is rejected (<code>E0410</code>).</li>
+</ul>
+<p><strong>Bool</strong>: <code>true</code>, <code>false</code>.</p>
+<p><strong>Character</strong>: <code>'a'</code>, of type <code>u8</code>, ASCII only. Escapes: <code>\n \t \r \0 \\ \' \&quot;</code> and <code>\xHH</code> (<code>HH</code> ≤ <code>7F</code>).</p>
+<p><strong>String</strong>: <code>&quot;...&quot;</code>, UTF-8 contents, same escapes as character plus full <code>\xHH</code> (<code>00</code>–<code>FF</code>). The type of a string literal is determined by context (§8.4): <code>[]u8</code> or <code>[N]u8</code> with <code>N</code> equal to the exact number of bytes. Its contents are stored in static read-only memory. A bad escape is one <code>E0101</code> per escape. In a string literal its position is the <code>\</code> of that escape, so two bad escapes in one string are reported at two positions. The message is <code>invalid escape sequence '\q'</code> for a printable character, or <code>invalid escape sequence: '\' followed by '\u200e'</code> for a non-printable character, with no hint. <code>\x</code> not followed by two hexadecimal digits is <code>invalid hex escape in string literal</code> with hint <code>write \x and two hex digits, \x00 to \xFF</code>, and the character after <code>\x</code> remains part of the string. In character literals all errors are reported at the start of the literal. A bad escape in a string has no hint, unlike in character literals; noted for v0.0.3 (RV-v0.0.2-25).</p>
+<h2 id="2-6-comments">2.6 Comments</h2>
+<ul>
+<li>Only <code>//</code> to end of line.</li>
+<li>No block comments and no nested comments.</li>
+</ul>
+<h2 id="2-7-separators">2.7 Separators</h2>
+<ul>
+<li>Statements and declarations end with <code>;</code> except those ending with a block <code>{ }</code> (functions, <code>type</code>, <code>if</code>, <code>match</code>, loops, <code>test</code>).</li>
+<li>Newlines have no meaning. There is no automatic <code>;</code> insertion.</li>
+<li>Lists (fields, variants, arguments, array elements) are separated by <code>,</code>. A trailing comma is allowed.</li>
+</ul>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.html">Install</a>
+        <a href="../docs.html">Documentation</a>
+        <a href="../support.html">Support</a>
+        <a href="../community.html">Community</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../devlog.html">DevLog</a>
+        <a class="footer-rss" href="../feed.xml" type="application/rss+xml" title="RSS feed for DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6. Ekspresi dan operator - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="DevLog Gear-X RSS" href="../feed.id.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Navigasi Utama">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.id.html">Install</a>
+          <a class="nav-link active" href="../docs.id.html">Docs</a>
+          <a class="nav-link" href="../support.id.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.id.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.id.html">Community</a>
+          <a class="nav-link" href="../blog.id.html">Blog</a>
+          <a class="nav-link" href="../devlog.id.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.id.html">Pengantar</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.id.html">Panduan Belajar Gear-X</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.id.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.id.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Materi Dasar Bahasa</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#1-memulai">1. Memulai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#2-leksikal">2. Leksikal dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#3-tipe">3. Tipe dan batas nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#4-fungsi">4. Fungsi dan akhir body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#5-binding">5. Binding dan nama</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#6-operator">6. Operator integer</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#7-shift-logika">7. Bitwise, logika, dan presedensi</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#8-konversi">8. Konversi eksplisit</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#9-kontrol">9. Kontrol alur dan label</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#10-panic">10. Main, never, dan panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#11-error">11. Error, propagasi, dan match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#12-output">12. Output standar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#lampiran-a-kode-error">Lampiran A — Kode error</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, Referensi (lend), Method (Inject), dan Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#2-deklarasi-dan-literal">2. Deklarasi dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#3-salinan-dan-akar-assignment">3. Salinan dan akar assignment</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#4-parameter-salinan">4. Parameter salinan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#5-mengubah-beberapa-field-dan-seluruh-nilai">5. Mengubah beberapa field dan seluruh nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#6-referensi-field-yang-terpisah">6. Referensi field yang terpisah</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#7-tabel-konfigurasi-immune-tanpa-array">7. Tabel konfigurasi immune tanpa array</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#8-enkapsulasi-dua-modul-datar">8. Enkapsulasi dua modul datar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#9-mengembalikan-struct-dengan-error-bawaan">9. Mengembalikan struct dengan error bawaan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#10-kegagalan-menghentikan-literal">10. Kegagalan menghentikan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#11-urutan-evaluasi-dan-snapshot-nilai">11. Urutan evaluasi dan snapshot nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#a-diagnostik-yang-diperiksa">A. Diagnostik yang diperiksa</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#12-method-dan-blok-inject-pada-struct">12. Method dan blok Inject pada struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#13-penggantian-seluruh-nilai-self-dan-rantai-tempat-field-p-g-f">13. Penggantian seluruh nilai self dan rantai tempat field (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#14-method-dan-fungsi-terkait-lintas-modul">14. Method dan fungsi terkait lintas modul</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#15-enum-perbandingan-match-dan-immune">15. enum, perbandingan ==/!=, match, dan immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#16-blok-inject-pada-enum-dan-kualifikasi-lintas-modul-modul-enum-varian">16. Blok Inject pada enum dan kualifikasi lintas modul (modul.Enum.Varian)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Spesifikasi Bahasa v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.id.html">0. Ringkasan</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.id.html">1. Struktur program dan modul</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.id.html">2. Leksikal</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.id.html">3. Tipe</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.id.html">4. Deklarasi</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.id.html">5. Binding dan visibilitas</a></li>
+<li><a class="sidebar-doc-link active" href="spec-06-expressions-and-operators.id.html">6. Ekspresi dan operator</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.id.html">7. Konversi</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.id.html">8. Array, slice, indeks</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.id.html">9. Referensi Parameter (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.id.html">10. Statement dan kontrol</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.id.html">11. Error handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.id.html">12. Library standar, test, rotor.toml, CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.id.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.id.html">14. Ditunda dan dicadangkan</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.id.html">15. Contoh lengkap</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.id.html">16. Diagnostik</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.id.html">Panduan Diagnostik &amp; Dukungan</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="6-ekspresi-dan-operator">6. Ekspresi dan operator</h1>
+<h2 id="6-1-prinsip">6.1 Prinsip</h2>
+<blockquote>
+<p>Operasi yang bisa gagal tidak punya bentuk polos. Niatnya wajib ditulis.</p>
+</blockquote>
+<ul>
+<li>Kedua operand operator biner <strong>MUST</strong> bertipe identik (<code>E0412</code>). Tidak ada promosi tipe. Untuk operator aritmetika dan bitwise pesannya <code>cannot operate on u16 and u8 without explicit conversion</code>. Hint-nya menyebut fungsi konversi yang sah (§7) untuk operand kiri ke tipe operand kanan, urut <code>widen</code>, <code>narrow</code>, <code>wrap</code>, <code>bitcast</code>, ditulis dengan teks operand itu: dengan <code>a: u16</code> dan <code>b: u8</code>, <code>a +% b</code> memberi <code>use narrow(a) or wrap(a)</code>; dengan <code>a: u8</code> dan <code>b: u16</code>, <code>use widen(a)</code>. Bila tidak ada fungsi yang sah untuk operand kiri, operand kanan ke tipe operand kiri (<code>a: f64</code>, <code>b: f32</code>, <code>a +~ b</code> → <code>use widen(b)</code>). Bila tidak ada di kedua sisi (<code>i64</code> dan <code>f64</code>), tanpa hint. Bentuk yang belum tersedia (<code>narrow</code> dari float, D-105 (1)) tidak disebut). Teks operand ditulis seperti di hint lain yang menyebut ekspresi: nama, literal, akses field, dan kurung apa adanya; panggilan sebagai teks yang dipanggil diikuti <code>(...)</code> (<code>g() +% b</code> → <code>use narrow(g(...)) or wrap(g(...))</code>); ekspresi lain sebagai <code>expression</code> (<code>~w +% b</code> → <code>use narrow(expression) or wrap(expression)</code>). Teks sumber lengkap untuk hint-hint itu dijadwalkan v0.0.3.</li>
+<li>Hasil operator aritmetika bertipe sama dengan operand-nya.</li>
+<li><strong>Perilaku tidak bergantung pada mode build.</strong></li>
+</ul>
+<h2 id="6-2-aritmetika-integer-semua-un-in-usize">6.2 Aritmetika integer (semua <code>uN</code>, <code>iN</code>, <code>usize</code>)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Arti</th>
+<th>Tipe hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a +% b</code>, <code>-%</code>, <code>*%</code></td>
+<td>Wrap modulo 2^N</td>
+<td><code>T</code></td>
+</tr>
+<tr>
+<td>`a +</td>
+<td>b<code>, </code>-</td>
+<td><code>, </code>*</td>
+</tr>
+<tr>
+<td><code>a +? b</code>, <code>-?</code>, <code>*?</code></td>
+<td>Checked</td>
+<td><code>T ? ArithE</code> (<code>Overflow</code>)</td>
+</tr>
+<tr>
+<td><code>a /? b</code></td>
+<td>Bagi, dibulatkan <strong>ke arah nol</strong></td>
+<td><code>T ? ArithE</code> (<code>DivZero</code>; <code>Overflow</code> untuk <code>MIN /? -1</code>)</td>
+</tr>
+<tr>
+<td><code>a %? b</code></td>
+<td>Sisa bagi; tandanya mengikuti <code>a</code></td>
+<td><code>T ? ArithE</code> (<code>DivZero</code>; <code>Overflow</code> untuk <code>MIN %? -1</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>/</code> dan <code>%</code> tidak punya bentuk wrap atau saturasi.</li>
+<li>Untuk <code>uN</code> dengan N bukan 8/16/32/64, batasnya adalah 0 dan 2^N − 1.</li>
+<li>Saturasi <code>+|</code> <code>-|</code> <code>*|</code> pada <code>usize</code> <strong>belum tersedia</strong> sampai <code>usize</code> disertifikasi (v0.0.4): <code>E0290</code> <code>saturating operator '+|' on usize is not available yet</code>, hint <code>use '+?' (checked) or '+%' (wrap)</code>.</li>
+</ul>
+<h2 id="6-3-aritmetika-float-f32-f64">6.3 Aritmetika float (<code>f32</code>, <code>f64</code>)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Arti</th>
+<th>Tipe hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a +~ b</code>, <code>-~</code>, <code>*~</code>, <code>/~</code></td>
+<td>IEEE 754 mentah, hasil boleh <code>inf</code> / <code>NaN</code></td>
+<td><code>T</code></td>
+</tr>
+<tr>
+<td><code>a +? b</code>, <code>-?</code>, <code>*?</code>, <code>/?</code></td>
+<td>Hasil wajib finite</td>
+<td><code>T ? ArithE</code> (<code>NotFinite</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Pembulatan: round-to-nearest-even. Tidak ada mode lain di v0.1.</li>
+<li><strong>Tanpa penggabungan).</strong> Setiap operasi float dibulatkan sendiri ke tipenya. Dua operasi tidak pernah digabung menjadi satu pembulatan (contraction, misalnya FMA untuk <code>a *~ b +~ c</code>), baik saat kompilasi (nilai <code>immune</code>) maupun saat jalan. Jaminan ini berlaku dengan flag yang dijamin §12.3; flag yang bisa melanggarnya diberi peringatan <code>W0701</code>.</li>
+<li><code>%?</code> pada float = <code>E0415</code>.</li>
+<li>Operator tercek <code>+?</code> <code>-?</code> <code>*?</code> <code>/?</code> pada float <strong>belum tersedia</strong> sampai float disertifikasi (v0.0.4): <code>E0290</code> <code>checked operator '+?' on f64 is not available yet</code>, hint <code>use '+~' (IEEE arithmetic)</code> (operator mentah yang sepadan; D-105). Arti di tabel di atas berlaku sejak v0.0.4.</li>
+</ul>
+<h2 id="6-4-bitwise-dan-shift">6.4 Bitwise dan shift</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Berlaku untuk</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a &amp; b</code>, `a</td>
+<td>b<code>, </code>a ^ b`</td>
+<td>Integer (signed dan unsigned)</td>
+</tr>
+<tr>
+<td><code>~a</code></td>
+<td>Integer</td>
+<td>NOT per bit</td>
+</tr>
+<tr>
+<td><code>a &lt;&lt; n</code>, <code>a &gt;&gt; n</code></td>
+<td><strong>Unsigned saja</strong> (<code>E0416</code> untuk signed)</td>
+<td>Shift; bit yang keluar dibuang, bit yang masuk 0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tipe jumlah shift <code>n</code></strong> (<code>E0417</code> kalau dilanggar):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tipe <code>a</code></th>
+<th>Tipe <code>n</code> yang diterima</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>u8</code></td>
+<td><code>u3</code></td>
+</tr>
+<tr>
+<td><code>u16</code></td>
+<td><code>u4</code></td>
+</tr>
+<tr>
+<td><code>u32</code></td>
+<td><code>u5</code></td>
+</tr>
+<tr>
+<td><code>u64</code></td>
+<td><code>u6</code></td>
+</tr>
+<tr>
+<td><code>uN</code> lainnya, <code>usize</code></td>
+<td>Literal konstan dengan nilai &lt; N (untuk <code>usize</code>: &lt; 32)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dengan aturan ini, shift dengan jumlah melebihi lebar tipe <strong>mustahil secara tipe</strong>.</p>
+<p><strong>Satu cara untuk satu hal.</strong> XOR hanya <code>^</code> (tidak ada keyword <code>xor</code>, <code>E0108</code>). NOT bit hanya <code>~a</code>; <code>^a</code> prefix = <code>E0232</code>. Tidak ada operator AND-NOT: tulis <code>a &amp; ~b</code> (<code>a &amp;^ b</code> = <code>E0107</code>).</p>
+<p><strong>Tidak boleh dicampur (<code>E0523</code>).</strong> <code>&amp;</code>, <code>|</code>, <code>^</code> yang bersebelahan tanpa tanda kurung harus satu jenis. <code>a &amp; b &amp; c</code> sah; <code>a &amp; b | c</code> ditolak, <code>(a &amp; b) | c</code> diterima. Satu diagnostik per rantai, di operator pertama yang jenisnya berbeda dari operator pertama rantai. Operator di luar keluarga ini boleh bercampur: <code>a &amp; b &lt;&lt; 1</code> berarti <code>a &amp; (b &lt;&lt; 1)</code>, dan <code>a ^ b == c</code> berarti <code>(a ^ b) == c</code>. <code>and</code> dan <code>or</code> tidak terpengaruh (§6.5, <code>E0521</code>).</p>
+<h2 id="6-5-logika">6.5 Logika</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Berlaku untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a and b</code>, <code>a or b</code></td>
+<td><code>bool</code>, short-circuit</td>
+</tr>
+<tr>
+<td><code>not a</code></td>
+<td><code>bool</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Operand kanan <code>and</code> / <code>or</code> <strong>MUST NOT</strong> berisi pemanggilan fungsi (<code>E0520</code>). Pemanggilan di sini adalah setiap bentuk <code>nama(...)</code>: fungsi user dan <code>std</code>, <code>len</code>, fungsi konversi (<code>widen</code>, <code>narrow</code>, <code>wrap</code>, <code>bitcast</code>), dan konstruksi union berdata <code>U.V(e)</code>, walaupun tidak punya efek samping. Nilai enum dan varian union tanpa data (<code>U.V</code>) bukan pemanggilan. Kalau perlu efek samping, tulis dengan <code>if</code>.</li>
+<li><code>and</code> dan <code>or</code> <strong>MUST NOT</strong> dicampur tanpa tanda kurung (<code>E0521</code>): <code>a and b or c</code> ditolak, <code>(a and b) or c</code> diterima.</li>
+<li>Tidak ada truthiness: <code>if x</code> dengan <code>x</code> bukan <code>bool</code> = <code>E0413</code>.</li>
+</ul>
+<h2 id="6-6-perbandingan">6.6 Perbandingan</h2>
+<ul>
+<li><code>==</code> <code>!=</code> untuk: integer, float, <code>bool</code>, enum. <strong>Tidak</strong> untuk struct, union, array, slice, error (<code>E0414</code>).</li>
+<li><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code> untuk: integer dan float.</li>
+<li>Float mengikuti IEEE: <code>NaN == NaN</code> adalah <code>false</code>.</li>
+<li>Perbandingan <strong>tidak bisa dirantai</strong>: <code>a &lt; b &lt; c</code> = <code>E0522</code>.</li>
+</ul>
+<h2 id="6-7-unary">6.7 Unary</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Berlaku untuk</th>
+<th>Tipe hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-?x</code></td>
+<td>Signed integer, float</td>
+<td><code>T ? ArithE</code> (<code>Overflow</code> untuk <code>-?MIN</code>; float <code>NaN</code> → <code>NotFinite</code>)</td>
+</tr>
+<tr>
+<td><code>-%x</code></td>
+<td>Integer</td>
+<td><code>T</code> (wrap; <code>-%MIN == MIN</code>; unsigned: 2^N − x)</td>
+</tr>
+<tr>
+<td><code>~x</code></td>
+<td>Integer</td>
+<td><code>T</code></td>
+</tr>
+<tr>
+<td><code>not x</code></td>
+<td><code>bool</code></td>
+<td><code>bool</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Tidak ada <code>-x</code> polos (kecuali literal negatif §2.5) dan tidak ada <code>+x</code>.</p>
+<p><code>-?x</code> pada float <strong>belum tersedia</strong> sampai float disertifikasi (v0.0.4): <code>E0290</code> <code>checked negation '-?' on f64 is not available yet</code>, tanpa hint.</p>
+<h2 id="6-8-pengetikan-literal-dari-konteks">6.8 Pengetikan literal dari konteks</h2>
+<p><strong>Literal</strong> angka, string, array literal, <strong>dan konversi <code>widen</code>/<code>narrow</code>/<code>wrap</code>/<code>bitcast</code></strong> mendapat tipe dari:</p>
+<ol>
+<li>Anotasi binding: <code>const x: u16 = 5;</code></li>
+<li>Tipe parameter saat dipanggil: <code>f(5)</code> dengan <code>f(a: u8)</code>.</li>
+<li>Tipe kembalian fungsi: <code>return 5;</code></li>
+<li>Operand lain di operator biner yang tipenya sudah diketahui, di sisi mana pun: <code>x +% 1</code> dan <code>1 +% x</code> dengan <code>x: u32</code> → <code>1: u32</code>; <code>0 == x</code> dengan <code>x: u16</code> → <code>0: u16</code>. Kalau kedua operand literal, tidak ada konteks (<code>E0403</code>). Untuk shift, operand kiri mendapat tipe dari konteks luar, dan operand kanan dari tabel §6.4. Aturan ini berlaku untuk konversi di <strong>kedua sisi</strong> operator biner, termasuk perbandingan: <code>wrap(x) == b</code> dan <code>b == wrap(x)</code> sama-sama sah bila <code>b</code> bertipe jelas. Kalau tidak ada konteks dari sisi mana pun: <code>E0403</code>.</li>
+<li>Tipe field di struct literal, tipe elemen di array literal, tipe varian di konstruksi union.</li>
+</ol>
+<p>Kalau tidak ada konteks: <code>E0403</code>. Tidak ada tipe default seperti <code>i32</code> di C.</p>
+<p>Literal karakter selalu <code>u8</code> (§2.5); tipe dari konteks berarti konversi implisit. <code>const c: u16 = widen('a');</code></p>
+<h2 id="6-9-presedensi-tinggi-rendah">6.9 Presedensi (tinggi → rendah)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tingkat</th>
+<th>Operator</th>
+<th>Asosiasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Postfix: panggil <code>()</code>, field <code>.</code>, indeks <code>[]</code>, <code>?</code>, <code>?(S)</code></td>
+<td>Kiri</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Prefix: <code>-?</code> <code>-%</code> <code>~</code> <code>not</code></td>
+<td>Kanan</td>
+</tr>
+<tr>
+<td>3</td>
+<td>`*% *</td>
+<td>*? *~ /? %? /~`</td>
+</tr>
+<tr>
+<td>4</td>
+<td>`+% +</td>
+<td>+? +~ -% -</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>&lt;&lt; &gt;&gt;</code></td>
+<td>Kiri</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>&amp;</code></td>
+<td>Kiri</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>^</code></td>
+<td>Kiri</td>
+</tr>
+<tr>
+<td>8</td>
+<td>`</td>
+<td>`</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>== != &lt; &lt;= &gt; &gt;=</code></td>
+<td>Tidak berasosiasi</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>and</code></td>
+<td>Kiri</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>or</code></td>
+<td>Kiri</td>
+</tr>
+</tbody>
+</table></div>
+<p>Akibat penting: <code>?</code> mengikat lebih kuat dari operator biner. <code>a +? b?</code> berarti <code>a +? (b?)</code>, yang error karena <code>b</code> bukan hasil (<code>E0601</code>). <strong>Tulis <code>(a +? b)?</code>.</strong></p>
+<p><code>&amp;</code> lebih kuat dari perbandingan (seperti Go dan Rust, berbeda dari C): <code>x &amp; 1 == 1</code> berarti <code>(x &amp; 1) == 1</code>. Hal yang sama berlaku untuk <code>^</code> dan <code>|</code>.</p>
+<p>Karena <code>&amp;</code>, <code>^</code>, dan <code>|</code> tidak boleh dicampur tanpa tanda kurung (<code>E0523</code>, §6.4), tingkat 6, 7, dan 8 hanya menentukan hubungan terhadap operator lain (shift, aritmetika, perbandingan), bukan hubungan di antara ketiganya.</p>
+<h2 id="6-10-ekspresi-lain">6.10 Ekspresi lain</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bentuk</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>f(a, lend b, lend mut c)</code></td>
+<td>Panggilan fungsi (§9 untuk <code>lend</code>)</td>
+</tr>
+<tr>
+<td><code>s.field</code></td>
+<td>Akses field struct</td>
+</tr>
+<tr>
+<td><code>o.f(a)</code>, <code>mut o.f(a)</code>, <code>T.f(a)</code></td>
+<td>Pemanggilan fungsi milik tipe (§4.7): penerima <code>self: lend</code>, penerima <code>self: lend mut</code>, tanpa penerima</td>
+</tr>
+<tr>
+<td><code>T { f: e, ... }</code></td>
+<td>Struct literal. <strong>Semua</strong> field wajib tepat sekali (<code>E0430</code>). Tidak ada nilai default. Field dievaluasi menurut urutan tulis (§6.11). Literal berfield privat hanya di modul pemilik (<code>E0432</code>, §4.2)</td>
+</tr>
+<tr>
+<td><code>[a, b, c]</code></td>
+<td>Array literal. Jumlah elemen wajib sama dengan <code>N</code> dari konteks (<code>E0431</code>)</td>
+</tr>
+<tr>
+<td><code>U.V(e)</code>, <code>U.V</code>, <code>m.U.V(e)</code>, <code>m.U.V</code></td>
+<td>Konstruksi union; <code>m.U.V</code> untuk union <code>pub</code> dari modul <code>m</code></td>
+</tr>
+<tr>
+<td><code>E.V</code>, <code>m.E.V</code> (enum)</td>
+<td>Nilai enum; <code>m.E.V</code> untuk enum <code>pub</code> dari modul <code>m</code></td>
+</tr>
+<tr>
+<td><code>if c { e1 } else { e2 }</code></td>
+<td>If-ekspresi (§10.4)</td>
+</tr>
+<tr>
+<td><code>match x { ... }</code></td>
+<td>Match-ekspresi (§10.6)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Struct literal <strong>MUST NOT</strong> muncul di kondisi <code>if</code>/<code>while</code> atau subjek <code>match</code> (<code>E0230</code>), di mana pun di dalamnya, kecuali di dalam <code>( )</code>, <code>[ ]</code>, atau argumen panggilan): <code>if (P { x: 3 }).x == 3 { }</code> dan <code>if f(P { x: 3 }) { }</code> sah, <code>if P { x: 3 }.x == 3 { }</code> = <code>E0230</code>.</p>
+<h2 id="6-11-urutan-evaluasi">6.11 Urutan evaluasi</h2>
+<ul>
+<li>Ekspresi dievaluasi dari kiri ke kanan, sesuai urutan baca: operand kiri sebelum operand kanan, argumen pemanggilan dari kiri ke kanan, dan subekspresi sebelum ekspresi yang memuatnya.</li>
+<li>Ruas kanan <code>and</code> / <code>or</code> hanya dievaluasi kalau hasilnya belum ditentukan ruas kiri. Dari cabang <code>if</code>-ekspresi, hanya cabang yang terpilih yang dievaluasi.</li>
+<li>Kalau operand <code>?</code> gagal, evaluasi berhenti di titik itu dan errornya diteruskan: efek yang terjadi sebelum titik itu sudah terjadi, yang sesudahnya tidak.</li>
+<li>Batas range <code>for</code> dievaluasi tepat sekali, <code>start</code> lalu <code>end</code>, sebelum iterasi pertama.</li>
+</ul>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.id.html">Install</a>
+        <a href="../docs.id.html">Docs</a>
+        <a href="../support.id.html">Support</a>
+        <a href="../community.id.html">Community</a>
+        <a href="../blog.id.html">Blog</a>
+        <a href="../devlog.id.html">DevLog</a>
+        <a class="footer-rss" href="../feed.id.xml" type="application/rss+xml" title="Feed RSS DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

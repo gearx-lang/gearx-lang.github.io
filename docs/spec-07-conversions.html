@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7. Conversions - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="Gear-X DevLog RSS" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.html">Install</a>
+          <a class="nav-link active" href="../docs.html">Documentation</a>
+          <a class="nav-link" href="../support.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.html">Community</a>
+          <a class="nav-link" href="../blog.html">Blog</a>
+          <a class="nav-link" href="../devlog.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.html">Introduction</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.html">Gear-X Learning Guide</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Language Fundamentals</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#1-memulai">1. Getting started</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#2-leksikal">2. Lexical and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#3-tipe">3. Types and value bounds</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#4-fungsi">4. Functions and the end of a body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#5-binding">5. Bindings and names</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#6-operator">6. Integer operators</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#7-shift-logika">7. Bitwise, logic, and precedence</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#8-konversi">8. Explicit conversion</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#9-kontrol">9. Control flow and labels</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#10-panic">10. Main, never, and panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#11-error">11. Errors, propagation, and match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#12-output">12. Standard output</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#appendix-a-error-codes">Appendix A — Error codes</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, References (lend), Methods (Inject), and Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#2-declarations-and-literals">2. Declarations and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#3-copies-and-assignment-roots">3. Copies and assignment roots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#4-copy-parameters">4. Copy parameters</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#5-modifying-multiple-fields-and-whole-values">5. Modifying multiple fields and whole values</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#6-references-to-separate-fields">6. References to separate fields</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#7-immune-configuration-table-without-arrays">7. immune configuration table without arrays</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#8-two-module-flat-encapsulation">8. Two-module flat encapsulation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#9-returning-a-struct-with-built-in-errors">9. Returning a struct with built-in errors</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#10-failure-stops-the-literal">10. Failure stops the literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#11-evaluation-order-and-value-snapshots">11. Evaluation order and value snapshots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#a-diagnostics-checked">A. Diagnostics checked</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#12-methods-and-inject-blocks-on-struct">12. Methods and Inject blocks on struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#13-replacing-the-whole-self-value-and-field-place-chains-p-g-f">13. Replacing the whole self value and field place chains (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#14-cross-module-methods-and-related-functions">14. Cross-module methods and related functions</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#15-enum-comparison-match-and-immune">15. enum, ==/!= comparison, match, and immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#16-inject-blocks-on-enum-and-cross-module-qualification-module-enum-variant">16. Inject blocks on enum and cross-module qualification (module.Enum.Variant)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Language Specification v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.html">0. Overview</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.html">1. Program Structure and Modules</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.html">2. Lexical</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.html">3. Types</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.html">4. Declarations</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.html">5. Bindings and Visibility</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.html">6. Expressions and Operators</a></li>
+<li><a class="sidebar-doc-link active" href="spec-07-conversions.html">7. Conversions</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.html">8. Arrays, Slices, and Indexing</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.html">9. Parameter References (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.html">10. Statements and Control</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.html">11. Error Handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.html">12. Standard Library, Testing, rotor.toml, and CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.html">14. Deferred and Reserved</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.html">15. Complete Examples</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.html">16. Diagnostics</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.html">Diagnostics &amp; Support Guide</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="7-conversions">7. Conversions</h1>
+<p>There are no implicit conversions at all. Only four built-in functions, each with one meaning: <code>widen</code> (certain), <code>narrow</code> (checked), <code>wrap</code> (modulo 2^N), <code>bitcast</code> (same bit pattern, different sign). <strong>The destination type is taken from context</strong> (§6.8); without context: <code>E0403</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Valid only when</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>widen(x)</code></td>
+<td>Every source value can certainly be represented in the destination, and the types differ</td>
+<td><code>T</code>, same value, cannot fail</td>
+</tr>
+<tr>
+<td><code>narrow(x)</code></td>
+<td>Types differ and <code>widen</code> is <strong>not</strong> valid (checked conversion); float → integer; <code>f64</code> → <code>f32</code> (the two float forms are not yet available until v0.0.4, <code>E0290</code>, D-105)</td>
+<td><code>T ? ArithE</code></td>
+</tr>
+<tr>
+<td><code>wrap(x)</code></td>
+<td>Integer → integer, destination bits <strong>fewer</strong> than source bits</td>
+<td><code>T</code>, value modulo 2^N (top bits discarded, two's complement)</td>
+</tr>
+<tr>
+<td><code>bitcast(x)</code></td>
+<td>Integer → integer, <strong>same</strong> bits, <strong>different</strong> sign (<code>i8</code>↔<code>u8</code>, <code>i16</code>↔<code>u16</code>, <code>i32</code>↔<code>u32</code>, <code>i64</code>↔<code>u64</code>)</td>
+<td><code>T</code>, same bit pattern</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Partition:</strong> for every pair of <strong>distinct</strong> integer types, exactly one of <code>widen</code> (certain to succeed) or <code>narrow</code> (checked) is valid for a value-preserving conversion. <code>wrap</code> and <code>bitcast</code> are the two bit-level forms. <code>narrow</code> means &quot;checked, can fail&quot;, not &quot;narrower&quot;: <code>i16 → u64</code> and <code>i32 → u32</code> are also <code>narrow</code>.</li>
+<li>Same source and destination type = <code>E0450</code> (conversion unnecessary; remove the call), for the types accepted by that function: integers for all four, float for <code>widen</code> and <code>narrow</code>.</li>
+<li>A function that is invalid for the type pair = <code>E0450</code>; the message names one valid function, following the intent of the wrongly used function. Source or destination not an integer/float = <code>E0412</code>. Numeric pairs outside the function's forms are also <code>E0412</code>: <code>wrap</code> and <code>bitcast</code> with a float on either side (also the same float on both sides), and <code>narrow</code> with a float other than float → integer and <code>f64</code> → <code>f32</code>. <code>widen</code> with a float that is not certainly exact = <code>E0450</code> (details below). <code>E0412</code> hint by type kind: <code>bool</code> <code>there are no conversions between bool and integers; use if or match</code>; enum <code>an enum has no numeric value; use match</code>; struct <code>a struct has no numeric value; convert its fields one by one</code>; union <code>a union has no numeric value; read it with match or build it from a variant</code>. The hint is taken from the source kind; if the source is not one of those four kinds, from the destination kind. Other kinds (numbers, arrays, error sets, results) have no hint.</li>
+<li><code>bitcast</code> for <code>uN</code> with N other than 8/16/32/64 is invalid: there is no signed type of that width.</li>
+<li><strong><code>usize</code></strong> is considered possibly 32 <strong>or</strong> 64 bits; every rule above must be valid at <strong>both</strong> widths, so a program is never valid on one platform and an error on another platform. <code>u8</code>/<code>u16</code>/<code>u32</code>/<code>uN</code> (N ≤ 32) → <code>usize</code> and <code>usize</code> → <code>u64</code> = <code>widen</code>; <code>u64</code> → <code>usize</code>, <code>usize</code> → <code>u32</code>, <code>iN</code> → <code>usize</code>, <code>usize</code> → <code>iN</code> = <code>narrow</code>; <code>wrap</code> only when the destination is narrower at both widths (<code>usize</code> → <code>u16</code>); <code>bitcast</code> with <code>usize</code> is never valid.</li>
+</ul>
+<p>Details of <code>widen</code> (<code>E0450</code> if invalid):</p>
+<ul>
+<li><code>uM → uN</code> if N &gt; M; <code>iM → iN</code> if N &gt; M; <code>uM → iN</code> if N &gt; M. The same type is invalid.</li>
+<li>Integer → float only when certainly exact: width ≤ 24 bits → <code>f32</code>, ≤ 53 bits → <code>f64</code> (example: <code>i32 → f64</code> is legal, <code>i64 → f64</code> is not).</li>
+<li><code>f32 → f64</code>.</li>
+</ul>
+<p>Details of <code>wrap</code>:</p>
+<ul>
+<li><code>wrap(x)</code> = the value of <code>x</code> modulo 2^N in the destination type (N = destination width, smaller than the source width), read as the destination type: <code>wrap(300: u16)</code> to <code>u8</code> = 44; <code>wrap(-1: i16)</code> to <code>u8</code> = 255. This meaning is consistent with the operators <code>+%</code> <code>-%</code> <code>*%</code>.</li>
+<li>The result of <code>wrap</code> is identical to Rust <code>as</code> and Zig <code>@truncate</code>, and to C for unsigned destinations. For narrower signed destinations, C11 §6.3.1.3p3 calls it implementation-defined; Gear-X guarantees the result is the same in all C compilers.</li>
+<li><code>trunc</code> is not a conversion function; that name is reserved (§5.1).</li>
+</ul>
+<p>Details of <code>narrow</code>:</p>
+<ul>
+<li>Integer → integer: <code>Overflow</code> if the value does not fit. Example: <code>i32</code> → <code>u32</code> (negative = <code>Overflow</code>), <code>u64</code> → <code>i64</code>, <code>i16</code> → <code>u64</code>.</li>
+<li>Float → integer: rounded toward zero; <code>NotFinite</code> for <code>NaN</code>/<code>inf</code>; <code>Overflow</code> if outside the range.</li>
+<li><code>f64 → f32</code>: round-to-nearest-even; <code>Overflow</code> if the result is infinite while the source is finite.</li>
+<li>The two float forms above (float → integer, including <code>usize</code>, and <code>f64</code> → <code>f32</code>) are <strong>not yet available</strong> until float is certified (v0.0.4): <code>E0290</code> <code>narrow() from f64 to i64 is not available yet</code>, with no hint. Other forms with float remain as above: same type <code>E0450</code>, pairs outside the forms <code>E0412</code>.</li>
+</ul>
+<p>Details of <code>bitcast</code>:</p>
+<ul>
+<li>The bit pattern is preserved, read as the destination type: <code>bitcast(-1: i8)</code> to <code>u8</code> = 255; <code>bitcast(200: u8)</code> to <code>i8</code> = -56. <code>bitcast</code> float ↔ integer does not exist yet (v0.0.4).</li>
+<li><strong>A widening that changes sign is written in two steps; the order expresses the meaning:</strong><pre><code class="language-gex">const x: i8 = -1;
+const a: i16 = widen(x);
+const sign_ext: u16 = bitcast(a);   // sign-extend: 65535
+const b: u8 = bitcast(x);
+const zero_ext: u16 = widen(b);     // zero-extend: 255
+</code></pre>
+</li>
+</ul>
+<p>There is no conversion between <code>bool</code>, enums, and integers in v0.1, not even via <code>wrap</code>, <code>narrow</code>, or <code>bitcast</code>: source or destination <code>bool</code> = <code>E0412</code>. Use <code>if</code> or <code>match</code>.</p>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.html">Install</a>
+        <a href="../docs.html">Documentation</a>
+        <a href="../support.html">Support</a>
+        <a href="../community.html">Community</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../devlog.html">DevLog</a>
+        <a class="footer-rss" href="../feed.xml" type="application/rss+xml" title="RSS feed for DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "gearx-web-v2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gear-X documentation website",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node tests/parser.cjs && node tests/highlight.cjs && node tests/feed.cjs"
+  },
+  "dependencies": {
+    "markdown-it": "^15.2.2"
+  }
+}

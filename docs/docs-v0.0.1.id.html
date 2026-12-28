@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi Dasar Bahasa - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="DevLog Gear-X RSS" href="../feed.id.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Navigasi Utama">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.id.html">Install</a>
+          <a class="nav-link active" href="../docs.id.html">Docs</a>
+          <a class="nav-link" href="../support.id.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.id.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.id.html">Community</a>
+          <a class="nav-link" href="../blog.id.html">Blog</a>
+          <a class="nav-link" href="../devlog.id.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.id.html">Pengantar</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.id.html">Panduan Belajar Gear-X</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.id.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.id.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Materi Dasar Bahasa</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#1-memulai">1. Memulai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#2-leksikal">2. Leksikal dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#3-tipe">3. Tipe dan batas nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#4-fungsi">4. Fungsi dan akhir body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#5-binding">5. Binding dan nama</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#6-operator">6. Operator integer</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#7-shift-logika">7. Bitwise, logika, dan presedensi</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#8-konversi">8. Konversi eksplisit</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#9-kontrol">9. Kontrol alur dan label</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#10-panic">10. Main, never, dan panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#11-error">11. Error, propagasi, dan match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#12-output">12. Output standar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#lampiran-a-kode-error">Lampiran A — Kode error</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, Referensi (lend), Method (Inject), dan Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#2-deklarasi-dan-literal">2. Deklarasi dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#3-salinan-dan-akar-assignment">3. Salinan dan akar assignment</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#4-parameter-salinan">4. Parameter salinan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#5-mengubah-beberapa-field-dan-seluruh-nilai">5. Mengubah beberapa field dan seluruh nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#6-referensi-field-yang-terpisah">6. Referensi field yang terpisah</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#7-tabel-konfigurasi-immune-tanpa-array">7. Tabel konfigurasi immune tanpa array</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#8-enkapsulasi-dua-modul-datar">8. Enkapsulasi dua modul datar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#9-mengembalikan-struct-dengan-error-bawaan">9. Mengembalikan struct dengan error bawaan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#10-kegagalan-menghentikan-literal">10. Kegagalan menghentikan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#11-urutan-evaluasi-dan-snapshot-nilai">11. Urutan evaluasi dan snapshot nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#a-diagnostik-yang-diperiksa">A. Diagnostik yang diperiksa</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#12-method-dan-blok-inject-pada-struct">12. Method dan blok Inject pada struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#13-penggantian-seluruh-nilai-self-dan-rantai-tempat-field-p-g-f">13. Penggantian seluruh nilai self dan rantai tempat field (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#14-method-dan-fungsi-terkait-lintas-modul">14. Method dan fungsi terkait lintas modul</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#15-enum-perbandingan-match-dan-immune">15. enum, perbandingan ==/!=, match, dan immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#16-blok-inject-pada-enum-dan-kualifikasi-lintas-modul-modul-enum-varian">16. Blok Inject pada enum dan kualifikasi lintas modul (modul.Enum.Varian)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Spesifikasi Bahasa v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.id.html">0. Ringkasan</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.id.html">1. Struktur program dan modul</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.id.html">2. Leksikal</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.id.html">3. Tipe</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.id.html">4. Deklarasi</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.id.html">5. Binding dan visibilitas</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.id.html">6. Ekspresi dan operator</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.id.html">7. Konversi</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.id.html">8. Array, slice, indeks</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.id.html">9. Referensi Parameter (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.id.html">10. Statement dan kontrol</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.id.html">11. Error handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.id.html">12. Library standar, test, rotor.toml, CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.id.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.id.html">14. Ditunda dan dicadangkan</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.id.html">15. Contoh lengkap</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.id.html">16. Diagnostik</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.id.html">Panduan Diagnostik &amp; Dukungan</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="materi-dasar-bahasa">Materi Dasar Bahasa</h1>
+<h2 id="daftar-isi">Daftar isi</h2>
+<ul>
+<li><a href="#1-memulai">1. Memulai</a></li>
+<li><a href="#2-leksikal">2. Leksikal dan literal</a></li>
+<li><a href="#3-tipe">3. Tipe dan batas nilai</a></li>
+<li><a href="#4-fungsi">4. Fungsi dan akhir body</a></li>
+<li><a href="#5-binding">5. Binding dan nama</a></li>
+<li><a href="#6-operator">6. Operator integer</a></li>
+<li><a href="#7-shift-logika">7. Bitwise, logika, dan presedensi</a></li>
+<li><a href="#8-konversi">8. Konversi eksplisit</a></li>
+<li><a href="#9-kontrol">9. Kontrol alur dan label</a></li>
+<li><a href="#10-panic">10. Main, never, dan panic</a></li>
+<li><a href="#11-error">11. Error, propagasi, dan match</a></li>
+<li><a href="#12-output">12. Output standar</a></li>
+<li><a href="#lampiran-a--kode-error">Lampiran A — Kode error</a></li>
+</ul>
+<h2 id="1-memulai">1. Memulai</h2>
+<p>Proyek memerlukan rotor.toml dan src/main.gex. Nama paket menentukan nama executable. <code>use std;</code> membuat output standar tersedia. Versi CLI 0.0.x mengikuti rilis yang diuji, bukan nomor draft spec.</p>
+<p><strong>Sintaks.</strong> Gunakan <code>pub fn main() -&gt; void ? std.IoE</code> bila output dapat gagal. Nilai sukses <code>void</code> tidak perlu ditulis.</p>
+<p>Contoh konfigurasi <code>rotor.toml</code>:</p>
+<pre><code class="language-toml">[package]
+name = &quot;qa&quot;
+version = &quot;0.0.1&quot;
+
+[build]
+entry = &quot;src/main.gex&quot;
+cc = &quot;/usr/bin/gcc&quot;
+cflags = &quot;-O0&quot;
+out = &quot;build&quot;
+</code></pre>
+<p><strong>Contoh.</strong></p>
+<pre><code class="language-gex">use std;
+
+pub fn main() -&gt; void ? std.IoE {
+    std.print(&quot;hello, gear-x\n&quot;)?;
+    return;
+}
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">hello, gear-x
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Yang ditolak compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0307
+pub fn main() -&gt; void ? std.IoE {
+    std.print(&quot;x&quot;)?;
+}
+</code></pre>
+<p>Pesan error compiler:</p>
+<pre><code class="language-text">src/main.gex:2:24: error[E0307]: module &quot;std&quot; is used without 'use std;'
+    hint: add 'use std;' at the top of the file
+</code></pre>
+<p><strong>Di balik layar.</strong> C membentuk shim main, memanggil fungsi Gear-X, lalu <code>_Exit(0)</code> pada sukses atau <code>_Exit(1)</code> pada error.</p>
+<p><strong>Catatan.</strong> Lima key konfigurasi build/paket yang diwajibkan harus ada; <code>out</code> di contoh ini selalu <code>build</code>. Nomor version adalah metadata paket.</p>
+<h2 id="2-leksikal">2. Leksikal dan literal</h2>
+<p>Identifier ASCII dan case-sensitive. File disimpan UTF-8 tanpa BOM; Unicode boleh berada di string dan komentar. Escape menyatakan byte secara eksplisit.</p>
+<p><strong>Sintaks.</strong> Karakter memakai petik tunggal, string memakai petik ganda. Komentar memakai <code>//</code>. Literal karakter selalu u8 ASCII. Angka boleh memakai satu <code>_</code> di antara dua digit.</p>
+<p><strong>Contoh.</strong></p>
+<pre><code class="language-gex">use std;
+pub fn main() -&gt; void ? std.IoE {
+    const code: u8 = '\x41';
+    std.print(&quot;Halo, dunia: é\\n&quot;)?;
+    std.print_uint(widen(code))?;
+    std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">Halo, dunia: é\n65
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Yang ditolak compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0101
+pub fn main() -&gt; void {
+    const value: u8 = 1__0;
+}
+</code></pre>
+<p>Pesan error compiler:</p>
+<pre><code class="language-text">src/main.gex:3:23: error[E0101]: '_' in 1__0 does not stand alone between two digits
+    hint: write one '_' at a time, between two digits, as in 1_000 or 0xFFFF_FFFF
+</code></pre>
+<p><strong>Di balik layar.</strong> String C menyimpan byte dengan panjang eksplisit; byte NUL bukan penanda akhir output.</p>
+<p><strong>Catatan.</strong> Output di atas sengaja memuat dua karakter backslash dan n sebelum 65. File bukan UTF-8 masih diterima pada beberapa jalur: lihat QA-0.0.1-001; itu bug, bukan sintaks yang dibolehkan.</p>
+<p><a href="qa-0.0.1-001.id.html">Temuan UTF-8 QA-0.0.1-001</a>.</p>
+<h2 id="3-tipe">3. Tipe dan batas nilai</h2>
+<p>uN tersedia untuk N=1..64; signed tersedia sebagai i8/i16/i32/i64. Tidak ada konversi implisit. Anotasi membuat rentang nilai dapat diperiksa sebelum runtime.</p>
+<p><strong>Sintaks.</strong> u7 berjangkauan 0..127, i8 berjangkauan -128..127. bool, void, dan never mempunyai peran berbeda dari integer.</p>
+<p><strong>Contoh.</strong></p>
+<pre><code class="language-gex">use std;
+pub fn main() -&gt; void ? std.IoE {
+    const bits: u7 = 127;
+    const low: i8 = -128;
+    std.print_uint(widen(bits))?; std.print(&quot;\n&quot;)?;
+    std.print_int(widen(low))?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">127
+-128
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Yang ditolak compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0410
+pub fn main() -&gt; void {
+    const value: u7 = 128;
+}
+</code></pre>
+<p>Pesan error compiler:</p>
+<pre><code class="language-text">src/main.gex:3:23: error[E0410]: literal value '128' does not fit in u7 (range [0, 127])
+</code></pre>
+<p><strong>Di balik layar.</strong> uN memakai wadah C yang sesuai dan pembatasan ke N bit pada operasi yang memerlukannya.</p>
+<p><strong>Catatan.</strong> Nilai literal di luar rentang ditolak sebelum C dibangun. Pengujian numerik QA mencakup seluruh 68 tipe integer.</p>
+<h2 id="4-fungsi">4. Fungsi dan akhir body</h2>
+<p>Fungsi top-level bersifat privat secara default; tambahkan <code>pub</code> untuk membuatnya dapat dipakai dari modul lain. Fungsi bernilai harus mengembalikan nilai di semua jalur; void boleh mencapai akhir body sebagai sukses.</p>
+<p><strong>Sintaks.</strong> Parameter ditulis nama: T; hasil setelah -&gt;. Nilai dari pemanggilan fungsi tidak boleh dibuang tanpa aturan yang mengizinkannya.</p>
+<p><strong>Contoh.</strong></p>
+<pre><code class="language-gex">use std;
+fn twice(value: u8) -&gt; u8 { return value +% value; }
+fn empty() -&gt; void {}
+pub fn main() -&gt; void ? std.IoE { empty(); std.print_uint(widen(twice(9)))?; std.print(&quot;\n&quot;)?; }
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">18
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Yang ditolak compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0510
+fn value(flag: bool) -&gt; u8 { if flag { return 1; } }
+pub fn main() -&gt; void {
+    
+}
+</code></pre>
+<p>Pesan error compiler:</p>
+<pre><code class="language-text">src/main.gex:2:1: error[E0510]: function &quot;value&quot; must explicitly return a value along all execution paths
+    hint: add return statement before the end of the function body
+</code></pre>
+<p><strong>Di balik layar.</strong> Fungsi bernama di C diberi prefiks paket/modul; fungsi privat (tanpa <code>pub</code>) menjadi static.</p>
+<p><strong>Catatan.</strong> Rekursi v0.0.1 tidak disertifikasi. RFC-003 masih draft pada commit ini; tidak ada E0512 yang aktif.</p>
+<h2 id="5-binding">5. Binding dan nama</h2>
+<p>const tidak dapat ditugasi ulang; var dapat. Keduanya wajib diinisialisasi. Larangan shadowing mencegah nama berubah arti diam-diam.</p>
+<p><strong>Sintaks.</strong> Gunakan <code>const nama: T = nilai;</code> atau <code>var nama: T = nilai;</code>. Assignment memakai <code>=</code>.</p>
+<p><strong>Contoh.</strong></p>
+<pre><code class="language-gex">use std;
+pub fn main() -&gt; void ? std.IoE {
+    const start: u16 = 4;
+    var value: u16 = start;
+    value = value +% 3;
+    std.print_uint(widen(value))?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">7
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Yang ditolak compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0502
+pub fn main() -&gt; void {
+    const value: u8 = 1; value = 2;
+}
+</code></pre>
+<p>Pesan error compiler:</p>
+<pre><code class="language-text">src/main.gex:3:26: error[E0502]: cannot assign to immutable 'const' binding &quot;value&quot;
+</code></pre>
+<p><strong>Di balik layar.</strong> Binding menjadi nilai lokal C; contoh ini tidak membutuhkan heap.</p>
+<p><strong>Catatan.</strong> Inferensi tipe memerlukan konteks yang jelas. Literal integer tanpa konteks tidak otomatis menjadi int seperti C.</p>
+<h2 id="6-operator">6. Operator integer</h2>
+<p>Pilihan overflow wajib ditulis: % untuk wrap, | untuk saturasi, ? untuk error. Pilihan tersebut mengubah hasil dan biaya.</p>
+<p><strong>Sintaks.</strong> Untuk tambah, kurang, kali: +% / -% / *%, +| / -| / *|, +? / -? / *?. Bagi dan sisa memakai /? dan %?.</p>
+<p><strong>Contoh.</strong></p>
+<pre><code class="language-gex">use std;
+
+fn explain(e: ArithE) -&gt; void ? std.IoE {
+    match e {
+        Overflow =&gt; std.print(&quot;O\n&quot;)?,
+        DivZero =&gt; std.print(&quot;D\n&quot;)?,
+        NotFinite =&gt; std.print(&quot;N\n&quot;)?,
+    }
+}
+
+pub fn main() -&gt; void ? std.IoE {
+    const value: u8 = 255;
+    std.print_uint(widen(value +% 1))?; std.print(&quot;\n&quot;)?;
+    std.print_uint(widen(value +| 1))?; std.print(&quot;\n&quot;)?;
+    match (value +? 1) { ok(_) =&gt; std.print(&quot;unexpected\n&quot;)?, err(e) =&gt; explain(e)?, }
+}
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">0
+255
+O
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Yang ditolak compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0102
+pub fn main() -&gt; void {
+    const value: u8 = 1 + 2;
+}
+</code></pre>
+<p>Pesan error compiler:</p>
+<pre><code class="language-text">src/main.gex:3:25: error[E0102]: plain '+' operator is not allowed
+    hint: use '+%', '+|', '+?', or '+~'
+</code></pre>
+<p><strong>Di balik layar.</strong> Wrap memakai aritmetika unsigned/mask; saturasi memakai helper pembatas; checked membawa tag error. Laporan QA menyertakan C dan assembly fungsi u32.</p>
+<p><strong>Catatan.</strong> Huruf O pada contoh dicetak helper explain untuk ArithE.Overflow. Itu pilihan program contoh, bukan format error otomatis runtime.</p>
+<h2 id="7-shift-logika">7. Bitwise, logika, dan presedensi</h2>
+<p>Jumlah shift dibatasi oleh tipe sehingga pergeseran tidak bergantung pada aturan UB C. Operator logika memakai and, or, dan not agar niat terbaca.</p>
+<p><strong>Sintaks.</strong> Untuk u8, jumlah shift variabel harus u3. uN yang bukan pangkat dua hanya menerima jumlah literal yang berada dalam rentang. Campuran and/or perlu tanda kurung.</p>
+<p><strong>Contoh.</strong></p>
+<pre><code class="language-gex">use std;
+pub fn main() -&gt; void ? std.IoE {
+    const value: u8 = 128; const count: u3 = 1;
+    std.print_uint(widen(value &lt;&lt; count))?; std.print(&quot;\n&quot;)?;
+    std.print_bool((true and not false) or false)?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">0
+true
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Yang ditolak compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0417
+pub fn main() -&gt; void {
+    const value: u8 = 1; const amount: u8 = 1; const result = value &lt;&lt; amount;
+}
+</code></pre>
+<p>Pesan error compiler:</p>
+<pre><code class="language-text">src/main.gex:3:72: error[E0417]: shift count type mismatch: shifting u8 requires u3, got u8
+</code></pre>
+<p><strong>Di balik layar.</strong> Shift kiri pada u8 dipotong kembali ke lebar delapan bit; contoh 128 &lt;&lt; 1 menghasilkan 0.</p>
+<p><strong>Catatan.</strong> Operand kanan and/or tidak boleh berisi panggilan fungsi, termasuk fungsi yang tampak murni. Gunakan statement terpisah untuk evaluasi yang eksplisit.</p>
+<h2 id="8-konversi">8. Konversi eksplisit</h2>
+<p>Konversi implisit tidak diizinkan. widen menjamin semua nilai tipe sumber muat; narrow memeriksa nilai saat berjalan; wrap mengambil nilai modulo 2^N saat tipe tujuan lebih sempit; bitcast mempertahankan pola bit dengan tanda berbeda.</p>
+<p><strong>Sintaks.</strong> Tipe hasil ditentukan konteks, misalnya anotasi binding atau return. narrow mengembalikan hasil dengan ArithE dan wajib ditangani. wrap hanya sah bila tipe tujuan lebih sempit, sedangkan widen dan bitcast tidak bisa gagal.</p>
+<p><strong>Contoh.</strong></p>
+<pre><code class="language-gex">use std;
+
+fn explain(e: ArithE) -&gt; void ? std.IoE {
+    match e {
+        Overflow =&gt; std.print(&quot;O\n&quot;)?,
+        DivZero =&gt; std.print(&quot;D\n&quot;)?,
+        NotFinite =&gt; std.print(&quot;N\n&quot;)?,
+    }
+}
+
+fn small(value: u16) -&gt; u8 ? ArithE { return narrow(value)?; }
+pub fn main() -&gt; void ? std.IoE {
+    const negative: i8 = -1;
+    const extended: i16 = widen(negative);
+    const bits: u16 = bitcast(extended);
+    std.print_uint(widen(bits))?; std.print(&quot;\n&quot;)?;
+    match small(256) { ok(_) =&gt; std.print(&quot;unexpected\n&quot;)?, err(e) =&gt; explain(e)?, }
+}
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">65535
+O
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Yang ditolak compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0450
+pub fn main() -&gt; void {
+    const value: u16 = 1; const result: u8 = widen(value);
+}
+</code></pre>
+<p>Pesan error compiler:</p>
+<pre><code class="language-text">src/main.gex:3:46: error[E0450]: illegal widen conversion from 'u16' to 'u8'
+    hint: widen is only legal when the target type is guaranteed to represent all source values without data loss
+</code></pre>
+<p><strong>Di balik layar.</strong> Contoh i8(-1) ke u16 lewat widen lalu bitcast menghasilkan 65535. bitcast mempertahankan pola bit setelah sign-extension; untuk zero-extension, bitcast ke u8 lalu widen.</p>
+<p><strong>Catatan.</strong> wrap hanya sah bila tipe tujuan lebih sempit dari tipe sumber; bitcast hanya untuk integer bertanda dan tak bertanda dengan lebar bit yang sama. Matriks QA menguji seluruh 4.624 pasangan tipe.</p>
+<h2 id="9-kontrol">9. Kontrol alur dan label</h2>
+<p>Range mengevaluasi batas sekali dari kiri ke kanan. Label wajib membedakan tujuan break/continue pada loop bersarang.</p>
+<p><strong>Sintaks.</strong> for memakai interval setengah terbuka a..b. Loop dapat diberi <code>nama:</code>; tulis <code>break nama;</code> atau <code>continue nama;</code> untuk tujuan yang jelas.</p>
+<p><strong>Contoh.</strong></p>
+<pre><code class="language-gex">use std;
+pub fn main() -&gt; void ? std.IoE {
+    var total: u16 = 0;
+    outer: for a: u8 in 0..3 {
+        inner: for b: u8 in 0..4 {
+            if b == 2 { continue inner; }
+            if a == 2 { break outer; }
+            total = total +% 1;
+        }
+    }
+    std.print_uint(widen(total))?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">6
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Yang ditolak compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0560
+pub fn main() -&gt; void {
+    loop { loop { break; } }
+}
+</code></pre>
+<p>Pesan error compiler:</p>
+<pre><code class="language-text">src/main.gex:3:19: error[E0560]: break in nested loop requires a label
+    hint: specify target loop label: 'break label;'
+</code></pre>
+<p><strong>Di balik layar.</strong> C menyimpan batas range dan menggunakan label untuk alur bersarang. Nilai checked disimpan sebelum digunakan di jalur berikutnya.</p>
+<p><strong>Catatan.</strong> Range kosong tidak menjalankan body. Loop tidak berujung diuji dengan timeout; timeout yang disengaja tidak dianggap exit normal program.</p>
+<h2 id="10-panic">10. Main, never, dan panic</h2>
+<p>panic berhenti segera, tanpa unwinding. Shim hosted dan panic memakai _Exit sehingga tidak memicu flush/atexit C.</p>
+<p><strong>Sintaks.</strong> panic adalah statement dengan kode u32. main wajib <code>pub</code>, tanpa parameter, dan boleh mengembalikan void, void ? E, atau never.</p>
+<p><strong>Contoh.</strong></p>
+<pre><code class="language-gex">pub fn main() -&gt; never {
+    panic(0x2a);
+}
+</code></pre>
+<p>stdout: kosong (0 byte).</p>
+<p>stderr:</p>
+<pre><code class="language-text">panic: 0x0000002a at src/main.gex:2:5
+</code></pre>
+<p>Exit: <code>101</code>.</p>
+<p><strong>Yang ditolak compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0412
+pub fn main() -&gt; void {
+    const value: u64 = 4294967297; panic(value);
+}
+</code></pre>
+<p>Pesan error compiler:</p>
+<pre><code class="language-text">src/main.gex:3:42: error[E0412]: panic code must be u32, got u64
+    hint: use wrap(value) or narrow(value) to convert u64 to u32
+</code></pre>
+<p><strong>Di balik layar.</strong> Runtime menulis kode hex delapan digit beserta posisi sumber ke stderr, lalu <code>_Exit(101)</code>.</p>
+<p><strong>Catatan.</strong> Contoh ini sengaja exit 101. Nilai nonzero tidak selalu berarti pengujian gagal; keluaran harus dibandingkan dengan ekspektasi kasus.</p>
+<h2 id="11-error">11. Error, propagasi, dan match</h2>
+<p>Set error tertutup membuat jalur gagal terlihat. Operator ? hanya meneruskan set yang identik; match menangani cabang sukses dan gagal secara eksplisit.</p>
+<p><strong>Sintaks.</strong> Signature ditulis <code>-&gt; T ? ArithE</code>. Pakai <code>(operasi)?</code> untuk propagasi atau <code>match hasil { ok(v) =&gt; ..., err(e) =&gt; ... }</code> untuk penanganan.</p>
+<p><strong>Contoh.</strong></p>
+<pre><code class="language-gex">use std;
+
+fn explain(e: ArithE) -&gt; void ? std.IoE {
+    match e {
+        Overflow =&gt; std.print(&quot;O\n&quot;)?,
+        DivZero =&gt; std.print(&quot;D\n&quot;)?,
+        NotFinite =&gt; std.print(&quot;N\n&quot;)?,
+    }
+}
+
+fn increment(value: u8) -&gt; u8 ? ArithE { return (value +? 1)?; }
+pub fn main() -&gt; void ? std.IoE {
+    match increment(254) { ok(value) =&gt; { std.print_uint(widen(value))?; std.print(&quot;\n&quot;)?; }, err(e) =&gt; explain(e)?, }
+    match increment(255) { ok(_) =&gt; std.print(&quot;unexpected\n&quot;)?, err(e) =&gt; explain(e)?, }
+}
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">255
+O
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Yang ditolak compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0602
+fn increment(value: u8) -&gt; u8 ? ArithE { return (value +? 1)?; }
+pub fn main() -&gt; void {
+    const value = increment(1);
+}
+</code></pre>
+<p>Pesan error compiler:</p>
+<pre><code class="language-text">src/main.gex:4:19: error[E0602]: fallible result of type 'u8 ? ArithE' cannot be stored directly in a binding
+    hint: handle immediately with '?', '?(Surface)', or 'match'
+</code></pre>
+<p><strong>Di balik layar.</strong> C memakai struct hasil berisi nilai, tag error, dan is_err. Propagasi menjadi pemeriksaan flag dan return awal.</p>
+<p><strong>Catatan.</strong> main contoh memakai std.IoE, sehingga ArithE ditangani dengan match. Error set buatan pengguna dan surface belum disertifikasi pada v0.0.1.</p>
+<h2 id="12-output">12. Output standar</h2>
+<p>Output standar memakai fungsi bertipe. Program tidak menulis format string C. Kegagalan write menjadi std.IoE.WriteFailed.</p>
+<p><strong>Sintaks.</strong> std.print/std.eprint menerima string literal; std.print_uint menerima u64, std.print_int menerima i64, std.print_bool menerima bool. Perlebar integer lebih kecil secara eksplisit.</p>
+<p><strong>Contoh.</strong></p>
+<pre><code class="language-gex">use std;
+pub fn main() -&gt; void ? std.IoE {
+    std.print(&quot;ok=&quot;)?; std.print_bool(true)?; std.print(&quot;\n&quot;)?;
+    std.eprint(&quot;catatan\n&quot;)?;
+}
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">ok=true
+</code></pre>
+<p>stderr:</p>
+<pre><code class="language-text">catatan
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Yang ditolak compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0412
+pub fn main() -&gt; void {
+    const value: u16 = 'A';
+}
+</code></pre>
+<p>Pesan error compiler:</p>
+<pre><code class="language-text">src/main.gex:3:5: error[E0412]: type mismatch in binding &quot;value&quot;: expected u16, got u8
+</code></pre>
+<p><strong>Di balik layar.</strong> Runtime hosted memakai write berulang, menangani EINTR, write parsial, dan kegagalan. Formatter integer memakai buffer lokal dan snprintf terbatas.</p>
+<p><strong>Catatan.</strong> Contoh negatif berikut menunjukkan prasyarat tipe output: karakter selalu u8; menugaskannya langsung ke u16 tidak sah. Ia bukan kasus gagal write. Kegagalan write diuji di area system dan memory.</p>
+<h2 id="lampiran-a-kode-error">Lampiran A — Kode error</h2>
+<p>Tabel ini memuat kode yang benar-benar teramati pada kasus negatif suite final. Ini bukan salinan seluruh katalog draft yang juga memuat fitur rilis berikutnya. Pesan dan posisi lengkap ada pada log setiap kasus; perubahan redaksi pesan tidak otomatis mengubah kontrak kode.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kode</th>
+<th>Kasus contoh yang ditolak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E0101</td>
+<td><a href="../cases/v0.0.1/negative/153_literal_0/src/main.gex">negative/153_literal_0</a></td>
+</tr>
+<tr>
+<td>E0102</td>
+<td><a href="../cases/v0.0.1/negative/143_operator_1/src/main.gex">negative/143_operator_1</a></td>
+</tr>
+<tr>
+<td>E0103</td>
+<td><a href="../cases/v0.0.1/negative/147_operator_5/src/main.gex">negative/147_operator_5</a></td>
+</tr>
+<tr>
+<td>E0104</td>
+<td><a href="../cases/v0.0.1/negative/149_operator_7/src/main.gex">negative/149_operator_7</a></td>
+</tr>
+<tr>
+<td>E0105</td>
+<td><a href="../cases/v0.0.1/negative/150_operator_8/src/main.gex">negative/150_operator_8</a></td>
+</tr>
+<tr>
+<td>E0106</td>
+<td><a href="../cases/v0.0.1/negative/151_block_comment/src/main.gex">negative/151_block_comment</a></td>
+</tr>
+<tr>
+<td>E0231</td>
+<td><a href="../cases/v0.0.1/negative/262_if_expression_no_else/src/main.gex">negative/262_if_expression_no_else</a></td>
+</tr>
+<tr>
+<td>E0290</td>
+<td><a href="../cases/v0.0.1/negative/180_reserved_pg/src/main.gex">negative/180_reserved_pg</a></td>
+</tr>
+<tr>
+<td>E0301</td>
+<td><a href="../cases/v0.0.1/negative/231_no_visibility/src/main.gex">negative/231_no_visibility</a></td>
+</tr>
+<tr>
+<td>E0306</td>
+<td><a href="../cases/v0.0.1/negative/209_builtin_top_u1/src/main.gex">negative/209_builtin_top_u1</a></td>
+</tr>
+<tr>
+<td>E0307</td>
+<td><a href="../cases/v0.0.1/negative/234_underscore_digit_identifier/src/main.gex">negative/234_underscore_digit_identifier</a></td>
+</tr>
+<tr>
+<td>E0401</td>
+<td><a href="../cases/v0.0.1/negative/138_unknown_u65/src/main.gex">negative/138_unknown_u65</a></td>
+</tr>
+<tr>
+<td>E0403</td>
+<td><a href="../cases/v0.0.1/negative/237_no_context/src/main.gex">negative/237_no_context</a></td>
+</tr>
+<tr>
+<td>E0410</td>
+<td><a href="../cases/v0.0.1/negative/001_u1_above_max/src/main.gex">negative/001_u1_above_max</a></td>
+</tr>
+<tr>
+<td>E0412</td>
+<td><a href="../cases/v0.0.1/negative/240_different_types/src/main.gex">negative/240_different_types</a></td>
+</tr>
+<tr>
+<td>E0413</td>
+<td><a href="../cases/v0.0.1/negative/242_numeric_condition/src/main.gex">negative/242_numeric_condition</a></td>
+</tr>
+<tr>
+<td>E0416</td>
+<td><a href="../cases/v0.0.1/negative/243_signed_shift/src/main.gex">negative/243_signed_shift</a></td>
+</tr>
+<tr>
+<td>E0417</td>
+<td><a href="../cases/v0.0.1/negative/244_shift_wrong_type/src/main.gex">negative/244_shift_wrong_type</a></td>
+</tr>
+<tr>
+<td>E0450</td>
+<td><a href="../cases/v0.0.1/negative/247_bad_widen/src/main.gex">negative/247_bad_widen</a></td>
+</tr>
+<tr>
+<td>E0501</td>
+<td><a href="../cases/v0.0.1/negative/250_no_initializer/src/main.gex">negative/250_no_initializer</a></td>
+</tr>
+<tr>
+<td>E0502</td>
+<td><a href="../cases/v0.0.1/negative/251_assign_const/src/main.gex">negative/251_assign_const</a></td>
+</tr>
+<tr>
+<td>E0503</td>
+<td><a href="../cases/v0.0.1/negative/210_builtin_local_u1/src/main.gex">negative/210_builtin_local_u1</a></td>
+</tr>
+<tr>
+<td>E0510</td>
+<td><a href="../cases/v0.0.1/negative/255_missing_return/src/main.gex">negative/255_missing_return</a></td>
+</tr>
+<tr>
+<td>E0511</td>
+<td><a href="../cases/v0.0.1/negative/256_never_fallthrough/src/main.gex">negative/256_never_fallthrough</a></td>
+</tr>
+<tr>
+<td>E0520</td>
+<td><a href="../cases/v0.0.1/negative/258_logical_call_rhs/src/main.gex">negative/258_logical_call_rhs</a></td>
+</tr>
+<tr>
+<td>E0521</td>
+<td><a href="../cases/v0.0.1/negative/259_mixed_logic/src/main.gex">negative/259_mixed_logic</a></td>
+</tr>
+<tr>
+<td>E0522</td>
+<td><a href="../cases/v0.0.1/negative/260_comparison_chain/src/main.gex">negative/260_comparison_chain</a></td>
+</tr>
+<tr>
+<td>E0525</td>
+<td><a href="../cases/v0.0.1/negative/261_discard_return/src/main.gex">negative/261_discard_return</a></td>
+</tr>
+<tr>
+<td>E0560</td>
+<td><a href="../cases/v0.0.1/negative/263_break_outside/src/main.gex">negative/263_break_outside</a></td>
+</tr>
+<tr>
+<td>E0601</td>
+<td><a href="../cases/v0.0.1/negative/270_try_non_result/src/main.gex">negative/270_try_non_result</a></td>
+</tr>
+<tr>
+<td>E0602</td>
+<td><a href="../cases/v0.0.1/negative/271_unhandled_result/src/main.gex">negative/271_unhandled_result</a></td>
+</tr>
+<tr>
+<td>E0603</td>
+<td><a href="../cases/v0.0.1/negative/273_try_wrong_set/src/main.gex">negative/273_try_wrong_set</a></td>
+</tr>
+<tr>
+<td>E0605</td>
+<td><a href="../cases/v0.0.1/negative/274_try_in_infallible/src/main.gex">negative/274_try_in_infallible</a></td>
+</tr>
+<tr>
+<td>E0610</td>
+<td><a href="../cases/v0.0.1/negative/275_match_missing_arm/src/main.gex">negative/275_match_missing_arm</a></td>
+</tr>
+<tr>
+<td>E0611</td>
+<td><a href="../cases/v0.0.1/negative/276_match_duplicate_arm/src/main.gex">negative/276_match_duplicate_arm</a></td>
+</tr>
+<tr>
+<td>E0612</td>
+<td><a href="../cases/v0.0.1/negative/277_match_wildcard/src/main.gex">negative/277_match_wildcard</a></td>
+</tr>
+<tr>
+<td>E0620</td>
+<td><a href="../cases/v0.0.1/negative/280_return_error_wrong_set/src/main.gex">negative/280_return_error_wrong_set</a></td>
+</tr>
+<tr>
+<td>E0701</td>
+<td><a href="../cases/v0.0.1/driver/001_missing_name/src/main.gex">driver/001_missing_name</a></td>
+</tr>
+<tr>
+<td>E0702</td>
+<td><a href="../cases/v0.0.1/driver/006_unknown_key/src/main.gex">driver/006_unknown_key</a></td>
+</tr>
+<tr>
+<td>E0703</td>
+<td><a href="../cases/v0.0.1/driver/009_cc_absent/src/main.gex">driver/009_cc_absent</a></td>
+</tr>
+<tr>
+<td>E0704</td>
+<td><a href="../cases/v0.0.1/driver/011_entry_absent/src/main.gex">driver/011_entry_absent</a></td>
+</tr>
+<tr>
+<td>E0705</td>
+<td><a href="../cases/v0.0.1/negative/281_private_main/src/main.gex">negative/281_private_main</a></td>
+</tr>
+<tr>
+<td>E0706</td>
+<td><a href="../cases/v0.0.1/driver/010_cc_rejects/src/main.gex">driver/010_cc_rejects</a></td>
+</tr>
+</tbody>
+</table></div>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.id.html">Install</a>
+        <a href="../docs.id.html">Docs</a>
+        <a href="../support.id.html">Support</a>
+        <a href="../community.id.html">Community</a>
+        <a href="../blog.id.html">Blog</a>
+        <a href="../devlog.id.html">DevLog</a>
+        <a class="footer-rss" href="../feed.id.xml" type="application/rss+xml" title="Feed RSS DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

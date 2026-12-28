@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11. Error handling - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="DevLog Gear-X RSS" href="../feed.id.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Navigasi Utama">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.id.html">Install</a>
+          <a class="nav-link active" href="../docs.id.html">Docs</a>
+          <a class="nav-link" href="../support.id.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.id.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.id.html">Community</a>
+          <a class="nav-link" href="../blog.id.html">Blog</a>
+          <a class="nav-link" href="../devlog.id.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.id.html">Pengantar</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.id.html">Panduan Belajar Gear-X</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.id.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.id.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Materi Dasar Bahasa</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#1-memulai">1. Memulai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#2-leksikal">2. Leksikal dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#3-tipe">3. Tipe dan batas nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#4-fungsi">4. Fungsi dan akhir body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#5-binding">5. Binding dan nama</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#6-operator">6. Operator integer</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#7-shift-logika">7. Bitwise, logika, dan presedensi</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#8-konversi">8. Konversi eksplisit</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#9-kontrol">9. Kontrol alur dan label</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#10-panic">10. Main, never, dan panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#11-error">11. Error, propagasi, dan match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#12-output">12. Output standar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#lampiran-a-kode-error">Lampiran A — Kode error</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, Referensi (lend), Method (Inject), dan Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#2-deklarasi-dan-literal">2. Deklarasi dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#3-salinan-dan-akar-assignment">3. Salinan dan akar assignment</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#4-parameter-salinan">4. Parameter salinan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#5-mengubah-beberapa-field-dan-seluruh-nilai">5. Mengubah beberapa field dan seluruh nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#6-referensi-field-yang-terpisah">6. Referensi field yang terpisah</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#7-tabel-konfigurasi-immune-tanpa-array">7. Tabel konfigurasi immune tanpa array</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#8-enkapsulasi-dua-modul-datar">8. Enkapsulasi dua modul datar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#9-mengembalikan-struct-dengan-error-bawaan">9. Mengembalikan struct dengan error bawaan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#10-kegagalan-menghentikan-literal">10. Kegagalan menghentikan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#11-urutan-evaluasi-dan-snapshot-nilai">11. Urutan evaluasi dan snapshot nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#a-diagnostik-yang-diperiksa">A. Diagnostik yang diperiksa</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#12-method-dan-blok-inject-pada-struct">12. Method dan blok Inject pada struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#13-penggantian-seluruh-nilai-self-dan-rantai-tempat-field-p-g-f">13. Penggantian seluruh nilai self dan rantai tempat field (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#14-method-dan-fungsi-terkait-lintas-modul">14. Method dan fungsi terkait lintas modul</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#15-enum-perbandingan-match-dan-immune">15. enum, perbandingan ==/!=, match, dan immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#16-blok-inject-pada-enum-dan-kualifikasi-lintas-modul-modul-enum-varian">16. Blok Inject pada enum dan kualifikasi lintas modul (modul.Enum.Varian)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Spesifikasi Bahasa v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.id.html">0. Ringkasan</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.id.html">1. Struktur program dan modul</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.id.html">2. Leksikal</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.id.html">3. Tipe</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.id.html">4. Deklarasi</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.id.html">5. Binding dan visibilitas</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.id.html">6. Ekspresi dan operator</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.id.html">7. Konversi</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.id.html">8. Array, slice, indeks</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.id.html">9. Referensi Parameter (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.id.html">10. Statement dan kontrol</a></li>
+<li><a class="sidebar-doc-link active" href="spec-11-error-handling.id.html">11. Error handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.id.html">12. Library standar, test, rotor.toml, CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.id.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.id.html">14. Ditunda dan dicadangkan</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.id.html">15. Contoh lengkap</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.id.html">16. Diagnostik</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.id.html">Panduan Diagnostik &amp; Dukungan</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="11-error-handling">11. Error handling</h1>
+<p><strong>Prinsip set error bawaan.</strong> Set error bawaan hanya untuk error yang dihasilkan operasi bahasa (operator checked, indeks; nanti konversi float). Error dari library tinggal di modul library-nya dan selalu ditulis dengan awalan modul (<code>std.IoE</code>). Set bawaan baru <strong>MUST</strong> mengikuti prinsip ini dan disebut di RFC fitur yang membawanya.</p>
+<h2 id="11-1-set-error">11.1 Set error</h2>
+<pre><code class="language-gex">pub type OrderE error {
+    NotFound { id: u32 },
+    TooLarge { need: u64, max: u64 },
+    BadTotal,
+}
+</code></pre>
+<ul>
+<li>Set tertutup. Varian tanpa data ditulis namanya saja. Varian berdata membawa <strong>field bernama</strong> (<code>NotFound { id: u32 }</code>), paling sedikit satu field. Gaya ini sengaja berbeda dari union (satu payload tanpa nama): error membawa beberapa keterangan untuk pemanggil.</li>
+<li>Deklarasi diperiksa <strong>saat deklarasi</strong>, juga bila set tidak dipakai dan juga di modul yang tidak di-<code>use</code>:
+<ul>
+<li>set tanpa varian = <code>E0421</code>;</li>
+<li>nama varian ganda = <code>E0422</code> (pesan &quot;variant&quot;, lokasi pertama); nama field ganda dalam satu varian = <code>E0422</code> (pesan &quot;field&quot;);</li>
+<li>nama field yang ada di tabel nama bawaan §5.1 = <code>E0423</code> (aturan nama field §4.2);</li>
+<li>nama varian <code>ok</code> atau <code>err</code> = <code>E0423</code> dengan hint <code>ok/err are reserved for result patterns; choose another variant name</code>;</li>
+<li>tipe field: primitif, struct, enum, union. Array, atau struct/union yang memuat array = <code>E0424</code> (v0.0.3); slice = <code>E0530</code>; <code>void</code> atau <code>never</code> = <code>E0426</code>; tipe set error = <code>E0427</code> (§11.4).</li>
+</ul>
+</li>
+<li>Set error tidak bisa menjadi field struct, payload union, atau payload error (<code>E0427</code>), jadi tidak ada rekursi lewat set error dan <code>E0420</code> tidak berlaku untuknya. Contoh: <code>pub type E error { A { s: S } }</code> dengan <code>pub type S struct { pub e: E }</code> = tepat satu <code>E0427</code> di field <code>e</code>.</li>
+<li>Varian dan field payload <strong>tidak</strong> punya visibilitas sendiri; isinya mengikuti visibilitas set, jadi semua field bisa dibaca di mana pun set itu terlihat. <code>pub</code> di depan varian atau field payload = <code>E0201</code> dengan hint <code>the data of a variant follows the visibility of its type</code>.</li>
+<li>Set <code>pub</code> yang field payload-nya bertipe privat = <code>E0312</code> (aturan A3).</li>
+<li>Modul lain <strong>boleh</strong> membuat varian set <code>pub</code>: <code>return error m.E.V { ... }</code>. Ini disengaja, untuk fungsi pembungkus.</li>
+<li>Akhiran <code>E</code> (<code>OrderE</code>) adalah konvensi; compiler tidak memaksanya.</li>
+</ul>
+<h2 id="11-2-set-error-bawaan">11.2 Set error bawaan</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Varian</th>
+<th>Sumber</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ArithE</code></td>
+<td><code>Overflow</code>, <code>DivZero</code>, <code>NotFinite</code></td>
+<td>Operator checked, <code>narrow</code></td>
+</tr>
+<tr>
+<td><code>IndexE</code></td>
+<td><code>OutOfBounds</code></td>
+<td>Indeks dan slicing checked</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>std.IoE</code> dan <code>testing.TestE</code> didefinisikan library standar (§12).</p>
+<h2 id="11-3-fungsi-yang-bisa-gagal">11.3 Fungsi yang bisa gagal</h2>
+<pre><code class="language-gex">fn find(list: []Order, id: u32) -&gt; Order ? OrderE {
+    for o in list {
+        if o.id == id {
+            return o;
+        }
+    }
+    return error OrderE.NotFound { id: id };
+}
+</code></pre>
+<ul>
+<li><code>return v;</code> → sukses. <code>return;</code> untuk <code>-&gt; void ? E</code>.</li>
+<li><code>return error E.V;</code> atau <code>return error E.V { f: x };</code> → gagal. <code>E</code> <strong>MUST</strong> sama dengan set di signature (<code>E0620</code>).</li>
+<li><code>return error e;</code> dengan <code>e</code> bertipe <code>E</code> (misalnya hasil <code>err(e)</code> di <code>match</code>) juga legal.</li>
+<li>Di <code>return error E.V;</code>, <code>E</code> adalah path set error sebagaimana terlihat di file itu: <code>ArithE.Overflow</code>, atau <code>std.IoE.WriteFailed</code> dengan <code>use std;</code>. <code>IoE.WriteFailed</code> tanpa <code>std.</code> tidak menamai apa-apa (<code>E0401</code>). Satu nama saja (<code>return error e;</code>) <strong>MUST</strong> binding bertipe set itu: nama yang tidak menamai binding = <code>E0307</code>; binding bertipe lain = <code>E0620</code>, dengan pesan yang menyebut tipe binding dan set di signature. Nama yang dikenal tetapi bukan binding (misalnya <code>immune</code>, tipe, fungsi, atau nama set itu sendiri) berbunyi <code>&quot;K&quot; is not a binding; return error takes a variant of OrderE or a binding of type OrderE</code>, bukan <code>unknown name</code>; nama yang tidak dikenal tetap <code>unknown name &quot;K&quot;</code>. Hint <code>a variant is written with its set: 'return error OrderE.K;'</code> hanya bila <code>K</code> varian set di signature; selain itu hint mendaftar varian set itu menurut urutan deklarasi, paling banyak lima lalu <code>, ...</code>: <code>variants of OrderE: NotFound, BadTotal</code>.</li>
+<li>Varian yang tidak ada di set (<code>return error E.Nope;</code>, juga <code>return error m.E.Nope;</code>) = <code>E0425</code> dengan teks yang sama dengan enum dan union: <code>error set E has no variant &quot;Nope&quot;</code>.</li>
+<li>Field payload ditulis seperti literal struct: setiap field tepat sekali, urutan bebas, dievaluasi menurut urutan tulis (§6.11). Kurang, lebih, ganda, atau tidak dikenal = <code>E0430</code>: field kurang <code>missing field &quot;id&quot; in error variant NotFound</code>; field lebih atau tidak dikenal <code>error variant NotFound has no field &quot;x&quot;</code> dengan hint daftar field varian itu; field ganda memakai pesan field ganda literal struct.</li>
+<li>Varian tanpa data ditulis tanpa kurung kurawal: <code>return error E.A;</code>. <code>E.A { }</code> = <code>E0430</code> (&quot;variant A carries no data; write E.A&quot;).</li>
+</ul>
+<h2 id="11-4-menangani-hasil-t-e">11.4 Menangani hasil <code>T ? E</code></h2>
+<p>Ekspresi bertipe <code>T ? E</code> <strong>MUST</strong> langsung diikuti salah satu dari ini (<code>E0602</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bentuk</th>
+<th>Syarat</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>expr?</code></td>
+<td>Set error <code>expr</code> <strong>identik</strong> dengan set di signature fungsi (<code>E0603</code>)</td>
+<td>Kalau gagal, teruskan errornya</td>
+</tr>
+<tr>
+<td><code>expr?(S)</code></td>
+<td><code>S</code> adalah surface dari set <code>expr</code> ke set fungsi (<code>E0604</code>)</td>
+<td>Kalau gagal, petakan lewat <code>S</code>, lalu teruskan</td>
+</tr>
+<tr>
+<td><code>match expr { ok(v) =&gt; ..., err(e) =&gt; ... }</code></td>
+<td><code>ok</code> dan <code>err</code> wajib keduanya</td>
+<td>Ditangani manual</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Hasil <code>T ? E</code> <strong>MUST NOT</strong> disimpan di binding (<code>const r = f();</code> = <code>E0602</code>).</li>
+<li><code>?</code> di fungsi yang tidak mengembalikan error = <code>E0605</code>.</li>
+<li><code>ok(_)</code> dan <code>err(_)</code> membuang nilainya secara tertulis.</li>
+</ul>
+<p><strong>Nilai error.</strong> Nilai bertipe set error hanya ada di tiga tempat: binding <code>err(e)</code>, binding field di arm <code>match</code> yang subjeknya nilai error (§10.6), dan parameter fungsi. Nilai itu boleh menjadi subjek <code>match</code>, argumen fungsi, dan <code>return error e;</code>.</p>
+<ul>
+<li>Tipe set error di tempat lain = <code>E0427</code> (&quot;an error value can only be bound by err(e), by a match arm, or passed as a parameter in v0.1&quot;). Tempat-tempat itu:
+<ul>
+<li>field struct, payload union, payload error;</li>
+<li>tipe kembalian <code>-&gt; OrderE</code> (bukan <code>-&gt; T ? OrderE</code>);</li>
+<li><code>const</code>/<code>var</code> bertipe error, termasuk salinan <code>const x = e;</code>;</li>
+<li><code>immune</code>, elemen array, slice <code>[]E</code>.</li>
+</ul>
+</li>
+<li><code>E0427</code> diperiksa <strong>saat deklarasi</strong> untuk field, payload, tipe kembalian, dan <code>immune</code>, juga bila deklarasi itu tidak dipakai dan juga di modul yang tidak di-<code>use</code>. Untuk <code>const</code>/<code>var</code> lokal, saat fungsi diperiksa.</li>
+<li><strong>Prioritas:</strong> kalau satu deklarasi (fungsi, struct, union, set error, surface, <code>immune</code>) melanggar <code>E0427</code> dan <code>E0312</code> sekaligus, hanya <code>E0427</code> yang dilaporkan untuk deklarasi itu. Contoh: <code>pub fn f(e: E) -&gt; E</code> dengan <code>E</code> privat = tepat satu <code>E0427</code>, di tipe kembalian.</li>
+<li><code>OrderE.BadTotal</code> sebagai nilai di luar <code>return error</code> = <code>E0307</code>. <code>==</code> atas nilai error = <code>E0414</code>. <code>e.id</code> = <code>E0412</code> dengan hint <code>the payload of an error is read with match</code>.</li>
+<li><code>?</code> hanya untuk set yang sama persis (nominal): dua set dengan varian yang sama tetap dua set berbeda; antar set wajib <code>?(S)</code>.</li>
+</ul>
+<h2 id="11-5-surface">11.5 <code>surface</code></h2>
+<p><strong><code>#[...]</code> adalah penanda domain, bukan atribut.</strong> Ia selalu diikuti blok <code>{ ... }</code> milik domain itu, tidak menempel pada item lain, tidak punya argumen, dan tidak membangkitkan kode. Di v0.1 <strong>tidak ada domain yang tersedia</strong>: seluruh blok <code>#[blueprint] { ... }</code>, termasuk blok kosong dan blok yang berisi <code>surface</code>, = <code>E0290</code> (<code>domain #[blueprint] is not available yet</code>; D-103) dengan hint <code>surface is a top-level item: write surface S: A -&gt; B { ... } without #[blueprint]</code>. <code>#[cpu]</code> dan <code>#[os]</code> = <code>E0290</code> tanpa hint. Nama domain lain, termasuk <code>gpu</code>, = <code>E0201</code>; kata cadangan penuh sesudah <code>#[</code> (<code>#[sail]</code>) tetap <code>E0290</code>, karena §2.3 berlaku &quot;di posisi mana pun&quot;. Penanda yang tidak diikuti blok (<code>#[blueprint]</code> lalu <code>pub fn ...</code>) atau yang punya argumen (<code>#[blueprint(x)] { }</code>) adalah kesalahan sintaks <code>E0201</code> untuk nama domain apa pun, sebelum aturan <code>E0290</code> di atas. Tidak ada <code>#![...]</code>, <code>#[derive]</code>, atau <code>#[test]</code>; <code>#!</code> adalah satu <code>E0101</code> (<code>#</code> yang tidak langsung diikuti <code>[</code>), tanpa diagnostik turunan untuk <code>!</code>. <code>#</code> harus langsung menempel pada <code>[</code> (§2.4). <strong>Blueprint adalah domain memori saja; <code>surface</code> bukan bagian blueprint</strong>. Blueprint penuh menunggu RFC blueprint (v0.0.6).</p>
+<p><code>surface</code> adalah item top-level biasa untuk pemetaan error antar set, dengan visibilitas §4:</p>
+<pre><code class="language-gex">pub surface ArithToOrder: ArithE -&gt; OrderE {
+    Overflow  =&gt; OrderE.BadTotal,
+    DivZero   =&gt; OrderE.BadTotal,
+    NotFinite =&gt; OrderE.BadTotal,
+}
+</code></pre>
+<ul>
+<li><strong>Exhaustive</strong>: setiap varian set sumber <strong>MUST</strong> muncul tepat sekali: varian yang tidak muncul = <code>E0630</code>, varian yang muncul dua kali = <code>E0611</code> (sama dengan <code>match</code>, §10.6; D-099). Wildcard dilarang (<code>E0631</code>).</li>
+<li>Nama di kiri <code>=&gt;</code> adalah varian set sumber; varian yang tidak ada = <code>E0425</code>.</li>
+<li><strong>Path target</strong> <strong>MUST</strong> sama persis dengan cara set tujuan ditulis di signature surface itu, ditambah <code>.Varian</code>: <code>SrcE -&gt; AppE</code> memakai <code>AppE.Missing</code>, <code>SrcE -&gt; m.AppE</code> memakai <code>m.AppE.Missing</code>. Prefiks yang berbeda dari tulisan signature (set lain, path lebih panjang atau lebih pendek, prefiks modul yang tidak ada atau tidak sesuai signature) = <code>E0620</code> dengan hint yang menyebut bentuk benar (<code>write AppE.Missing</code>), sama artinya dengan <code>return error E.V</code> yang setnya bukan set signature (§11.3). Prefiks benar tetapi varian tidak ada = <code>E0425</code>.</li>
+<li>Target <strong>MUST</strong> varian set tujuan <strong>tanpa payload</strong> (<code>E0632</code>). Payload varian sumber dibuang; ini disengaja dan tertulis di sini.</li>
+<li>Surface privat atau <code>pub</code> (§4) dan dirujuk seperti item lain: <code>x?(order.ArithToOrder)</code> dari modul lain, hanya untuk surface <code>pub</code>.</li>
+<li>Surface <code>pub</code> yang set sumber atau set tujuannya privat = <code>E0312</code> (aturan A3, RFC-012). Surface privat boleh memakai set privat di modulnya.</li>
+<li>Satu modul boleh punya banyak surface. Nama ganda = <code>E0310</code>.</li>
+</ul>
+<h2 id="11-6-main">11.6 <code>main</code></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Signature</th>
+<th>Perilaku</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pub fn main() -&gt; void</code></td>
+<td>Keluar dengan kode 0</td>
+</tr>
+<tr>
+<td><code>pub fn main() -&gt; void ? E</code></td>
+<td>Gagal: cetak <code>error: main.OrderE.NotFound</code> ke stderr, keluar dengan kode 1</td>
+</tr>
+<tr>
+<td><code>pub fn main() -&gt; never</code></td>
+<td>Tidak pernah selesai normal</td>
+</tr>
+</tbody>
+</table></div>
+<p>Set buatan user dicetak dengan nama modulnya, <strong>juga untuk modul <code>main</code></strong>: <code>error: main.OrderE.NotFound</code>, <code>error: m.E.Bad</code>. Set bawaan tanpa modul tetap tanpa awalan (<code>error: ArithE.Overflow</code>); <code>std.IoE</code> dicetak seperti sebelumnya. Payload tidak dicetak. Set error di <code>pub fn main() -&gt; void ? E</code> <strong>MUST</strong> <code>pub</code> (<code>E0312</code>, aturan A3 tanpa pengecualian untuk <code>main</code>).</p>
+<p><code>main</code> tidak menerima argumen di v0.1. Modul entry ditentukan <code>rotor.toml</code> (<code>build.entry</code>).</p>
+<ul>
+<li>Modul entry (<code>build.entry</code>, §12.3) <strong>MUST</strong> punya <code>pub fn main()</code> tanpa parameter, dalam salah satu dari tiga bentuk di atas. Selain itu = <code>E0705</code>: tidak ada <code>main</code>, <code>fn main</code> tanpa <code>pub</code> (hint <code>write pub fn main</code>), <code>main</code> berparameter, atau tipe kembalian lain, termasuk <code>-&gt; never ? E</code>.</li>
+</ul>
+<h2 id="11-7-entry-point-hosted">11.7 Entry point hosted</h2>
+<p>Program hosted dimulai dari <code>main</code> C yang dibuat compiler (<em>shim</em>). Shim mengerjakan ini, dan hanya ini:</p>
+<ol>
+<li><code>gx_rt_init()</code>.</li>
+<li>Memanggil <code>main</code> Gear-X.</li>
+<li>Mengakhiri proses dengan <code>_Exit(0)</code> kalau <code>main</code> selesai sukses, atau dengan <code>_Exit(1)</code> setelah mencetak <code>error: &lt;set&gt;.&lt;varian&gt;</code> ke stderr kalau <code>main</code> mengembalikan error (§11.6). Shim tidak kembali dari <code>main</code> C (kembali dari <code>main</code> C sama dengan <code>exit()</code>, yang menjalankan langkah penutupan library C).</li>
+</ol>
+<p><code>panic</code> di mana pun mengakhiri proses seketika dengan kode 101 (§10.7). <code>main -&gt; never</code> tidak pernah sampai ke langkah 3.</p>
+<p>Isi <code>gx_rt_init</code> per platform:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Langkah</th>
+<th>Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux (disertifikasi)</td>
+<td><code>signal(SIGPIPE, SIG_IGN)</code></td>
+<td>Menulis ke pipe yang sudah ditutup menjadi <code>std.IoE.WriteFailed</code> lewat jalur error biasa, bukan proses mati oleh sinyal</td>
+</tr>
+<tr>
+<td>Windows (belum disertifikasi, D-025)</td>
+<td><code>_setmode(1, _O_BINARY)</code>, <code>_setmode(2, _O_BINARY)</code></td>
+<td>stdout dan stderr ditulis byte apa adanya, tanpa terjemahan <code>\n</code> menjadi <code>\r\n</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Tidak ada langkah lain. Shim dan runtime <strong>MUST NOT</strong>:</p>
+<ul>
+<li>mendaftarkan fungsi <code>atexit</code> atau <code>at_quick_exit</code>;</li>
+<li>mengalokasi heap;</li>
+<li>membaca environment, argumen program (<code>main</code> C adalah <code>int main(void)</code>), atau stdin;</li>
+<li>menulis lewat stream stdio (<code>printf</code>, <code>FILE</code>). Semua output lewat <code>write</code> langsung, jadi tidak ada buffer yang perlu di-flush;</li>
+<li>memanggil <code>setlocale</code>. Locale tetap <code>&quot;C&quot;</code>, jadi format angka tidak bergantung pada lingkungan;</li>
+<li>mengubah disposisi sinyal selain yang ada di tabel.</li>
+</ul>
+<p>Inisialisasi library C sebelum <code>main</code> C (<em>crt0</em>) di luar kendali compiler. Entry bare-metal (vector reset, startup tanpa OS) bukan urusan shim; itu ditulis user di blueprint, di luar v0.1.</p>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.id.html">Install</a>
+        <a href="../docs.id.html">Docs</a>
+        <a href="../support.id.html">Support</a>
+        <a href="../community.id.html">Community</a>
+        <a href="../blog.id.html">Blog</a>
+        <a href="../devlog.id.html">DevLog</a>
+        <a class="footer-rss" href="../feed.id.xml" type="application/rss+xml" title="Feed RSS DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

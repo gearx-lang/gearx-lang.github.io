@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Struct, References (lend), Methods (Inject), and Enum - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="Gear-X DevLog RSS" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.html">Install</a>
+          <a class="nav-link active" href="../docs.html">Documentation</a>
+          <a class="nav-link" href="../support.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.html">Community</a>
+          <a class="nav-link" href="../blog.html">Blog</a>
+          <a class="nav-link" href="../devlog.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.html">Introduction</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.html">Gear-X Learning Guide</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Language Fundamentals</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#1-memulai">1. Getting started</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#2-leksikal">2. Lexical and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#3-tipe">3. Types and value bounds</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#4-fungsi">4. Functions and the end of a body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#5-binding">5. Bindings and names</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#6-operator">6. Integer operators</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#7-shift-logika">7. Bitwise, logic, and precedence</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#8-konversi">8. Explicit conversion</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#9-kontrol">9. Control flow and labels</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#10-panic">10. Main, never, and panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#11-error">11. Errors, propagation, and match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#12-output">12. Standard output</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#appendix-a-error-codes">Appendix A — Error codes</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, References (lend), Methods (Inject), and Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#2-declarations-and-literals">2. Declarations and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#3-copies-and-assignment-roots">3. Copies and assignment roots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#4-copy-parameters">4. Copy parameters</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#5-modifying-multiple-fields-and-whole-values">5. Modifying multiple fields and whole values</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#6-references-to-separate-fields">6. References to separate fields</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#7-immune-configuration-table-without-arrays">7. immune configuration table without arrays</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#8-two-module-flat-encapsulation">8. Two-module flat encapsulation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#9-returning-a-struct-with-built-in-errors">9. Returning a struct with built-in errors</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#10-failure-stops-the-literal">10. Failure stops the literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#11-evaluation-order-and-value-snapshots">11. Evaluation order and value snapshots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#a-diagnostics-checked">A. Diagnostics checked</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#12-methods-and-inject-blocks-on-struct">12. Methods and Inject blocks on struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#13-replacing-the-whole-self-value-and-field-place-chains-p-g-f">13. Replacing the whole self value and field place chains (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#14-cross-module-methods-and-related-functions">14. Cross-module methods and related functions</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#15-enum-comparison-match-and-immune">15. enum, ==/!= comparison, match, and immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#16-inject-blocks-on-enum-and-cross-module-qualification-module-enum-variant">16. Inject blocks on enum and cross-module qualification (module.Enum.Variant)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Language Specification v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.html">0. Overview</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.html">1. Program Structure and Modules</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.html">2. Lexical</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.html">3. Types</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.html">4. Declarations</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.html">5. Bindings and Visibility</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.html">6. Expressions and Operators</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.html">7. Conversions</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.html">8. Arrays, Slices, and Indexing</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.html">9. Parameter References (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.html">10. Statements and Control</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.html">11. Error Handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.html">12. Standard Library, Testing, rotor.toml, and CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.html">14. Deferred and Reserved</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.html">15. Complete Examples</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.html">16. Diagnostics</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.html">Diagnostics &amp; Support Guide</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="struct-references-lend-methods-inject-and-enum">Struct, References (lend), Methods (Inject), and Enum</h1>
+<h2 id="2-declarations-and-literals">2. Declarations and literals</h2>
+<p>Every field is private by default; write <code>pub</code> on fields that may be accessed from another module. A literal fills every field exactly once.</p>
+<pre><code class="language-gex">use std;
+pub type User struct {
+    pub id: u32,
+    name_len: u8,
+}
+pub fn main() -&gt; void ? std.IoE {
+const u = User { id: 7, name_len: 3 };
+std.print_uint(widen(u.id))?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">7
+</code></pre>
+<h2 id="3-copies-and-assignment-roots">3. Copies and assignment roots</h2>
+<p><code>var q = p</code> makes a copy value. Changing q does not change p. Assigning to a field or to an entire struct requires a var root or a lend mut parameter. There is no implicit copy-on-write or default value.</p>
+<pre><code class="language-gex">use std;
+pub type Point struct { pub x: u64, pub y: u64 }
+pub fn main() -&gt; void ? std.IoE {
+var p = Point { x: 1, y: 2 };
+var q = p; q.x = 5;
+p = Point { x: 8, y: 9 };
+std.print_uint(p.x)?; std.print(&quot; &quot;)?;
+std.print_uint(q.x)?; std.print(&quot; &quot;)?;
+std.print_uint(q.y)?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">8 5 2
+</code></pre>
+<h2 id="4-copy-parameters">4. Copy parameters</h2>
+<p>Ordinary parameters are copied and cannot be modified through the parameter name. To edit the copy, create a local var explicitly. To modify the caller, use lend mut in the signature and at the call site.</p>
+<pre><code class="language-gex">use std;
+pub type Point struct { pub x: u64, pub y: u64 }
+fn change(p: Point) -&gt; Point { var local = p; local.x = 9; return local; }
+pub fn main() -&gt; void ? std.IoE {
+const p = Point { x: 5, y: 6 };
+const q = change(p);
+std.print_uint(p.x)?; std.print(&quot; &quot;)?;
+std.print_uint(q.x)?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">5 9
+</code></pre>
+<h2 id="5-modifying-multiple-fields-and-whole-values">5. Modifying multiple fields and whole values</h2>
+<p>References apply only to parameters and only for the duration of the call. The <code>tune</code> function forwards write references to each field; <code>replace</code> replaces the entire value. These are access rules, not a memory management model.</p>
+<pre><code class="language-gex">use std;
+pub type Point struct { pub x: u64, pub y: u64 }
+fn bump(x: lend mut u64) -&gt; void { x = x +% 1; }
+fn tune(p: lend mut Point) -&gt; void { bump(lend mut p.x); bump(lend mut p.y); }
+fn replace(p: lend mut Point) -&gt; void { p = Point { x: p.x +% 1, y: p.y +% 1 }; }
+pub fn main() -&gt; void ? std.IoE {
+var p = Point { x: 3, y: 8 };
+tune(lend mut p);
+replace(lend mut p);
+std.print_uint(p.x)?; std.print(&quot; &quot;)?;
+std.print_uint(p.y)?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">5 10
+</code></pre>
+<h2 id="6-references-to-separate-fields">6. References to separate fields</h2>
+<p>The paths <code>p.x</code> and <code>p.y</code> are separate, so one may be referenced mutably (<code>lend mut</code>) while the other is read (<code>lend</code>). Referencing all of <code>p</code> at the same time as <code>p.x</code> is rejected with E0554. Temporaries are rejected with E0553; a <code>const</code> root or a copy parameter for <code>lend mut</code> is rejected with E0550.</p>
+<pre><code class="language-gex">use std;
+pub type Point struct { pub x: u64, pub y: u64 }
+fn f(x: lend mut u64, y: lend u64) -&gt; void { x = x +% y; }
+pub fn main() -&gt; void ? std.IoE {
+var p = Point { x: 1, y: 2 };
+f(lend mut p.x, lend p.y);
+std.print_uint(p.x)?; std.print(&quot; &quot;)?;
+std.print_uint(p.y)?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">3 2
+</code></pre>
+<h2 id="7-immune-configuration-table-without-arrays">7. immune configuration table without arrays</h2>
+<p>Table holds two named configurations, not an array. All initializers are computed at compile time. C stores CONFIG and NEXT_TIMEOUT as static const; the live var is a mutable copy. Changing live does not change CONFIG.</p>
+<pre><code class="language-gex">use std;
+pub type Limits struct { pub retries: u8, pub timeout: u64 }
+pub type Config struct { pub port: u16, pub limits: Limits }
+pub type Table struct { pub development: Config, pub production: Config }
+pub immune CONFIG: Table = Table {
+    development: Config { port: 8080, limits: Limits { retries: 2, timeout: 10 } },
+    production: Config { port: 443, limits: Limits { retries: 4, timeout: 30 } },
+};
+pub immune NEXT_TIMEOUT: u64 = CONFIG.production.limits.timeout +% 1;
+fn tune(c: lend mut Config) -&gt; void {
+    c.limits.retries = c.limits.retries +| 1;
+    c.limits.timeout = NEXT_TIMEOUT;
+}
+pub fn main() -&gt; void ? std.IoE {
+    var live = CONFIG.production;
+    tune(lend mut live);
+    std.print_uint(widen(live.port))?; std.print(&quot; &quot;)?;
+    std.print_uint(widen(live.limits.retries))?; std.print(&quot; &quot;)?;
+    std.print_uint(live.limits.timeout)?; std.print(&quot; &quot;)?;
+    std.print_uint(CONFIG.production.limits.timeout)?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">443 5 31 30
+</code></pre>
+<h2 id="8-two-module-flat-encapsulation">8. Two-module flat encapsulation</h2>
+<p>Keep both files directly in src. The caller creates Order through the owner's <code>pub</code> functions; the <code>stock</code> field remains private (no <code>pub</code>). The public id field can be modified and any valid value may be copied even when it has private fields. A literal with private fields from another module is rejected with E0432; private read/write is rejected with E0305.</p>
+<pre><code class="language-gex">pub type Order struct { pub id: u64, stock: u64 }
+pub fn new_order(id: u64) -&gt; Order { return Order { id: id, stock: 7 }; }
+pub fn stock(o: lend Order) -&gt; u64 { return o.stock; }
+pub fn refill(o: lend mut Order) -&gt; void { o.stock = o.stock +% 1; o.id = o.id +% 1; }
+pub immune DEFAULT: Order = Order { id: 10, stock: 11 };
+</code></pre>
+<pre><code class="language-gex">use std;
+use order;
+pub fn main() -&gt; void ? std.IoE {
+    var o = order.new_order(5);
+    o.id = 20;
+    order.refill(lend mut o);
+    std.print_uint(o.id)?; std.print(&quot; &quot;)?;
+    std.print_uint(order.stock(lend o))?; std.print(&quot; &quot;)?;
+    o = order.DEFAULT;
+    const q = o;
+    o = order.new_order(40);
+    std.print_uint(q.id)?; std.print(&quot; &quot;)?;
+    std.print_uint(o.id)?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">21 8 10 40
+</code></pre>
+<h2 id="9-returning-a-struct-with-built-in-errors">9. Returning a struct with built-in errors</h2>
+<p>The make function returns Triple or ArithE. Each <code>?</code> marker in the literal propagates failure explicitly. Trace records the sequence 1, 2, 3; this program takes the success path. There are no user-defined errors or surface.</p>
+<pre><code class="language-gex">use std;
+pub type Triple struct { pub a: u64, pub b: u64, pub c: u64 }
+fn step(trace: lend mut u64, id: u64, fail_at: u64) -&gt; u64 ? ArithE {
+    trace = (trace *% 10) +% id;
+    if id == fail_at { return error ArithE.Overflow; }
+    return id;
+}
+fn make(trace: lend mut u64, fail_at: u64) -&gt; Triple ? ArithE {
+    return Triple { a: step(lend mut trace, 1, fail_at)?, b: step(lend mut trace, 2, fail_at)?, c: step(lend mut trace, 3, fail_at)? };
+}
+pub fn main() -&gt; void ? std.IoE {
+var trace: u64 = 0;
+match make(lend mut trace, 0) {
+ ok(t) =&gt; { std.print_uint(t.a)?; std.print(&quot; &quot;)?;
+std.print_uint(t.b)?; std.print(&quot; &quot;)?;
+std.print_uint(t.c)?; std.print(&quot;\n&quot;)?; },
+ err(_) =&gt; { std.print(&quot;caught\n&quot;)?; },
+}
+std.print_uint(trace)?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">1 2 3
+123
+</code></pre>
+<h2 id="10-failure-stops-the-literal">10. Failure stops the literal</h2>
+<p>This case has the same shape as the previous example, but the second step fails. Trace stops at 12: the third field is not evaluated. The error is handled by match, so main still exits 0. This is a failure path that actually executes.</p>
+<pre><code class="language-gex">use std;
+pub type Triple struct { pub a: u64, pub b: u64, pub c: u64 }
+fn step(trace: lend mut u64, id: u64, fail_at: u64) -&gt; u64 ? ArithE {
+    trace = (trace *% 10) +% id;
+    if id == fail_at { return error ArithE.Overflow; }
+    return id;
+}
+fn make(trace: lend mut u64, fail_at: u64) -&gt; Triple ? ArithE {
+    return Triple { a: step(lend mut trace, 1, fail_at)?, b: step(lend mut trace, 2, fail_at)?, c: step(lend mut trace, 3, fail_at)? };
+}
+pub fn main() -&gt; void ? std.IoE {
+var trace: u64 = 0;
+match make(lend mut trace, 2) {
+ ok(t) =&gt; { std.print_uint(t.a)?; std.print(&quot; &quot;)?;
+std.print_uint(t.b)?; std.print(&quot; &quot;)?;
+std.print_uint(t.c)?; std.print(&quot;\n&quot;)?; },
+ err(_) =&gt; { std.print(&quot;caught\n&quot;)?; },
+}
+std.print_uint(trace)?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">caught
+12
+</code></pre>
+<h2 id="11-evaluation-order-and-value-snapshots">11. Evaluation order and value snapshots</h2>
+<p>a reads x when its value is 5, then b changes x to 6. The result must be 5 6 under every profile. The order of initializer writing determines evaluation, not the order of field declarations.</p>
+<pre><code class="language-gex">use std;
+pub type Pair struct { pub a: u64, pub b: u64 }
+fn bump(x: lend mut u64) -&gt; u64 { x = x +% 1; return x; }
+pub fn main() -&gt; void ? std.IoE {
+var x: u64 = 5;
+const p = Pair { a: x, b: bump(lend mut x) };
+std.print_uint(p.a)?; std.print(&quot; &quot;)?;
+std.print_uint(p.b)?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">5 6
+</code></pre>
+<h2 id="a-diagnostics-checked">A. Diagnostics checked</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Rule and negative example cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E0305 / E0432</td>
+<td>Private access / cross-module literal: private_read, private_write, private_literal</td>
+</tr>
+<tr>
+<td>E0312</td>
+<td>Private type in a public item: public_private_parameter, public_private_return, public_private_field, public_private_immune</td>
+</tr>
+<tr>
+<td>E0420 / E0421 / E0422</td>
+<td>Recursive type, empty, duplicate field: decl_recursive_direct, decl_empty, decl_duplicate</td>
+</tr>
+<tr>
+<td>E0423</td>
+<td>Built-in field name: field_reserved_u8, field_reserved_ArithE; void/never currently E0201, proposal QA-0.0.2-003</td>
+</tr>
+<tr>
+<td>E0424 / E0290</td>
+<td>Array in composite/immune and align deferred: decl_array, immune_array, decl_align; <code>#[...]</code> domains are not available yet</td>
+</tr>
+<tr>
+<td>E0430 / E0410 / E0412 / E0414</td>
+<td>Missing field, literal beyond type, different type, struct comparison: literal_missing, literal_overflow, literal_wrong_type, struct_compare_eq</td>
+</tr>
+<tr>
+<td>E0440 / E0441</td>
+<td>Non-constant immune / checked operation fails: immune_nonconstant, immune_checked_fail</td>
+</tr>
+<tr>
+<td>E0501 / E0502 / E0551</td>
+<td>Initialization and assignment roots: literal_no_init, assign_copy_field, assign_lend_field</td>
+</tr>
+<tr>
+<td>E0550 / E0552 / E0553 / E0554</td>
+<td>Reference root, mode matching, temporary place, and parameter access overlap</td>
+</tr>
+</tbody>
+</table></div>
+<p>The negative cases have been tried in compilation; they do not produce an executable. <code>Point {}</code> is rejected with E0201 because the grammar requires an initializer, but the message &quot;expected ;&quot; is less helpful.</p>
+<hr>
+<h2 id="12-methods-and-inject-blocks-on-struct">12. Methods and <code>Inject</code> blocks on <code>struct</code></h2>
+<p>Data remains declared inside <code>struct</code>, while related functions and methods are declared separately inside an <code>Inject: TypeName { ... }</code> block in the same module. The first receiver parameter is written <code>self: lend</code> (read reference) or <code>self: lend mut</code> (write reference). At the call site, a method with a <code>lend mut</code> receiver must be prefixed with the <code>mut</code> keyword (<code>mut c.bump()</code>), so the reader sees the possibility of a value change directly without inspecting the declaration.</p>
+<pre><code class="language-gex">use std;
+
+pub type Counter struct {
+    value: u32,
+}
+
+Inject: Counter {
+    pub fn new() -&gt; Counter {
+        return Counter { value: 0 };
+    }
+
+    pub fn get(self: lend) -&gt; u32 {
+        return self.value;
+    }
+
+    pub fn bump(self: lend mut) -&gt; void ? ArithE {
+        self.value = (self.value +? 1)?;
+    }
+}
+
+fn free_get(c: lend Counter) -&gt; u32 {
+    return c.value;
+}
+
+fn free_bump(c: lend mut Counter) -&gt; void ? ArithE {
+    c.value = (c.value +? 1)?;
+}
+
+pub fn main() -&gt; void ? std.IoE {
+    var c = Counter.new();
+    const r1: u32 = match mut c.bump() { ok(_) =&gt; c.get(), err(_) =&gt; 0 };
+    const r2: u32 = match free_bump(lend mut c) { ok(_) =&gt; free_get(lend c), err(_) =&gt; 0 };
+    std.print_uint(widen(r1))?;
+    std.print(&quot; &quot;)?;
+    std.print_uint(widen(r2))?;
+    std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">1 2
+</code></pre>
+<h2 id="13-replacing-the-whole-self-value-and-field-place-chains-p-g-f">13. Replacing the whole <code>self</code> value and field place chains (<code>p.g.f()</code>)</h2>
+<p>Inside a <code>self: lend mut</code> method, the entire receiver value can be replaced with <code>self = ...</code>, and methods can be called directly on nested field places (<code>mut p.g.add_and_read(5)</code>).</p>
+<pre><code class="language-gex">use std;
+
+pub type Gauge struct {
+    level: u64,
+}
+
+Inject: Gauge {
+    pub fn new(v: u64) -&gt; Gauge {
+        return Gauge { level: v };
+    }
+
+    pub fn read(self: lend) -&gt; u64 {
+        return self.level;
+    }
+
+    pub fn reset(self: lend mut, v: u64) -&gt; void {
+        self = Gauge { level: v };
+    }
+
+    pub fn add_and_read(self: lend mut, delta: u64) -&gt; u64 {
+        self.level = self.level +% delta;
+        return self.read();
+    }
+}
+
+pub type Panel struct {
+    pub g: Gauge,
+}
+
+pub fn main() -&gt; void ? std.IoE {
+    var p = Panel { g: Gauge.new(10) };
+    const a = mut p.g.add_and_read(5);
+    mut p.g.reset(42);
+    const b = p.g.read();
+    std.print_uint(a)?;
+    std.print(&quot; &quot;)?;
+    std.print_uint(b)?;
+    std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">15 42
+</code></pre>
+<h2 id="14-cross-module-methods-and-related-functions">14. Cross-module methods and related functions</h2>
+<p>When a <code>struct</code> has private fields (no <code>pub</code>), another module cannot construct a literal directly, but can call <code>pub</code> related functions (<code>account.Account.open(100)</code>) and <code>pub</code> methods (<code>mut acc.deposit(55)</code>, <code>acc.current()</code>).</p>
+<p><code>src/account.gex</code> and <code>src/main.gex</code>.</p>
+<pre><code class="language-gex">pub type Account struct {
+    balance: u64,
+}
+
+Inject: Account {
+    pub fn open(initial: u64) -&gt; Account {
+        return Account { balance: initial };
+    }
+
+    pub fn current(self: lend) -&gt; u64 {
+        return self.balance;
+    }
+
+    pub fn deposit(self: lend mut, amount: u64) -&gt; u64 ? ArithE {
+        self.balance = (self.balance +? amount)?;
+        return self.balance;
+    }
+}
+</code></pre>
+<pre><code class="language-gex">use std;
+use account;
+
+pub fn main() -&gt; void ? std.IoE {
+    var acc = account.Account.open(100);
+    const after: u64 = match mut acc.deposit(55) {
+        ok(v) =&gt; v,
+        err(_) =&gt; 0,
+    };
+    std.print_uint(acc.current())?;
+    std.print(&quot; &quot;)?;
+    std.print_uint(after)?;
+    std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">155 155
+</code></pre>
+<h2 id="15-enum-comparison-match-and-immune">15. <code>enum</code>, <code>==</code>/<code>!=</code> comparison, <code>match</code>, and <code>immune</code></h2>
+<p>An <code>enum</code> declares a closed set of named variants without payloads and without underlying numeric values. Variants have the same visibility as their <code>enum</code> type, can be used in <code>immune</code> constants, compared with <code>==</code> and <code>!=</code> between the same <code>enum</code> type, and matched exhaustively with <code>match</code>.</p>
+<pre><code class="language-gex">use std;
+
+pub type Mode enum { Auto, Manual, Off }
+
+pub immune DEFAULT_MODE: Mode = Mode.Auto;
+pub immune IS_DEFAULT_AUTO: bool = DEFAULT_MODE == Mode.Auto;
+
+pub fn label(m: Mode) -&gt; u32 {
+    return match m {
+        Auto =&gt; 1,
+        Manual =&gt; 2,
+        Off =&gt; 3,
+    };
+}
+
+pub fn main() -&gt; void ? std.IoE {
+    const m = DEFAULT_MODE;
+    std.print_uint(widen(label(m)))?;
+    std.print(&quot; &quot;)?;
+    std.print_uint(widen(label(Mode.Off)))?;
+    std.print(&quot; &quot;)?;
+    std.print_bool(IS_DEFAULT_AUTO and (m != Mode.Manual))?;
+    std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">1 3 true
+</code></pre>
+<h2 id="16-inject-blocks-on-enum-and-cross-module-qualification-module-enum-variant">16. <code>Inject</code> blocks on <code>enum</code> and cross-module qualification (<code>module.Enum.Variant</code>)</h2>
+<p>An <code>enum</code> type also supports <code>Inject</code> blocks (as long as the function name does not match a variant name — rule P7, <code>E0315</code>). Inside a <code>self: lend</code> method, <code>match self</code> matches the receiver value directly; inside a <code>self: lend mut</code> method, <code>self = ...</code> changes the variant at the caller's place.</p>
+<p><code>src/device.gex</code> and <code>src/main.gex</code>.</p>
+<pre><code class="language-gex">pub type State enum { Idle, Busy, Fault }
+
+Inject: State {
+    pub fn initial() -&gt; State {
+        return State.Idle;
+    }
+
+    pub fn code(self: lend) -&gt; u32 {
+        return match self {
+            Idle =&gt; 10,
+            Busy =&gt; 20,
+            Fault =&gt; 99,
+        };
+    }
+
+    pub fn step(self: lend mut) -&gt; void {
+        self = match self {
+            Idle =&gt; State.Busy,
+            Busy =&gt; State.Idle,
+            Fault =&gt; State.Fault,
+        };
+    }
+}
+</code></pre>
+<pre><code class="language-gex">use std;
+use device;
+
+pub immune BOOT_STATE: device.State = device.State.Idle;
+
+pub fn main() -&gt; void ? std.IoE {
+    var s = device.State.initial();
+    const c0 = BOOT_STATE.code();
+    mut s.step();
+    const c1 = s.code();
+    const is_busy: bool = s == device.State.Busy;
+    const arm_val: u32 = match s {
+        Idle =&gt; 1,
+        Busy =&gt; 2,
+        Fault =&gt; 3,
+    };
+    std.print_uint(widen(c0))?;
+    std.print(&quot; &quot;)?;
+    std.print_uint(widen(c1))?;
+    std.print(&quot; &quot;)?;
+    std.print_bool(is_busy)?;
+    std.print(&quot; &quot;)?;
+    std.print_uint(widen(arm_val))?;
+    std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">10 20 true 2
+</code></pre>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.html">Install</a>
+        <a href="../docs.html">Documentation</a>
+        <a href="../support.html">Support</a>
+        <a href="../community.html">Community</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../devlog.html">DevLog</a>
+        <a class="footer-rss" href="../feed.xml" type="application/rss+xml" title="RSS feed for DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

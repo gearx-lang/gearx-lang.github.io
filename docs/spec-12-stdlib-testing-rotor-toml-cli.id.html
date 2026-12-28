@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12. Library standar, test, rotor.toml, CLI - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="DevLog Gear-X RSS" href="../feed.id.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Navigasi Utama">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.id.html">Install</a>
+          <a class="nav-link active" href="../docs.id.html">Docs</a>
+          <a class="nav-link" href="../support.id.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.id.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.id.html">Community</a>
+          <a class="nav-link" href="../blog.id.html">Blog</a>
+          <a class="nav-link" href="../devlog.id.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.id.html">Pengantar</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.id.html">Panduan Belajar Gear-X</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.id.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.id.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Materi Dasar Bahasa</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#1-memulai">1. Memulai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#2-leksikal">2. Leksikal dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#3-tipe">3. Tipe dan batas nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#4-fungsi">4. Fungsi dan akhir body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#5-binding">5. Binding dan nama</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#6-operator">6. Operator integer</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#7-shift-logika">7. Bitwise, logika, dan presedensi</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#8-konversi">8. Konversi eksplisit</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#9-kontrol">9. Kontrol alur dan label</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#10-panic">10. Main, never, dan panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#11-error">11. Error, propagasi, dan match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#12-output">12. Output standar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#lampiran-a-kode-error">Lampiran A — Kode error</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, Referensi (lend), Method (Inject), dan Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#2-deklarasi-dan-literal">2. Deklarasi dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#3-salinan-dan-akar-assignment">3. Salinan dan akar assignment</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#4-parameter-salinan">4. Parameter salinan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#5-mengubah-beberapa-field-dan-seluruh-nilai">5. Mengubah beberapa field dan seluruh nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#6-referensi-field-yang-terpisah">6. Referensi field yang terpisah</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#7-tabel-konfigurasi-immune-tanpa-array">7. Tabel konfigurasi immune tanpa array</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#8-enkapsulasi-dua-modul-datar">8. Enkapsulasi dua modul datar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#9-mengembalikan-struct-dengan-error-bawaan">9. Mengembalikan struct dengan error bawaan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#10-kegagalan-menghentikan-literal">10. Kegagalan menghentikan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#11-urutan-evaluasi-dan-snapshot-nilai">11. Urutan evaluasi dan snapshot nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#a-diagnostik-yang-diperiksa">A. Diagnostik yang diperiksa</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#12-method-dan-blok-inject-pada-struct">12. Method dan blok Inject pada struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#13-penggantian-seluruh-nilai-self-dan-rantai-tempat-field-p-g-f">13. Penggantian seluruh nilai self dan rantai tempat field (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#14-method-dan-fungsi-terkait-lintas-modul">14. Method dan fungsi terkait lintas modul</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#15-enum-perbandingan-match-dan-immune">15. enum, perbandingan ==/!=, match, dan immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#16-blok-inject-pada-enum-dan-kualifikasi-lintas-modul-modul-enum-varian">16. Blok Inject pada enum dan kualifikasi lintas modul (modul.Enum.Varian)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Spesifikasi Bahasa v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.id.html">0. Ringkasan</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.id.html">1. Struktur program dan modul</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.id.html">2. Leksikal</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.id.html">3. Tipe</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.id.html">4. Deklarasi</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.id.html">5. Binding dan visibilitas</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.id.html">6. Ekspresi dan operator</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.id.html">7. Konversi</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.id.html">8. Array, slice, indeks</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.id.html">9. Referensi Parameter (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.id.html">10. Statement dan kontrol</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.id.html">11. Error handling</a></li>
+<li><a class="sidebar-doc-link active" href="spec-12-stdlib-testing-rotor-toml-cli.id.html">12. Library standar, test, rotor.toml, CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.id.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.id.html">14. Ditunda dan dicadangkan</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.id.html">15. Contoh lengkap</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.id.html">16. Diagnostik</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.id.html">Panduan Diagnostik &amp; Dukungan</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="12-library-standar-test-rotor-toml-cli">12. Library standar, test, <code>rotor.toml</code>, CLI</h1>
+<h2 id="12-1-std-use-std">12.1 <code>std</code> (<code>use std;</code>)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fungsi</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>std.print(s: []u8) -&gt; void ? IoE</code></td>
+<td>Tulis ke stdout, apa adanya</td>
+</tr>
+<tr>
+<td><code>std.eprint(s: []u8) -&gt; void ? IoE</code></td>
+<td>Tulis ke stderr</td>
+</tr>
+<tr>
+<td><code>std.print_int(v: i64) -&gt; void ? IoE</code></td>
+<td>Desimal, contoh <code>-42</code></td>
+</tr>
+<tr>
+<td><code>std.print_uint(v: u64) -&gt; void ? IoE</code></td>
+<td>Desimal</td>
+</tr>
+<tr>
+<td><code>std.print_float(v: f64, decimals: u4) -&gt; void ? IoE</code></td>
+<td><code>decimals</code> 0–15, dibatasi oleh tipe <code>u4</code>. <code>NaN</code> dicetak <code>nan</code>, tak hingga <code>inf</code> / <code>-inf</code></td>
+</tr>
+<tr>
+<td><code>std.print_bool(v: bool) -&gt; void ? IoE</code></td>
+<td><code>true</code> / <code>false</code></td>
+</tr>
+<tr>
+<td><code>pub type IoE error { WriteFailed }</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Tidak ada newline otomatis dan tidak ada format string. Tidak ada <code>printf</code>.</li>
+<li>Untuk <code>i32</code>: <code>std.print_int(widen(x))?</code>.</li>
+</ul>
+<h2 id="12-2-test-use-std-testing">12.2 Test (<code>use std.testing;</code>)</h2>
+<pre><code class="language-gex">use std.testing;
+
+test &quot;add wraps at max&quot; {
+    const x: u8 = 255;
+    testing.expect(x +% 1 == 0)?;
+}
+</code></pre>
+<ul>
+<li>
+<p><code>testing.expect(cond: bool) -&gt; void ? TestE</code>, dengan <code>pub type TestE error { Failed }</code>.</p>
+</li>
+<li>
+<p>Blok <code>test &quot;nama&quot; { ... }</code> hanya di top-level. Body-nya berperilaku seperti fungsi <code>-&gt; void ? testing.TestE</code>.</p>
+</li>
+<li>
+<p>Nama test <strong>MUST</strong> unik dalam satu modul (<code>E0311</code>).</p>
+</li>
+<li>
+<p><code>rotor test</code> menjalankan <strong>setiap test di proses terpisah</strong>, supaya <code>panic</code> di satu test tidak menghentikan yang lain.</p>
+</li>
+<li>
+<p>Format output (wajib persis, terurut berdasarkan modul lalu nama):</p>
+<pre><code class="language-text">ok   main: add wraps at max
+FAIL main: divide by zero (testing.TestE.Failed)
+FAIL math: overflow check (panic 0x00000021)
+
+2 passed, 1 failed
+</code></pre>
+</li>
+<li>
+<p>Kode keluar <code>rotor test</code>: 0 kalau semua lolos, 1 kalau ada yang gagal.</p>
+</li>
+</ul>
+<h2 id="12-3-rotor-toml">12.3 <code>rotor.toml</code></h2>
+<p>Subset TOML yang sangat kecil: <code>[section]</code>, <code>key = &quot;string&quot;</code>, dan komentar <code>#</code>. Tipe lain tidak ada.</p>
+<pre><code class="language-toml">[package]
+name = &quot;hello&quot;
+version = &quot;0.1.0&quot;
+
+[build]
+entry = &quot;src/main.gex&quot;
+cc = &quot;cc&quot;
+cflags = &quot;-O2&quot;
+out = &quot;build&quot;
+</code></pre>
+<ul>
+<li>
+<p><strong>Semua key di atas wajib</strong> (<code>E0701</code>). Tidak ada nilai default yang ditebak.</p>
+</li>
+<li>
+<p>Key atau section yang tidak dikenal = <code>E0702</code>.</p>
+</li>
+<li>
+<p><code>cflags</code> boleh string kosong. Rotor memecahnya di spasi dan meneruskan setiap bagian apa adanya sebagai argumen <code>cc</code>, tanpa shell. Jaminan bahasa bahwa arti program tidak bergantung pada mode build berlaku untuk flag optimasi dan debug biasa: <code>-O0</code>, <code>-O1</code>, <code>-O2</code>, <code>-O3</code>, <code>-Os</code>, dan <code>-g</code>. Flag lain bisa mengubah arti program (misalnya <code>-ffast-math</code> atau <code>-D</code>). Rotor tidak menolak flag mana pun, tetapi memberi peringatan untuk flag di tabel di bawah.</p>
+</li>
+<li>
+<p><strong>Peringatan <code>cflags</code>.</strong> Tepat sebelum memanggil compiler C, yaitu hanya untuk program tanpa error, rotor membaca token <code>cflags</code> (pemecahan yang sama dengan argumen <code>cc</code>) dan menulis satu peringatan ke stderr untuk setiap token di tabel, menurut urutan kemunculan pertama; teks token yang sama hanya sekali. Kode keluar, stdout, C yang ditulis, dan argumen <code>cc</code> tidak berubah; build tetap berjalan, dan <code>E0706</code> dicetak sesudah peringatan bila compiler C menolak C-nya. Bentuknya (token dikutip seperti <code>cflags = %q</code> di <code>E0706</code>):</p>
+<pre><code class="language-text">rotor.toml: warning[W0701]: cflags has &quot;-ffast-math&quot;, which can change floating-point results
+    hint: rotor passes cflags to the C compiler as they are; the language guarantees hold only with -O0, -O1, -O2, -O3, -Os and -g
+</code></pre>
+<p>Hint sama untuk semua peringatan. Huruf besar dan kecil dibedakan; <code>…</code> berarti awalan, selain itu token harus sama persis. Satu token paling banyak satu peringatan; <code>W0701</code> diperiksa lebih dulu. Token yang membatalkan token sebelumnya (<code>-ffast-math -fno-fast-math</code>) tidak menghapus peringatan, dan rotor tidak mengenali jenis compiler C.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kode</th>
+<th>Token</th>
+<th>Alasan di pesan (<code>which ...</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>W0701</code></td>
+<td><code>-ffast-math</code>, <code>--fast-math</code>, <code>-Ofast</code>, <code>-funsafe-math-optimizations</code>, <code>-ffinite-math-only</code>, <code>-ffp-model=fast</code>, <code>-ffp-model=aggressive</code>, <code>-fassociative-math</code>, <code>-freciprocal-math</code>, <code>-fno-signed-zeros</code>, <code>-fno-honor-nans</code>, <code>-fno-honor-infinities</code>, <code>-fexcess-precision=fast</code></td>
+<td><code>can change floating-point results</code></td>
+</tr>
+<tr>
+<td><code>W0701</code></td>
+<td><code>-ffp-contract=on</code>, <code>-ffp-contract=fast</code>, <code>-std=gnu…</code>, <code>--std=gnu…</code>, dan <code>--std</code> yang diikuti token berawalan <code>gnu</code> (keduanya dikutip bersama, <code>&quot;--std gnu11&quot;</code>)</td>
+<td><code>lets the C compiler fuse floating-point operations</code></td>
+</tr>
+<tr>
+<td><code>W0701</code></td>
+<td><code>-mdaz-ftz</code></td>
+<td><code>flushes subnormal floating-point values to zero</code></td>
+</tr>
+<tr>
+<td><code>W0701</code></td>
+<td><code>-fsingle-precision-constant</code></td>
+<td><code>rounds f64 constants to f32</code></td>
+</tr>
+<tr>
+<td><code>W0701</code></td>
+<td><code>-mfpmath=…</code> dengan nilai selain <code>sse</code>, <code>-mno-sse</code>, <code>-mno-sse2</code>, <code>-m32</code></td>
+<td><code>can compute floating-point operations with more precision than their type</code></td>
+</tr>
+<tr>
+<td><code>W0701</code></td>
+<td><code>-fexec-charset=…</code></td>
+<td><code>can change the bytes of strings</code></td>
+</tr>
+<tr>
+<td><code>W0701</code></td>
+<td><code>-fsanitize=…</code> yang daftarnya memuat <code>float-divide-by-zero</code></td>
+<td><code>reports float division by zero, which has a defined result, as an error</code></td>
+</tr>
+<tr>
+<td><code>W0701</code></td>
+<td><code>-D…</code>, <code>-U…</code></td>
+<td><code>can change the generated C before it is compiled</code></td>
+</tr>
+<tr>
+<td><code>W0702</code></td>
+<td>token yang tidak diawali <code>-</code> (berkas masukan tambahan, berkas respons <code>@…</code>); token yang diawali <code>-I…</code>, <code>-i…</code>, <code>-B…</code>, <code>-L…</code>, <code>-l…</code>, <code>-T…</code>, <code>-X…</code>, <code>-Wp,…</code>, <code>-Wa,…</code>, <code>-Wl,…</code>, <code>--config…</code>, <code>-specs…</code>, <code>--specs…</code>, <code>--sysroot…</code>; token <code>-nostdinc</code>, <code>-nostdlib</code>, <code>-nostartfiles</code>, <code>-nodefaultlibs</code>, <code>-nolibc</code></td>
+<td><code>brings in files, code or options that rotor does not check</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Tidak diperingatkan: flag yang dijamin di atas, flag lain di luar tabel (misalnya <code>-Wall</code>, <code>-march=native</code>, <code>-ffp-contract=off</code>, <code>-std=c11</code>), dan anggota keluarga fast-math yang tidak mengubah apa pun di v0.1 (<code>-fno-math-errno</code>, <code>-fno-trapping-math</code>, <code>-fcx-limited-range</code>, <code>-fapprox-func</code>). Rotor hanya membaca teks <code>cflags</code>: flag dari skrip pembungkus <code>cc</code>, berkas konfigurasi bawaan compiler C, dan variabel lingkungan tidak terlihat. Peringatan ini bukan batas keamanan; model kepercayaan di bawah tidak berubah.</p>
+</li>
+<li>
+<p><strong>Model kepercayaan.</strong> <code>rotor.toml</code> dipercaya seperti Makefile: <code>rotor build</code> menjalankan program <code>cc</code> dengan <code>cflags</code> milik proyek, dan <code>rotor run</code> menjalankan biner proyek. Membangun proyek berarti mempercayai <code>rotor.toml</code> dan sumbernya; periksa keduanya sebelum membangun proyek orang lain.</p>
+</li>
+<li>
+<p><code>build.out</code> <strong>MUST</strong> path relatif ke folder proyek, tanpa segmen <code>..</code> dan tanpa awalan <code>/</code> atau huruf drive (<code>E0701</code>). Tidak ada segmen yang diawali <code>-</code> atau <code>@</code> (<code>E0701</code>, pesan persis <code>build.out &quot;-ofoo&quot; has a segment that starts with '-' or '@', which the C compiler would read as an option or a response file</code>, hint sama dengan aturan <code>..</code>). Setiap path berkas yang rotor tulis di argumen <code>cc</code> diawali <code>/</code> atau <code>./</code>, jadi tidak pernah dibaca sebagai opsi atau berkas respons, juga bila folder di <code>rotor build &lt;dir&gt;</code> diawali <code>-</code> atau <code>@</code>. Teks yang dicetak rotor sendiri (<code>rotor: built ...</code>, diagnostik) tidak berubah.</p>
+</li>
+<li>
+<p>Kalau compiler C menolak C yang dihasilkan, <code>rotor build</code> melaporkan <code>E0706</code> dan mencetak keluaran compiler C apa adanya beserta <code>cc</code> dan <code>cflags</code> yang dipakai, dengan hint persis <code>if cflags is empty or has only optimization flags, this is a bug in rotor or a limit of the C compiler (for example a very large or deeply nested program): please report it</code>. Rotor tidak menebak sebabnya dari keluaran compiler C. Kegagalan itu bukan ICE, karena penyebabnya bisa <code>cflags</code> user (misalnya <code>-Werror</code>) atau batas compiler C itu sendiri.</p>
+</li>
+</ul>
+<h2 id="12-4-cli-rotor">12.4 CLI <code>rotor</code></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Perintah</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rotor build &lt;dir&gt;</code></td>
+<td>Compile proyek di <code>&lt;dir&gt;</code>. Hasil: biner <code>&lt;out&gt;/bin/&lt;name&gt;</code>, dan C di <code>&lt;out&gt;/gen/</code> (<code>&lt;name&gt;.gex.c</code>, <code>gx_rt.c</code>, <code>gx_rt.h</code>, <code>gx_std.h</code>)</td>
+</tr>
+<tr>
+<td><code>rotor run &lt;dir&gt;</code></td>
+<td><code>build</code>, lalu jalankan binary. Kode keluar diteruskan. Program yang dihentikan sinyal N: rotor mencetak <code>rotor run: program killed by signal N</code> ke stderr dan keluar dengan kode 128 + N, seperti shell</td>
+</tr>
+<tr>
+<td><code>rotor test &lt;dir&gt;</code></td>
+<td>Compile dan jalankan semua blok <code>test</code> (§12.2)</td>
+</tr>
+<tr>
+<td><code>rotor --version</code></td>
+<td>Cetak <code>rotor 0.1.0-draft</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Argumen <code>&lt;dir&gt;</code> wajib (tulis <code>.</code> untuk folder saat ini). Tidak ada pencarian <code>rotor.toml</code> ke folder induk.</li>
+<li><strong>Berkas masukan.</strong> <code>rotor.toml</code> dan setiap berkas sumber <strong>MUST</strong> berkas biasa; pipa, perangkat, dan soket adalah <code>E0707</code>, ditolak sebelum dibuka. Symlink ke berkas biasa diterima.</li>
+<li><strong>Pohon keluaran.</strong> Setiap komponen jalur dari folder proyek sampai <code>&lt;out&gt;</code>, serta <code>&lt;out&gt;/gen</code> dan <code>&lt;out&gt;/bin</code>, yang berupa symlink adalah <code>E0708</code>, tanpa menulis apa pun. Berkas hasil dihapus lebih dulu, lalu dibuat baru; rotor tidak pernah menulis lewat symlink atau hard link. Balapan dengan proses lain yang mengubah folder pada saat yang sama tidak dicakup.</li>
+<li>Nama paket <code>gen</code>, <code>bin</code>, dan <code>gx_rt</code> sah: biner dan C tidak berbagi direktori induk, dan berkas C program berakhiran <code>.gex.c</code>.</li>
+<li><code>rotor expand</code> dicadangkan: mencetak <code>expand is not available in v0.1</code> dan keluar dengan kode 2.</li>
+</ul>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.id.html">Install</a>
+        <a href="../docs.id.html">Docs</a>
+        <a href="../support.id.html">Support</a>
+        <a href="../community.id.html">Community</a>
+        <a href="../blog.id.html">Blog</a>
+        <a href="../devlog.id.html">DevLog</a>
+        <a class="footer-rss" href="../feed.id.xml" type="application/rss+xml" title="Feed RSS DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12. Standard Library, Testing, rotor.toml, and CLI - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="Gear-X DevLog RSS" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.html">Install</a>
+          <a class="nav-link active" href="../docs.html">Documentation</a>
+          <a class="nav-link" href="../support.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.html">Community</a>
+          <a class="nav-link" href="../blog.html">Blog</a>
+          <a class="nav-link" href="../devlog.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.html">Introduction</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.html">Gear-X Learning Guide</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Language Fundamentals</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#1-memulai">1. Getting started</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#2-leksikal">2. Lexical and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#3-tipe">3. Types and value bounds</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#4-fungsi">4. Functions and the end of a body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#5-binding">5. Bindings and names</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#6-operator">6. Integer operators</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#7-shift-logika">7. Bitwise, logic, and precedence</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#8-konversi">8. Explicit conversion</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#9-kontrol">9. Control flow and labels</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#10-panic">10. Main, never, and panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#11-error">11. Errors, propagation, and match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#12-output">12. Standard output</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#appendix-a-error-codes">Appendix A — Error codes</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, References (lend), Methods (Inject), and Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#2-declarations-and-literals">2. Declarations and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#3-copies-and-assignment-roots">3. Copies and assignment roots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#4-copy-parameters">4. Copy parameters</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#5-modifying-multiple-fields-and-whole-values">5. Modifying multiple fields and whole values</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#6-references-to-separate-fields">6. References to separate fields</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#7-immune-configuration-table-without-arrays">7. immune configuration table without arrays</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#8-two-module-flat-encapsulation">8. Two-module flat encapsulation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#9-returning-a-struct-with-built-in-errors">9. Returning a struct with built-in errors</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#10-failure-stops-the-literal">10. Failure stops the literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#11-evaluation-order-and-value-snapshots">11. Evaluation order and value snapshots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#a-diagnostics-checked">A. Diagnostics checked</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#12-methods-and-inject-blocks-on-struct">12. Methods and Inject blocks on struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#13-replacing-the-whole-self-value-and-field-place-chains-p-g-f">13. Replacing the whole self value and field place chains (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#14-cross-module-methods-and-related-functions">14. Cross-module methods and related functions</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#15-enum-comparison-match-and-immune">15. enum, ==/!= comparison, match, and immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#16-inject-blocks-on-enum-and-cross-module-qualification-module-enum-variant">16. Inject blocks on enum and cross-module qualification (module.Enum.Variant)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Language Specification v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.html">0. Overview</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.html">1. Program Structure and Modules</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.html">2. Lexical</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.html">3. Types</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.html">4. Declarations</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.html">5. Bindings and Visibility</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.html">6. Expressions and Operators</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.html">7. Conversions</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.html">8. Arrays, Slices, and Indexing</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.html">9. Parameter References (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.html">10. Statements and Control</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.html">11. Error Handling</a></li>
+<li><a class="sidebar-doc-link active" href="spec-12-stdlib-testing-rotor-toml-cli.html">12. Standard Library, Testing, rotor.toml, and CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.html">14. Deferred and Reserved</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.html">15. Complete Examples</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.html">16. Diagnostics</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.html">Diagnostics &amp; Support Guide</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="12-standard-library-testing-rotor-toml-and-cli">12. Standard Library, Testing, <code>rotor.toml</code>, and CLI</h1>
+<h2 id="12-1-std-use-std">12.1 <code>std</code> (<code>use std;</code>)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>std.print(s: []u8) -&gt; void ? IoE</code></td>
+<td>Write to stdout, as-is</td>
+</tr>
+<tr>
+<td><code>std.eprint(s: []u8) -&gt; void ? IoE</code></td>
+<td>Write to stderr</td>
+</tr>
+<tr>
+<td><code>std.print_int(v: i64) -&gt; void ? IoE</code></td>
+<td>Decimal, for example <code>-42</code></td>
+</tr>
+<tr>
+<td><code>std.print_uint(v: u64) -&gt; void ? IoE</code></td>
+<td>Decimal</td>
+</tr>
+<tr>
+<td><code>std.print_float(v: f64, decimals: u4) -&gt; void ? IoE</code></td>
+<td><code>decimals</code> 0–15, bounded by type <code>u4</code>. <code>NaN</code> is printed as <code>nan</code>, infinity as <code>inf</code> / <code>-inf</code></td>
+</tr>
+<tr>
+<td><code>std.print_bool(v: bool) -&gt; void ? IoE</code></td>
+<td><code>true</code> / <code>false</code></td>
+</tr>
+<tr>
+<td><code>pub type IoE error { WriteFailed }</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>There is no automatic newline and no format string. There is no <code>printf</code>.</li>
+<li>For <code>i32</code>: <code>std.print_int(widen(x))?</code>.</li>
+</ul>
+<h2 id="12-2-tests-use-std-testing">12.2 Tests (<code>use std.testing;</code>)</h2>
+<pre><code class="language-gex">use std.testing;
+
+test &quot;add wraps at max&quot; {
+    const x: u8 = 255;
+    testing.expect(x +% 1 == 0)?;
+}
+</code></pre>
+<ul>
+<li>
+<p><code>testing.expect(cond: bool) -&gt; void ? TestE</code>, with <code>pub type TestE error { Failed }</code>.</p>
+</li>
+<li>
+<p><code>test &quot;name&quot; { ... }</code> blocks exist only at top-level. Their body behaves like a function <code>-&gt; void ? testing.TestE</code>.</p>
+</li>
+<li>
+<p>Test names <strong>MUST</strong> be unique within a module (<code>E0311</code>).</p>
+</li>
+<li>
+<p><code>rotor test</code> runs <strong>each test in a separate process</strong>, so that a <code>panic</code> in one test does not stop the others.</p>
+</li>
+<li>
+<p>Output format (required exactly, sorted by module then name):</p>
+<pre><code class="language-text">ok   main: add wraps at max
+FAIL main: divide by zero (testing.TestE.Failed)
+FAIL math: overflow check (panic 0x00000021)
+
+2 passed, 1 failed
+</code></pre>
+</li>
+<li>
+<p>Exit code of <code>rotor test</code>: 0 if all pass, 1 if any fail.</p>
+</li>
+</ul>
+<h2 id="12-3-rotor-toml">12.3 <code>rotor.toml</code></h2>
+<p>A very small subset of TOML: <code>[section]</code>, <code>key = &quot;string&quot;</code>, and <code>#</code> comments. There are no other types.</p>
+<pre><code class="language-toml">[package]
+name = &quot;hello&quot;
+version = &quot;0.1.0&quot;
+
+[build]
+entry = &quot;src/main.gex&quot;
+cc = &quot;cc&quot;
+cflags = &quot;-O2&quot;
+out = &quot;build&quot;
+</code></pre>
+<ul>
+<li>
+<p><strong>All keys above are required</strong> (<code>E0701</code>). No default values are guessed.</p>
+</li>
+<li>
+<p>An unknown key or section = <code>E0702</code>.</p>
+</li>
+<li>
+<p><code>cflags</code> may be an empty string. Rotor splits it on spaces and passes each part as-is as an argument to <code>cc</code>, without a shell. The language guarantee that the meaning of the program does not depend on the build mode holds for ordinary optimization and debug flags: <code>-O0</code>, <code>-O1</code>, <code>-O2</code>, <code>-O3</code>, <code>-Os</code>, and <code>-g</code>. Other flags can change the meaning of the program (for example <code>-ffast-math</code> or <code>-D</code>). Rotor does not reject any flag, but warns for flags in the table below.</p>
+</li>
+<li>
+<p><strong><code>cflags</code> warnings.</strong> Just before invoking the C compiler, that is, only for programs without errors, rotor reads the tokens of <code>cflags</code> (the same splitting as for <code>cc</code> arguments) and writes one warning to stderr for each token in the table, in order of first occurrence; the same token text only once. The exit code, stdout, the generated C, and the <code>cc</code> arguments do not change; the build still runs, and <code>E0706</code> is printed after the warnings if the C compiler rejects the C. Its form (the token is quoted like <code>cflags = %q</code> in <code>E0706</code>):</p>
+<pre><code class="language-text">rotor.toml: warning[W0701]: cflags has &quot;-ffast-math&quot;, which can change floating-point results
+    hint: rotor passes cflags to the C compiler as they are; the language guarantees hold only with -O0, -O1, -O2, -O3, -Os and -g
+</code></pre>
+<p>The hint is the same for all warnings. Case is significant; <code>…</code> means a prefix, otherwise the token must match exactly. At most one warning per token; <code>W0701</code> is checked first. Tokens that cancel a previous token (<code>-ffast-math -fno-fast-math</code>) do not remove the warning, and rotor does not recognize the kind of C compiler.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Token</th>
+<th>Reason in the message (<code>which ...</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>W0701</code></td>
+<td><code>-ffast-math</code>, <code>--fast-math</code>, <code>-Ofast</code>, <code>-funsafe-math-optimizations</code>, <code>-ffinite-math-only</code>, <code>-ffp-model=fast</code>, <code>-ffp-model=aggressive</code>, <code>-fassociative-math</code>, <code>-freciprocal-math</code>, <code>-fno-signed-zeros</code>, <code>-fno-honor-nans</code>, <code>-fno-honor-infinities</code>, <code>-fexcess-precision=fast</code></td>
+<td><code>can change floating-point results</code></td>
+</tr>
+<tr>
+<td><code>W0701</code></td>
+<td><code>-ffp-contract=on</code>, <code>-ffp-contract=fast</code>, <code>-std=gnu…</code>, <code>--std=gnu…</code>, and <code>--std</code> followed by a token starting with <code>gnu</code> (both quoted together, <code>&quot;--std gnu11&quot;</code>)</td>
+<td><code>lets the C compiler fuse floating-point operations</code></td>
+</tr>
+<tr>
+<td><code>W0701</code></td>
+<td><code>-mdaz-ftz</code></td>
+<td><code>flushes subnormal floating-point values to zero</code></td>
+</tr>
+<tr>
+<td><code>W0701</code></td>
+<td><code>-fsingle-precision-constant</code></td>
+<td><code>rounds f64 constants to f32</code></td>
+</tr>
+<tr>
+<td><code>W0701</code></td>
+<td><code>-mfpmath=…</code> with a value other than <code>sse</code>, <code>-mno-sse</code>, <code>-mno-sse2</code>, <code>-m32</code></td>
+<td><code>can compute floating-point operations with more precision than their type</code></td>
+</tr>
+<tr>
+<td><code>W0701</code></td>
+<td><code>-fexec-charset=…</code></td>
+<td><code>can change the bytes of strings</code></td>
+</tr>
+<tr>
+<td><code>W0701</code></td>
+<td><code>-fsanitize=…</code> whose list contains <code>float-divide-by-zero</code></td>
+<td><code>reports float division by zero, which has a defined result, as an error</code></td>
+</tr>
+<tr>
+<td><code>W0701</code></td>
+<td><code>-D…</code>, <code>-U…</code></td>
+<td><code>can change the generated C before it is compiled</code></td>
+</tr>
+<tr>
+<td><code>W0702</code></td>
+<td>tokens not starting with <code>-</code> (extra input files, response files <code>@…</code>); tokens starting with <code>-I…</code>, <code>-i…</code>, <code>-B…</code>, <code>-L…</code>, <code>-l…</code>, <code>-T…</code>, <code>-X…</code>, <code>-Wp,…</code>, <code>-Wa,…</code>, <code>-Wl,…</code>, <code>--config…</code>, <code>-specs…</code>, <code>--specs…</code>, <code>--sysroot…</code>; tokens <code>-nostdinc</code>, <code>-nostdlib</code>, <code>-nostartfiles</code>, <code>-nodefaultlibs</code>, <code>-nolibc</code></td>
+<td><code>brings in files, code or options that rotor does not check</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Not warned: the guaranteed flags above, other flags outside the table (for example <code>-Wall</code>, <code>-march=native</code>, <code>-ffp-contract=off</code>, <code>-std=c11</code>), and fast-math family members that change nothing in v0.1 (<code>-fno-math-errno</code>, <code>-fno-trapping-math</code>, <code>-fcx-limited-range</code>, <code>-fapprox-func</code>). Rotor only reads the text of <code>cflags</code>: flags from a <code>cc</code> wrapper script, the C compiler's built-in configuration files, and environment variables are not visible. These warnings are not a security boundary; the trust model below does not change.</p>
+</li>
+<li>
+<p><strong>Trust model.</strong> <code>rotor.toml</code> is trusted like a Makefile: <code>rotor build</code> runs the <code>cc</code> program with the project's <code>cflags</code>, and <code>rotor run</code> runs the project's binary. Building a project means trusting <code>rotor.toml</code> and its sources; inspect both before building someone else's project.</p>
+</li>
+<li>
+<p><code>build.out</code> <strong>MUST</strong> be a path relative to the project folder, with no <code>..</code> segments and without a leading <code>/</code> or drive letter (<code>E0701</code>). No segment may start with <code>-</code> or <code>@</code> (<code>E0701</code>, exact message <code>build.out &quot;-ofoo&quot; has a segment that starts with '-' or '@', which the C compiler would read as an option or a response file</code>, same hint as the <code>..</code> rule). Every file path rotor writes in <code>cc</code> arguments begins with <code>/</code> or <code>./</code>, so it is never read as an option or response file, also when the folder in <code>rotor build &lt;dir&gt;</code> starts with <code>-</code> or <code>@</code>. The text rotor itself prints (<code>rotor: built ...</code>, diagnostics) does not change.</p>
+</li>
+<li>
+<p>If the C compiler rejects the generated C, <code>rotor build</code> reports <code>E0706</code> and prints the C compiler's output as-is along with the <code>cc</code> and <code>cflags</code> used, with the exact hint <code>if cflags is empty or has only optimization flags, this is a bug in rotor or a limit of the C compiler (for example a very large or deeply nested program): please report it</code>. Rotor does not guess the cause from the C compiler's output. That failure is not an ICE, because its cause may be the user's <code>cflags</code> (for example <code>-Werror</code>) or a limit of the C compiler itself.</p>
+</li>
+</ul>
+<h2 id="12-4-the-rotor-cli">12.4 The <code>rotor</code> CLI</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rotor build &lt;dir&gt;</code></td>
+<td>Compile the project in <code>&lt;dir&gt;</code>. Result: binary <code>&lt;out&gt;/bin/&lt;name&gt;</code>, and C in <code>&lt;out&gt;/gen/</code> (<code>&lt;name&gt;.gex.c</code>, <code>gx_rt.c</code>, <code>gx_rt.h</code>, <code>gx_std.h</code>)</td>
+</tr>
+<tr>
+<td><code>rotor run &lt;dir&gt;</code></td>
+<td><code>build</code>, then run the binary. The exit code is passed through. A program terminated by signal N: rotor prints <code>rotor run: program killed by signal N</code> to stderr and exits with code 128 + N, like a shell</td>
+</tr>
+<tr>
+<td><code>rotor test &lt;dir&gt;</code></td>
+<td>Compile and run all <code>test</code> blocks (§12.2)</td>
+</tr>
+<tr>
+<td><code>rotor --version</code></td>
+<td>Print <code>rotor 0.1.0-draft</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The <code>&lt;dir&gt;</code> argument is required (write <code>.</code> for the current folder). There is no search for <code>rotor.toml</code> in parent folders.</li>
+<li><strong>Input files.</strong> <code>rotor.toml</code> and every source file <strong>MUST</strong> be regular files; pipes, devices, and sockets are <code>E0707</code>, rejected before opening. Symlinks to regular files are accepted.</li>
+<li><strong>Output tree.</strong> Every path component from the project folder to <code>&lt;out&gt;</code>, as well as <code>&lt;out&gt;/gen</code> and <code>&lt;out&gt;/bin</code>, that is a symlink is <code>E0708</code>, without writing anything. Result files are deleted first, then created new; rotor never writes through a symlink or hard link. Races with other processes that modify folders at the same time are not covered.</li>
+<li>Package names <code>gen</code>, <code>bin</code>, and <code>gx_rt</code> are valid: the binary and C do not share a parent directory, and program C files end with <code>.gex.c</code>.</li>
+<li><code>rotor expand</code> is reserved: prints <code>expand is not available in v0.1</code> and exits with code 2.</li>
+</ul>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.html">Install</a>
+        <a href="../docs.html">Documentation</a>
+        <a href="../support.html">Support</a>
+        <a href="../community.html">Community</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../devlog.html">DevLog</a>
+        <a class="footer-rss" href="../feed.xml" type="application/rss+xml" title="RSS feed for DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

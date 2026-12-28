@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8. Array, slice, indeks - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="DevLog Gear-X RSS" href="../feed.id.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Navigasi Utama">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.id.html">Install</a>
+          <a class="nav-link active" href="../docs.id.html">Docs</a>
+          <a class="nav-link" href="../support.id.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.id.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.id.html">Community</a>
+          <a class="nav-link" href="../blog.id.html">Blog</a>
+          <a class="nav-link" href="../devlog.id.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.id.html">Pengantar</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.id.html">Panduan Belajar Gear-X</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.id.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.id.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Materi Dasar Bahasa</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#1-memulai">1. Memulai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#2-leksikal">2. Leksikal dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#3-tipe">3. Tipe dan batas nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#4-fungsi">4. Fungsi dan akhir body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#5-binding">5. Binding dan nama</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#6-operator">6. Operator integer</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#7-shift-logika">7. Bitwise, logika, dan presedensi</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#8-konversi">8. Konversi eksplisit</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#9-kontrol">9. Kontrol alur dan label</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#10-panic">10. Main, never, dan panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#11-error">11. Error, propagasi, dan match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#12-output">12. Output standar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#lampiran-a-kode-error">Lampiran A — Kode error</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, Referensi (lend), Method (Inject), dan Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#2-deklarasi-dan-literal">2. Deklarasi dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#3-salinan-dan-akar-assignment">3. Salinan dan akar assignment</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#4-parameter-salinan">4. Parameter salinan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#5-mengubah-beberapa-field-dan-seluruh-nilai">5. Mengubah beberapa field dan seluruh nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#6-referensi-field-yang-terpisah">6. Referensi field yang terpisah</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#7-tabel-konfigurasi-immune-tanpa-array">7. Tabel konfigurasi immune tanpa array</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#8-enkapsulasi-dua-modul-datar">8. Enkapsulasi dua modul datar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#9-mengembalikan-struct-dengan-error-bawaan">9. Mengembalikan struct dengan error bawaan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#10-kegagalan-menghentikan-literal">10. Kegagalan menghentikan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#11-urutan-evaluasi-dan-snapshot-nilai">11. Urutan evaluasi dan snapshot nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#a-diagnostik-yang-diperiksa">A. Diagnostik yang diperiksa</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#12-method-dan-blok-inject-pada-struct">12. Method dan blok Inject pada struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#13-penggantian-seluruh-nilai-self-dan-rantai-tempat-field-p-g-f">13. Penggantian seluruh nilai self dan rantai tempat field (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#14-method-dan-fungsi-terkait-lintas-modul">14. Method dan fungsi terkait lintas modul</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#15-enum-perbandingan-match-dan-immune">15. enum, perbandingan ==/!=, match, dan immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#16-blok-inject-pada-enum-dan-kualifikasi-lintas-modul-modul-enum-varian">16. Blok Inject pada enum dan kualifikasi lintas modul (modul.Enum.Varian)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Spesifikasi Bahasa v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.id.html">0. Ringkasan</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.id.html">1. Struktur program dan modul</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.id.html">2. Leksikal</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.id.html">3. Tipe</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.id.html">4. Deklarasi</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.id.html">5. Binding dan visibilitas</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.id.html">6. Ekspresi dan operator</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.id.html">7. Konversi</a></li>
+<li><a class="sidebar-doc-link active" href="spec-08-arrays-slices-indexing.id.html">8. Array, slice, indeks</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.id.html">9. Referensi Parameter (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.id.html">10. Statement dan kontrol</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.id.html">11. Error handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.id.html">12. Library standar, test, rotor.toml, CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.id.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.id.html">14. Ditunda dan dicadangkan</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.id.html">15. Contoh lengkap</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.id.html">16. Diagnostik</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.id.html">Panduan Diagnostik &amp; Dukungan</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="8-array-slice-indeks">8. Array, slice, indeks</h1>
+<h2 id="8-1-array">8.1 Array</h2>
+<ul>
+<li><code>[N]T</code> adalah nilai biasa: di-copy saat di-assign atau dioper tanpa <code>lend</code>. Biaya copy terlihat dari tipenya.</li>
+<li><code>len(a)</code> → <code>usize</code>.</li>
+<li>Elemen <strong>MUST NOT</strong> <code>void</code> atau <code>never</code>, di mana pun tipe array ditulis (parameter, binding, tipe kembalian, array bersarang): <code>E0426</code> di <code>[</code> array terdalam yang elemennya <code>void</code> atau <code>never</code> (§3.1). Di field struct, <code>E0424</code> (array di field) didahulukan.</li>
+</ul>
+<h2 id="8-2-indeks">8.2 Indeks</h2>
+<p><code>a[i]</code> dengan <code>a: [N]T</code> atau <code>a: []T</code>. Tipe <code>i</code> <strong>MUST</strong> unsigned (<code>uN</code> atau <code>usize</code>) (<code>E0540</code>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kondisi</th>
+<th>Bentuk</th>
+<th>Tipe hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a: [N]T</code> dan <code>i</code> literal konstan &lt; N</td>
+<td><code>a[i]</code></td>
+<td><code>T</code></td>
+</tr>
+<tr>
+<td><code>a: [N]T</code> dan tipe <code>i</code> adalah <code>uK</code> dengan 2^K ≤ N</td>
+<td><code>a[i]</code></td>
+<td><code>T</code></td>
+</tr>
+<tr>
+<td>Lainnya (termasuk semua slice)</td>
+<td><code>a[i]?</code>, <code>a[i]?(S)</code>, atau subjek <code>match</code></td>
+<td><code>T ? IndexE</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>a[i]</code> tanpa <code>?</code> di luar dua kondisi pertama = <code>E0541</code>. Syarat 2^K ≤ N dihitung tepat untuk setiap lebar; untuk <code>u64</code> (2^64) syarat itu tidak pernah terpenuhi, jadi <code>a[i]</code> dengan <code>i: u64</code> selalu butuh <code>?</code>.</p>
+<p><strong>Indeks bertipe <code>never</code></strong> (§3.3; Q-091, D-128): indeksnya tidak pernah menghasilkan nilai, jadi pemeriksaan batas tidak pernah dijalankan. <code>a[i]</code> bertipe <code>T</code> tanpa <code>?</code>, untuk array dan slice, juga sebagai tujuan assignment (<code>a[i] = v;</code>); <code>a[i]?</code> = <code>E0601</code>, seperti indeks yang terbukti aman.</p>
+<p>Assignment ke elemen: <code>a[i] = v;</code> (kondisi terbukti) atau <code>a[i]? = v;</code> (checked; error diteruskan). <code>a</code> <strong>MUST</strong> <code>var</code> lokal atau parameter <code>lend mut</code> (<code>E0502</code>). Slice tidak bisa di-assign.</p>
+<h2 id="8-3-slice">8.3 Slice</h2>
+<p>Pembuatan:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bentuk</th>
+<th>Tipe hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a[..]</code></td>
+<td><code>[]T</code>, selalu valid</td>
+</tr>
+<tr>
+<td><code>a[i..j]</code>, <code>a[i..]</code>, <code>a[..j]</code></td>
+<td><code>[]T ? IndexE</code> (cek <code>i ≤ j ≤ len(a)</code>), wajib <code>?</code>/<code>?(S)</code></td>
+</tr>
+<tr>
+<td>String literal dengan konteks <code>[]u8</code></td>
+<td><code>[]u8</code> statis</td>
+</tr>
+</tbody>
+</table></div>
+<p>Batas bertipe <code>never</code> (§3.3; Q-091, D-128): <code>a[i..j]</code>, <code>a[i..]</code>, dan <code>a[..j]</code> dengan salah satu batasnya bertipe <code>never</code> bertipe <code>[]T</code> tanpa <code>?</code>, karena pemeriksaannya tidak pernah dijalankan; <code>?</code> di belakangnya = <code>E0601</code>.</p>
+<p>Slice adalah view read-only. Supaya tidak pernah menunjuk ke memori yang sudah mati, penggunaannya dibatasi:</p>
+<ul>
+<li><code>[]T</code> <strong>hanya boleh</strong> muncul sebagai: tipe parameter, tipe <code>const</code> lokal, dan sumber <code>for ... in</code> (<code>E0530</code>).</li>
+<li><code>[]T</code> <strong>MUST NOT</strong> menjadi: tipe <code>var</code>, tipe kembalian, field struct/union/error, elemen array, tipe <code>immune</code>.</li>
+<li><code>const</code> slice lokal yang dibuat dari array lokal <strong>MUST</strong> dideklarasikan di blok yang sama dengan array itu atau di blok yang lebih dalam (<code>E0531</code>). Slice dari parameter slice dan dari string literal tidak dibatasi. Catatan: di v0.1 slice dari array di blok dalam hanya bisa sampai ke blok luar lewat <code>var</code> slice, yang sudah ditolak <code>E0530</code>. <code>E0531</code> disimpan untuk bentuk yang belum ada di v0.1, misalnya blok sebagai ekspresi.</li>
+<li>Slice dioper ke parameter <code>[]T</code> <strong>tanpa</strong> <code>lend</code>. Slice sudah merupakan view.</li>
+<li>Elemen slice <strong>MUST NOT</strong> <code>void</code> atau <code>never</code>: <code>E0426</code> di <code>[</code> slice (§3.1).</li>
+</ul>
+<h2 id="8-4-string">8.4 String</h2>
+<ul>
+<li>String literal dengan konteks <code>[]u8</code> → slice statis.</li>
+<li>Dengan konteks <code>[N]u8</code> → array; <code>N</code> wajib sama dengan jumlah byte (<code>E0431</code>).</li>
+<li>Tidak ada tipe string khusus dan tidak ada terminator nol otomatis.</li>
+</ul>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.id.html">Install</a>
+        <a href="../docs.id.html">Docs</a>
+        <a href="../support.id.html">Support</a>
+        <a href="../community.id.html">Community</a>
+        <a href="../blog.id.html">Blog</a>
+        <a href="../devlog.id.html">DevLog</a>
+        <a class="footer-rss" href="../feed.id.xml" type="application/rss+xml" title="Feed RSS DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

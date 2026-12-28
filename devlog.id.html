@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevLog - Gear-X</title>
+  <link rel="icon" type="image/png" href="assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="DevLog Gear-X RSS" href="feed.id.xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Navigasi Utama">
+        <div class="nav-group">
+          <a class="nav-link" href="install.id.html">Install</a>
+          <a class="nav-link" href="docs.id.html">Docs</a>
+          <a class="nav-link" href="support.id.html">Support</a>
+        </div>
+        <a class="brand-center" href="index.id.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="community.id.html">Community</a>
+          <a class="nav-link" href="blog.id.html">Blog</a>
+          <a class="nav-link active" href="devlog.id.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <div class="sidebar-section-title">Changelog</div>
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="#beta-release-v0-0-1">Beta Release v0.0.1</a></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="devlog-gear-x">DevLog Gear-X</h1>
+<p>Catatan perubahan bahasa dan compiler Gear-X dari waktu ke waktu.</p>
+<h2 id="beta-release-v0-0-1">Beta Release v0.0.1</h2>
+<h3 id="2-desember-2026">2 Desember 2026</h3>
+<ul>
+<li>Error untuk byte non-UTF-8 pada literal karakter kini dilaporkan di awal literal, sama seperti error literal karakter lainnya.</li>
+</ul>
+<h3 id="30-november-2026">30 November 2026</h3>
+<ul>
+<li>Pemeriksaan isi string, literal karakter, dan komentar diperketat. Error escape kini dilaporkan tepat di posisi <code>\</code>, dan baris baru setelah <code>\</code> langsung mengakhiri string.</li>
+<li>Karakter arah teks (bidirectional) di dalam string dan komentar ditangani dengan aman sesuai perlindungan CVE-2021-42574.</li>
+</ul>
+<h3 id="27-november-2026">27 November 2026</h3>
+<ul>
+<li>Karakter arah teks mentah di string dan komentar kini ditolak dengan error <code>E0101</code>.</li>
+<li>Indeks <code>u64</code> tidak pernah dianggap aman tanpa pengecekan, dan indeks non-literal dianggap bisa tumpang tindih dengan indeks lain.</li>
+<li>Konfigurasi build diperketat: segmen <code>build.out</code> yang diawali <code>-</code> atau <code>@</code> ditolak, dan jalur berkas ke compiler C harus relatif atau absolut yang valid.</li>
+<li>Program yang dihentikan oleh sinyal kini melaporkan kode keluar 128 + nomor sinyal, bukan 255.</li>
+</ul>
+<h3 id="26-november-2026">26 November 2026</h3>
+<ul>
+<li>Hint error <code>E0410</code> untuk literal <code>usize</code> hanya muncul bila nilainya muat di <code>u64</code>; nilai negatif dan nilai di atas <code>18446744073709551615</code> tidak lagi diberi hint yang menyesatkan.</li>
+<li>Teks hint untuk operan bertipe campuran pada <code>E0412</code> disesuaikan agar sesuai dengan perilaku compiler.</li>
+</ul>
+<h3 id="25-november-2026">25 November 2026</h3>
+<ul>
+<li>Literal integer bertipe <code>f32</code> atau <code>f64</code> kini dibulatkan dengan benar berapa pun panjangnya, dan nilai yang menjadi tak hingga dilaporkan sebagai <code>E0410</code>.</li>
+<li>Pembulatan literal float langsung dilakukan ke tipe tujuan tanpa pembulatan ganda.</li>
+<li>Operasi <code>usize</code> di dalam <code>immune</code> tidak lagi dihitung dengan lebar 64 bit dan operasi yang bergantung pada lebar ditolak dengan <code>E0440</code>.</li>
+<li>Hint untuk operasi aritmetika dan overflow dibuat lebih tepat sesuai tipe operan.</li>
+</ul>
+<h3 id="24-november-2026">24 November 2026</h3>
+<ul>
+<li>Literal <code>usize</code> wajib muat dalam 32 bit; nilai yang lebih besar ditolak dengan <code>E0410</code> dan saran memakai <code>u64</code>.</li>
+<li>Literal float yang meluap atau berubah menjadi nol setelah dibulatkan ditolak dengan <code>E0410</code>, termasuk di dalam <code>immune</code>.</li>
+<li>Hint konversi untuk operan bertipe campuran kini menyebut fungsi konversi yang benar untuk operan kiri lalu kanan.</li>
+<li>Operator aritmetika saturasi dan checked pada <code>usize</code> maupun float, serta beberapa konversi sempit dari float, untuk sementara ditolak dengan <code>E0290</code> sampai rilis berikutnya.</li>
+</ul>
+<h3 id="23-november-2026">23 November 2026</h3>
+<ul>
+<li>Hint konversi pada <code>E0412</code> kini hanya muncul untuk bool, enum, struct, dan union.</li>
+<li>Penggunaan <code>wrap</code> dan <code>bitcast</code> dengan float, serta <code>narrow</code> untuk kasus yang tidak didukung, dilaporkan dengan <code>E0412</code>; konversi ke tipe yang sama memakai <code>E0450</code>.</li>
+<li>Pesan error untuk <code>#[blueprint]</code> diperbaiki menjadi belum tersedia, bukan tidak tersedia di v0.1.</li>
+<li>Nama tipe integer hanya menerima ejaan baku; nama seperti <code>u08</code> ditolak dengan saran ejaan yang benar.</li>
+<li>Pesan error untuk <code>return error</code>, nama modul bawaan, dan varian error yang tidak dikenal dibuat lebih jelas.</li>
+</ul>
+<h3 id="22-november-2026">22 November 2026</h3>
+<ul>
+<li>Nama modul <code>std</code> dan nama bawaan yang bentrok kini dilaporkan dengan <code>E0308</code> beserta hint.</li>
+<li>Hint pada <code>E0105</code> tidak lagi mengarahkan pengguna ke <code>#[blueprint]</code>.</li>
+<li>Binding dengan tipe yang salah pada <code>return error e;</code> dilaporkan sebagai <code>E0620</code>.</li>
+<li>Varian sumber ganda pada <code>surface</code> dilaporkan sebagai <code>E0611</code>, <code>#[sail]</code> ditolak dengan <code>E0290</code>, dan <code>#!</code> hanya menghasilkan satu error.</li>
+<li>Hint untuk error build <code>E0706</code> kini menyebut kemungkinan bug compiler atau batasan compiler C.</li>
+</ul>
+<h3 id="21-november-2026">21 November 2026</h3>
+<ul>
+<li>Bahasa dirapikan: <code>pub</code> menjadi keyword baru dan visibilitas default menjadi privat.</li>
+<li><code>ok</code> dan <code>err</code> tidak lagi menjadi keyword; nama tersebut kini bisa dipakai sebagai nama biasa.</li>
+<li><code>#[blueprint]</code> dibatasi untuk domain memori saja.</li>
+<li>Fungsi utama wajib ditulis sebagai <code>pub fn main</code>.</li>
+<li>Fungsi konversi <code>wrap</code> menggantikan <code>trunc</code>.</li>
+<li>Aturan visibilitas field, varian, error set, dan konstruksi lintas modul diperjelas, termasuk kode error <code>E0201</code>, <code>E0305</code>, <code>E0503</code>, <code>E0613</code>, dan <code>E0705</code>.</li>
+<li>Seluruh contoh kode disesuaikan dengan aturan baru.</li>
+</ul>
+<h3 id="19-november-2026">19 November 2026</h3>
+<ul>
+<li>Dokumen spesifikasi bahasa dirapikan dan nama berkasnya disederhanakan.</li>
+<li>Aturan <code>immune</code> diperjelas, termasuk jaminan memori read-only dan penggunaan di dalam fungsi.</li>
+<li><code>const</code> hanya boleh digunakan di dalam fungsi; <code>const</code> di tingkat atas ditolak dengan <code>E0201</code>.</li>
+<li>Penanganan <code>match</code> untuk hasil <code>T ? E</code> diperjelas, dan varian error yang tidak dikenal kini dilaporkan sebagai <code>E0425</code>.</li>
+<li>Set error bawaan mendapat aturan yang lebih tegas, termasuk penolakan <code>[]E</code> dengan <code>E0427</code>.</li>
+</ul>
+<h3 id="sejarah-awal-bahasa-v1-sampai-v8-5">Sejarah awal bahasa (v1 sampai v8.5)</h3>
+<ul>
+<li><strong>v8.5</strong> — Keyword <code>Inject</code> menggantikan <code>Injct</code>. Error set buatan pengguna dirinci, termasuk aturan konstruksi lintas modul, payload error, dan pola varian error.</li>
+<li><strong>v8.4</strong> — Union dirinci: pemeriksaan rekursi, konstruksi lintas modul, aturan <code>immune</code> dan <code>Inject</code>, serta penolakan <code>void</code>/<code>never</code> di field dan payload error.</li>
+<li><strong>v8.3</strong> — <code>E0102</code> untuk operator polos dideteksi oleh checker.</li>
+<li><strong>v8.2</strong> — Empat fungsi konversi lebar ditetapkan: <code>widen</code>, <code>narrow</code>, <code>trunc</code>, dan <code>bitcast</code>. <code>usize</code> sah di target 32 dan 64 bit.</li>
+<li><strong>v8.1</strong> — Urutan evaluasi place referensi dan assignment diperjelas; konstruksi union menuntut tipe argumen yang persis.</li>
+<li><strong>v8</strong> — Enum dirinci, nilai enum menjadi konstanta <code>immune</code>, <code>Inject</code> untuk enum, dan aturan arm <code>match</code> diseragamkan.</li>
+<li><strong>v7</strong> — Method melalui blok <code>Inject</code>, keyword <code>self</code>, pemanggilan method, aturan akses referensi penerima, dan kode error baru.</li>
+<li><strong>v6.1</strong> — Perapian editorial untuk nama <code>void</code> dan <code>never</code>.</li>
+<li><strong>v6</strong> — Struct di v0.0.2: enkapsulasi field, assignment field, <code>immune</code> bertipe struct, dan larangan nama field tertentu.</li>
+<li><strong>v5</strong> — Modul hanya langsung di <code>src/</code>, aturan direktori keluaran, sumber harus berkas biasa, penolakan symlink, dan batas kedalaman bersarang 128.</li>
+<li><strong>v4.1</strong> — Aturan nama berkas modul.</li>
+<li><strong>v4</strong> — Sigil domain <code>#[...]</code> menggantikan <code>^[blueprint]</code>, XOR menjadi operator <code>^</code>, dan operator <code>&amp;</code>, <code>|</code>, <code>^</code> tidak boleh dicampur tanpa tanda kurung.</li>
+<li><strong>v3.2 dan v3.1</strong> — Penyesuaian kecil pada tabel dan koreksi beberapa kalimat spesifikasi.</li>
+</ul>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="install.id.html">Install</a>
+        <a href="docs.id.html">Docs</a>
+        <a href="support.id.html">Support</a>
+        <a href="community.id.html">Community</a>
+        <a href="blog.id.html">Blog</a>
+        <a href="devlog.id.html">DevLog</a>
+        <a class="footer-rss" href="feed.id.xml" type="application/rss+xml" title="Feed RSS DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/highlight.js"></script>
+  <script src="assets/language.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

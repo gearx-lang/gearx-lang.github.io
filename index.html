@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title" >Gear-X the programming language</title>
+  <meta name="description" data-i18n-content="description" content="Explore Gear-X, a low-level systems language with explicit arithmetic and error handling. See code examples and the scope of v0.0.1.">
+  <link rel="icon" type="image/png" href="assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="Gear-X DevLog RSS" href="feed.xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/home.css">
+</head>
+<body>
+  <a data-i18n="skip" class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" data-i18n-aria-label="nav" aria-label="Main navigation">
+        <div class="nav-group"><a data-i18n="install" class="nav-link" href="install.html">Install</a>
+<a data-i18n="docs" class="nav-link" href="docs.html">Documentation</a>
+<a data-i18n="support" class="nav-link" href="support.html">Support</a></div>
+        <a class="brand-center" href="index.html" data-i18n-aria-label="home" aria-label="Gear-X home">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group"><a data-i18n="community" class="nav-link" href="community.html">Community</a>
+<a data-i18n="blog" class="nav-link" href="blog.html">Blog</a>
+<a data-i18n="devlog" class="nav-link" href="devlog.html">DevLog</a></div>
+      </nav>
+      <div class="language-control" hidden></div>
+      <noscript><p><a href="index.html" lang="en">English</a> | <a href="index.id.html" lang="id">Bahasa Indonesia</a></p></noscript>
+    </div>
+  </header>
+  <main class="site-main" id="main">
+    <section class="hero-grid">
+      <div class="hero-left">
+        <h1 data-i18n="heading" class="hero-title">Gear-X the programming language</h1>
+        <div class="hero-tagline"><p data-i18n="tagline" >The joy of building, the freedom to choose.</p><p data-i18n="audience" >For those who enjoy building software</p></div>
+        <p data-i18n="intro" class="hero-lead">Gear-X is a <u>general-purpose</u> programming language in development, designed for <u>auditability</u>: the cost, failure, and allocation of a program can be read from its source. Its compiler, rotor, translates .gex code into C11 and uses a C compiler to produce an executable. C is the output target, not the definition of the language's behavior.</p>
+        <section class="language-principle" aria-labelledby="explicit-heading">
+          <h2 data-i18n="explicitTitle" id="explicit-heading">Explicit by Design</h2>
+          <p data-i18n="explicitIntro" >Gear-X is designed to make program behavior understandable from source code, guided by these principles.</p>
+          <ul><li data-i18n="explicitControlFlow" >No hidden control flow.</li>
+<li data-i18n="explicitAllocations" >No hidden memory allocations.</li>
+<li data-i18n="explicitConversions" >No implicit type conversions.</li>
+<li data-i18n="explicitErrors" >Explicit error contracts.</li></ul>
+        </section>
+        <section class="language-principle" aria-labelledby="memory-heading">
+          <div class="principle-heading"><h2 data-i18n="memoryTitle" id="memory-heading">Memory on Your Terms</h2><span data-i18n="planned" class="planned-label">Planned</span></div>
+          <p data-i18n="memoryIntro" >Choose the memory strategy that fits your program.</p>
+          <ul><li data-i18n="memoryOptional" >Optional memory-management facilities.</li>
+<li data-i18n="memoryAllocation" >Explicit allocation.</li>
+<li data-i18n="memoryGc" >No garbage collector.</li></ul>
+          <p data-i18n="memoryPlan" class="plan-note">Matrix is planned as an optional memory-management facility. This section describes the development direction, not features available in v0.0.1.</p>
+        </section>
+        <div class="release-note">
+          <h2 data-i18n="statusTitle" >Current status and limitations</h2><p data-i18n="scopeBody" >This release covers functions, const and var, branches, loops, integer arithmetic, built-in errors, and text output. The examples on this page stay within that scope.</p><p data-i18n="statusBody" >v0.0.1 is tested on Linux x86_64, including WSL, with GCC and Clang. Native Windows support is outside this release's test coverage. v0.0.2 is in development; its features and syntax may still change.</p><p data-i18n="memoryBody" >Gear-X is designed to put memory management in blueprint code written by the programmer. The compiler does not prove that a blueprint's implementation is correct. Blueprints are outside the certified feature set of v0.0.1.</p>
+        </div>
+        <div class="hero-actions"><a data-i18n="docsAction" class="btn btn-primary" href="docs.html">Learn the language</a> <a data-i18n="installAction" class="btn" href="install.html">How to install rotor</a></div>
+      </div>
+      <section class="code-showcase" aria-labelledby="sample-heading">
+        <h2 data-i18n="samples" id="sample-heading" class="sample-heading">Code example:</h2>
+        <div class="showcase-topbar"><div class="showcase-tabs" id="home-tabs" hidden></div></div>
+        <div id="home-example">
+          <p data-i18n="helloNote" id="example-note" class="sample-note">Print one line. The ? propagates a write error if output fails.</p>
+          <div class="showcase-code-pane"><pre><code id="home-code" class="language-gex">use std;
+
+pub fn main() -&gt; void ? std.IoE {
+    std.print(&quot;Hello, Gear-X!\n&quot;)?;
+}
+</code></pre></div>
+          <div class="showcase-output-wrap">
+            <div class="output-section"><h3 data-i18n="output" class="output-label">Program output</h3><pre class="output-body" id="home-output">Hello, Gear-X!
+</pre></div>
+            <div class="output-section"><h3 data-i18n="hex" class="output-label">Output bytes (hexadecimal)</h3><pre class="output-body" id="home-hex">48 65 6c 6c 6f 2c 20 47 65 61 72 2d 58 21 0a</pre></div>
+          </div>
+        </div>
+        <noscript>
+          <section>
+            <h3 data-i18n="wrapTab" >Wrapping</h3>
+            <p data-i18n="wrapNote" >The +%, -%, and *% operators wrap results when values exceed the type's range.</p>
+            <pre><code>use std;
+
+pub fn main() -&gt; void ? std.IoE {
+    const counter: u8 = 250;
+    const small: u8 = 5;
+    const factor: u8 = 20;
+    const signed_max: i8 = 127;
+    std.print_uint(widen(counter +% 10))?;
+    std.print(&quot;\n&quot;)?;
+    std.print_uint(widen(small -% 9))?;
+    std.print(&quot;\n&quot;)?;
+    std.print_uint(widen(factor *% 20))?;
+    std.print(&quot;\n&quot;)?;
+    std.print_int(widen(signed_max +% 1))?;
+    std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+            <h4 data-i18n="output" >Program output</h4><pre>4
+252
+144
+-128
+</pre>
+            <h4 data-i18n="hex" >Output bytes (hexadecimal)</h4><pre>34 0a 32 35 32 0a 31 34 34 0a 2d 31 32 38 0a</pre>
+          </section>
+<section>
+            <h3 data-i18n="checkedTab" >Arithmetic errors</h3>
+            <p data-i18n="checkedNote" >Division by zero returns DivZero. Dividing the minimum i8 by -1, or taking its remainder with -1, returns Overflow.</p>
+            <pre><code>use std;
+
+pub fn main() -&gt; void ? std.IoE {
+    const minimum: i8 = -128;
+    const negative_one: i8 = -1;
+    const zero: i8 = 0;
+    match (minimum /? zero) {
+        ok(_) =&gt; std.print(&quot;Unexpected success\n&quot;)?,
+        err(problem) =&gt; explain_arithmetic(problem)?,
+    }
+    match (minimum /? negative_one) {
+        ok(_) =&gt; std.print(&quot;Unexpected success\n&quot;)?,
+        err(problem) =&gt; explain_arithmetic(problem)?,
+    }
+    match (minimum %? negative_one) {
+        ok(_) =&gt; std.print(&quot;Unexpected success\n&quot;)?,
+        err(problem) =&gt; explain_arithmetic(problem)?,
+    }
+}
+fn explain_arithmetic(problem: ArithE) -&gt; void ? std.IoE {
+    match problem {
+        Overflow =&gt; std.print(&quot;Overflow\n&quot;)?,
+        DivZero =&gt; std.print(&quot;DivZero\n&quot;)?,
+        NotFinite =&gt; std.print(&quot;NotFinite\n&quot;)?,
+    }
+}
+</code></pre>
+            <h4 data-i18n="output" >Program output</h4><pre>DivZero
+Overflow
+Overflow
+</pre>
+            <h4 data-i18n="hex" >Output bytes (hexadecimal)</h4><pre>44 69 76 5a 65 72 6f 0a 4f 76 65 72 66 6c 6f 77
+0a 4f 76 65 72 66 6c 6f 77 0a</pre>
+          </section>
+<section>
+            <h3 data-i18n="conversionTab" >Conversions</h3>
+            <p data-i18n="conversionNote" >widen increases the type's width without losing values, narrow checks whether a value fits in the target type, wrap takes the value modulo 2^N, and bitcast preserves the bit pattern for a different signedness.</p>
+            <pre><code>use std;
+
+pub fn main() -&gt; void ? std.IoE {
+    const small: u8 = 200;
+    const widened: u16 = widen(small);
+    const packet: u16 = 0x1234;
+    const low_byte: u8 = wrap(packet);
+    std.print_uint(widen(widened))?; std.print(&quot;\n&quot;)?;
+    std.print_uint(widen(low_byte))?; std.print(&quot;\n&quot;)?;
+    match fit_byte(255) {
+        ok(value) =&gt; {
+            std.print_uint(widen(value))?;
+            std.print(&quot;\n&quot;)?;
+        },
+        err(problem) =&gt; explain_arithmetic(problem)?,
+    }
+    match fit_byte(256) {
+        ok(value) =&gt; {
+            std.print_uint(widen(value))?;
+            std.print(&quot;\n&quot;)?;
+        },
+        err(problem) =&gt; explain_arithmetic(problem)?,
+    }
+}
+
+fn fit_byte(value: u16) -&gt; u8 ? ArithE {
+    return narrow(value)?;
+}
+fn explain_arithmetic(problem: ArithE) -&gt; void ? std.IoE {
+    match problem {
+        Overflow =&gt; std.print(&quot;Overflow\n&quot;)?,
+        DivZero =&gt; std.print(&quot;DivZero\n&quot;)?,
+        NotFinite =&gt; std.print(&quot;NotFinite\n&quot;)?,
+    }
+}
+</code></pre>
+            <h4 data-i18n="output" >Program output</h4><pre>200
+52
+255
+Overflow
+</pre>
+            <h4 data-i18n="hex" >Output bytes (hexadecimal)</h4><pre>32 30 30 0a 35 32 0a 32 35 35 0a 4f 76 65 72 66
+6c 6f 77 0a</pre>
+          </section>
+        </noscript>
+      </section>
+    </section>
+    <section class="dive-card" aria-labelledby="dive-heading">
+      <div class="dive-inner">
+      <h2 data-i18n="diveTitle" id="dive-heading">Dive deeper with Gear-X</h2>
+      <div class="dive-grid">
+        <article class="dive-column">
+          <h3 data-i18n="diveDocsTitle" >Get to know Gear-X</h3>
+          <p data-i18n="diveDocsBody" >Explore our resources and documentation to learn about Gear-X and the philosophy behind it. Find out more in our documentation.</p>
+          <a data-i18n="diveDocsAction" class="dive-button" href="docs.html">Read the documentation</a>
+        </article>
+        <article class="dive-column">
+          <h3 data-i18n="diveContributeTitle" >Contribute to Gear-X</h3>
+          <p data-i18n="diveContributeBody" >Gear-X welcomes every community. We appreciate every contribution you make. Join us in making Gear-X better together.</p>
+          <a data-i18n="diveContributeAction" class="dive-button" href="#">Contribute now</a>
+        </article>
+      </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner">
+    <div class="footer-brand"><img class="footer-logo-img" src="assets/gearx-logo-white.png" data-i18n-alt="logoAlt" alt="Gear-X logo"><span data-i18n="footer" >Gear-X programming language</span></div>
+    <div class="footer-links"><a data-i18n="install" class="nav-link" href="install.html">Install</a>
+<a data-i18n="docs" class="nav-link" href="docs.html">Documentation</a>
+<a data-i18n="support" class="nav-link" href="support.html">Support</a>
+<a data-i18n="community" class="nav-link" href="community.html">Community</a>
+<a data-i18n="blog" class="nav-link" href="blog.html">Blog</a><a class="footer-rss" href="feed.xml" type="application/rss+xml" title="RSS feed for DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a></div>
+  </div></footer>
+  <script src="assets/highlight.js"></script>
+  <script src="assets/home-content.js"></script>
+  <script src="assets/home-examples.js"></script>
+  <script src="assets/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Belajar Gear-X - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="DevLog Gear-X RSS" href="../feed.id.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Navigasi Utama">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.id.html">Install</a>
+          <a class="nav-link active" href="../docs.id.html">Docs</a>
+          <a class="nav-link" href="../support.id.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.id.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.id.html">Community</a>
+          <a class="nav-link" href="../blog.id.html">Blog</a>
+          <a class="nav-link" href="../devlog.id.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.id.html">Pengantar</a></li>
+        <li><a class="sidebar-doc-link active" href="panduan.id.html">Panduan Belajar Gear-X</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.id.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.id.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Materi Dasar Bahasa</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#1-memulai">1. Memulai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#2-leksikal">2. Leksikal dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#3-tipe">3. Tipe dan batas nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#4-fungsi">4. Fungsi dan akhir body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#5-binding">5. Binding dan nama</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#6-operator">6. Operator integer</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#7-shift-logika">7. Bitwise, logika, dan presedensi</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#8-konversi">8. Konversi eksplisit</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#9-kontrol">9. Kontrol alur dan label</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#10-panic">10. Main, never, dan panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#11-error">11. Error, propagasi, dan match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#12-output">12. Output standar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#lampiran-a-kode-error">Lampiran A — Kode error</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, Referensi (lend), Method (Inject), dan Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#2-deklarasi-dan-literal">2. Deklarasi dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#3-salinan-dan-akar-assignment">3. Salinan dan akar assignment</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#4-parameter-salinan">4. Parameter salinan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#5-mengubah-beberapa-field-dan-seluruh-nilai">5. Mengubah beberapa field dan seluruh nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#6-referensi-field-yang-terpisah">6. Referensi field yang terpisah</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#7-tabel-konfigurasi-immune-tanpa-array">7. Tabel konfigurasi immune tanpa array</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#8-enkapsulasi-dua-modul-datar">8. Enkapsulasi dua modul datar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#9-mengembalikan-struct-dengan-error-bawaan">9. Mengembalikan struct dengan error bawaan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#10-kegagalan-menghentikan-literal">10. Kegagalan menghentikan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#11-urutan-evaluasi-dan-snapshot-nilai">11. Urutan evaluasi dan snapshot nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#a-diagnostik-yang-diperiksa">A. Diagnostik yang diperiksa</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#12-method-dan-blok-inject-pada-struct">12. Method dan blok Inject pada struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#13-penggantian-seluruh-nilai-self-dan-rantai-tempat-field-p-g-f">13. Penggantian seluruh nilai self dan rantai tempat field (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#14-method-dan-fungsi-terkait-lintas-modul">14. Method dan fungsi terkait lintas modul</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#15-enum-perbandingan-match-dan-immune">15. enum, perbandingan ==/!=, match, dan immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#16-blok-inject-pada-enum-dan-kualifikasi-lintas-modul-modul-enum-varian">16. Blok Inject pada enum dan kualifikasi lintas modul (modul.Enum.Varian)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Spesifikasi Bahasa v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.id.html">0. Ringkasan</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.id.html">1. Struktur program dan modul</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.id.html">2. Leksikal</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.id.html">3. Tipe</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.id.html">4. Deklarasi</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.id.html">5. Binding dan visibilitas</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.id.html">6. Ekspresi dan operator</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.id.html">7. Konversi</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.id.html">8. Array, slice, indeks</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.id.html">9. Referensi Parameter (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.id.html">10. Statement dan kontrol</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.id.html">11. Error handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.id.html">12. Library standar, test, rotor.toml, CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.id.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.id.html">14. Ditunda dan dicadangkan</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.id.html">15. Contoh lengkap</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.id.html">16. Diagnostik</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.id.html">Panduan Diagnostik &amp; Dukungan</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="panduan-belajar-gear-x">Panduan Belajar Gear-X</h1>
+<p>Panduan ini disusun berurutan untuk mempelajari Gear-X dari proyek pertama hingga fitur <code>struct</code>, referensi parameter (<code>lend</code>), method (<code>Inject</code>), dan <code>enum</code>.</p>
+<h2 id="daftar-isi">Daftar Isi</h2>
+<ul>
+<li><a href="#bab-1">1. Pendahuluan</a></li>
+<li><a href="#bab-2">2. Proyek Pertama</a></li>
+<li><a href="#bab-3">3. Tipe Data dan Variabel</a></li>
+<li><a href="#bab-4">4. Fungsi</a></li>
+<li><a href="#bab-5">5. Aritmatika dan Operator</a></li>
+<li><a href="#bab-6">6. Percabangan dan Perulangan</a></li>
+<li><a href="#bab-7">7. Penanganan Error</a></li>
+<li><a href="#bab-8">8. Struct</a></li>
+<li><a href="#bab-9">9. Referensi Parameter (<code>lend</code>)</a></li>
+<li><a href="#bab-10">10. Modul dan Konstanta <code>immune</code></a></li>
+<li><a href="#bab-11">11. Method dan Blok <code>Inject</code></a></li>
+<li><a href="#bab-12">12. Enum dan Pencocokan <code>match</code></a></li>
+</ul>
+<hr>
+<h2 id="bab-1">1. Pendahuluan</h2>
+<p>Gear-X adalah bahasa pemrograman sistem tingkat rendah dengan compiler bernama <code>rotor</code>. Kode sumber <code>.gex</code> diterjemahkan ke C11 lalu dikompilasi menjadi program biner native.</p>
+<p>Gear-X mengutamakan perilaku yang tertulis jelas di kode sumber:</p>
+<ul>
+<li>Tidak ada konversi tipe angka secara diam-diam.</li>
+<li>Pilihan perilaku aritmatika (<code>+%</code>, <code>+|</code>, <code>+?</code>) ditulis langsung pada operator.</li>
+<li>Fungsi yang dapat gagal menuliskan kemungkinan error pada tipe kembalinya (<code>T ? E</code>).</li>
+<li>Referensi parameter (<code>lend</code> dan <code>lend mut</code>) terlihat baik pada deklarasi fungsi maupun pada tempat pemanggilan.</li>
+</ul>
+<hr>
+<h2 id="bab-2">2. Proyek Pertama</h2>
+<p>Setiap proyek Gear-X memiliki berkas konfigurasi <code>rotor.toml</code> dan folder <code>src/</code> yang memuat <code>main.gex</code>.</p>
+<pre><code class="language-toml">[package]
+name = &quot;app&quot;
+version = &quot;0.1.0&quot;
+
+[build]
+entry = &quot;src/main.gex&quot;
+cc = &quot;cc&quot;
+cflags = &quot;-O2&quot;
+out = &quot;build&quot;
+</code></pre>
+<p>Program paling sederhana di <code>src/main.gex</code>:</p>
+<pre><code class="language-gex">use std;
+
+pub fn main() -&gt; void ? std.IoE {
+    std.print(&quot;hello, gear-x\n&quot;)?;
+}
+</code></pre>
+<p>Jalankan dengan perintah <code>rotor run .</code> atau bangun binernya dengan <code>rotor build .</code>. Lihat contoh dasar selengkapnya di <a href="docs-v0.0.1.id.html">Materi Dasar Bahasa</a>.</p>
+<hr>
+<h2 id="bab-3">3. Tipe Data dan Variabel</h2>
+<h3 id="3-1-integer-boolean-dan-lebar-bit">3.1 Integer, Boolean, dan Lebar Bit</h3>
+<p>Gear-X menyediakan:</p>
+<ul>
+<li>Integer unsigned dengan lebar bit presisi dari <code>u1</code> hingga <code>u64</code> (misalnya <code>u1</code>, <code>u8</code>, <code>u12</code>, <code>u16</code>, <code>u32</code>, <code>u64</code>).</li>
+<li>Integer signed <code>i8</code>, <code>i16</code>, <code>i32</code>, dan <code>i64</code>.</li>
+<li>Tipe <code>bool</code> (<code>true</code> dan <code>false</code>), <code>void</code>, serta <code>never</code>.</li>
+</ul>
+<h3 id="3-2-const-dan-var">3.2 <code>const</code> dan <code>var</code></h3>
+<p>Gunakan <code>const</code> untuk nilai yang tidak berubah dan <code>var</code> untuk variabel yang nilainya akan diubah.</p>
+<h3 id="3-3-konversi-eksplisit-widen-narrow-wrap-bitcast">3.3 Konversi Eksplisit (<code>widen</code>, <code>narrow</code>, <code>wrap</code>, <code>bitcast</code>)</h3>
+<p>Gear-X tidak mencampur tipe integer yang berbeda lebar secara otomatis:</p>
+<ul>
+<li><code>widen(x)</code> — memperlebar tipe ke tipe yang mampu menampung seluruh rentang nilainya tanpa risiko kehilangan data.</li>
+<li><code>narrow(x)</code> — memeriksa saat runtime apakah nilai muat di tipe tujuan, dan menghasilkan <code>ArithE</code> bila melampaui batas.</li>
+<li><code>wrap(x)</code> — mengambil nilai modulo 2^N saat tipe tujuan lebih sempit, sama seperti perilaku <code>+%</code>.</li>
+<li><code>bitcast(x)</code> — mempertahankan pola bit dengan menafsirkannya sebagai tipe bertanda atau tak bertanda yang lebarnya sama.</li>
+</ul>
+<hr>
+<h2 id="bab-4">4. Fungsi</h2>
+<p>Fungsi top-level bersifat privat secara default. Tambahkan <code>pub</code> untuk membuat fungsi dapat dipakai dari modul lain; tulis kata kunci <code>fn</code>, daftar parameter, dan tipe nilai kembali:</p>
+<pre><code class="language-gex">fn tambah(a: u32, b: u32) -&gt; u32 {
+    return a +% b;
+}
+</code></pre>
+<p>Parameter biasa diterima sebagai salinan yang tidak dapat diubah langsung. Bila fungsi perlu mengubah data milik pemanggil, gunakan <code>lend mut</code>.</p>
+<hr>
+<h2 id="bab-5">5. Aritmatika dan Operator</h2>
+<p>Untuk penjumlahan, pengurangan, dan perkalian, Anda memilih sendiri perilaku saat terjadi <em>overflow</em>:</p>
+<ul>
+<li><strong>Wrapping (<code>+%</code>, <code>-%</code>, <code>*%</code>)</strong> — nilai berputar pada batas lebar bit tipe tersebut.</li>
+<li><strong>Saturating (<code>+|</code>, <code>-|</code>, <code>*|</code>)</strong> — nilai berhenti pada batas minimum atau maksimum tipe tersebut.</li>
+<li><strong>Checked (<code>+?</code>, <code>-?</code>, <code>*?</code>, <code>/?</code>, <code>%?</code>)</strong> — mengembalikan hasil bertipe <code>T ? ArithE</code> yang dapat dipropagasi dengan <code>?</code> atau ditangani dengan <code>match</code>.</li>
+</ul>
+<hr>
+<h2 id="bab-6">6. Percabangan dan Perulangan</h2>
+<ul>
+<li><code>if</code> dapat dipakai sebagai pernyataan maupun ekspresi penghasil nilai (<code>const maks = if a &gt; b { a } else { b };</code>).</li>
+<li>Perulangan tersedia melalui <code>while</code>, <code>loop</code> tanpa syarat, dan <code>for i: u64 in awal..akhir</code>.</li>
+<li><code>break</code> dan <code>continue</code> dapat dipadukan dengan label (<code>outer: while ...</code>) untuk keluar dari perulangan bersarang.</li>
+</ul>
+<hr>
+<h2 id="bab-7">7. Penanganan Error</h2>
+<p>Fungsi yang dapat gagal mencantumkan tipe nilai dan set error dengan tanda <code>?</code>, misalnya <code>-&gt; u32 ? ArithE</code>.</p>
+<ul>
+<li>Gunakan operator <code>?</code> di akhir ekspresi untuk meneruskan error ke pemanggil.</li>
+<li>Gunakan <code>match</code> dengan lengan <code>ok(nilai) =&gt; ...</code> dan <code>err(e) =&gt; ...</code> untuk menangani hasil secara langsung.</li>
+</ul>
+<hr>
+<h2 id="bab-8">8. Struct</h2>
+<p><code>struct</code> mengelompokkan beberapa field bernama. Field bersifat privat secara default; tulis <code>pub</code> pada field yang boleh diakses dari modul lain. Pembuatan nilai <code>struct</code> wajib mengisi seluruh field secara eksplisit:</p>
+<pre><code class="language-gex">pub type Point struct {
+    pub x: u64,
+    pub y: u64,
+}
+</code></pre>
+<p>Lihat contoh lengkap di <a href="docs-v0.0.2.id.html">Struct, Referensi (lend), Method (Inject), dan Enum</a>.</p>
+<hr>
+<h2 id="bab-9">9. Referensi Parameter (<code>lend</code>)</h2>
+<ul>
+<li><code>lend T</code> memberikan akses baca ke nilai pemanggil tanpa menyalin seluruh isi data.</li>
+<li><code>lend mut T</code> memberikan akses ubah ke variabel milik pemanggil.</li>
+<li>Baik deklarasi parameter maupun tempat pemanggilan wajib menuliskan <code>lend</code> atau <code>lend mut</code> agar aliran perubahan data terlihat jelas.</li>
+<li>Referensi hanya berlaku selama pemanggilan; <code>lend</code> tidak dapat disimpan di field, binding lokal, atau tipe kembali.</li>
+</ul>
+<hr>
+<h2 id="bab-10">10. Modul dan Konstanta <code>immune</code></h2>
+<ul>
+<li>Berkas <code>.gex</code> lain di dalam <code>src/</code> dapat dipakai dengan <code>use nama_modul;</code>.</li>
+<li><code>immune</code> mendeklarasikan konstanta tingkat modul yang dievaluasi saat kompilasi dan tidak dapat diubah saat runtime:</li>
+</ul>
+<pre><code class="language-gex">pub immune BATAS_MAKS: u64 = 1024;
+</code></pre>
+<hr>
+<h2 id="bab-11">11. Method dan Blok <code>Inject</code></h2>
+<p>Data (<code>struct</code>, <code>enum</code>, <code>union</code>) dideklarasikan terpisah dari fungsinya. Method dan fungsi terkait ditulis di dalam blok <code>Inject: NamaTipe { ... }</code>:</p>
+<ul>
+<li>Method baca memakai penerima <code>self: lend</code> dan dipanggil sebagai <code>obj.nama_method()</code>.</li>
+<li>Method yang mengubah nilai memakai penerima <code>self: lend mut</code> dan wajib dipanggil dengan awalan <code>mut</code>: <code>mut obj.nama_method()</code>.</li>
+<li>Fungsi terkait tanpa <code>self</code> dipanggil melalui nama tipe: <code>NamaTipe.nama_fungsi()</code>.</li>
+</ul>
+<hr>
+<h2 id="bab-12">12. Enum dan Pencocokan <code>match</code></h2>
+<p><code>enum</code> mendefinisikan daftar varian simbolik tertutup tanpa angka tersembunyi di baliknya:</p>
+<pre><code class="language-gex">pub type Mode enum { Auto, Manual, Off }
+</code></pre>
+<p>Nilai <code>enum</code> dibandingkan dengan <code>==</code> atau <code>!=</code> dan dicocokkan secara menyeluruh menggunakan <code>match</code>. Contoh lengkap tersedia di <a href="docs-v0.0.2.id.html">Struct, Method Inject, dan Enum</a>.</p>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.id.html">Install</a>
+        <a href="../docs.id.html">Docs</a>
+        <a href="../support.id.html">Support</a>
+        <a href="../community.id.html">Community</a>
+        <a href="../blog.id.html">Blog</a>
+        <a href="../devlog.id.html">DevLog</a>
+        <a class="footer-rss" href="../feed.id.xml" type="application/rss+xml" title="Feed RSS DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>DevLog Gear-X</title>
+    <link>devlog.id.html</link>
+    <atom:link href="feed.id.xml" rel="self" type="application/rss+xml"/>
+    <description>Catatan perubahan bahasa dan compiler Gear-X dari waktu ke waktu.</description>
+    <language>id</language>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <generator>gearx-web-v2</generator>
+    <item>
+      <title>Beta Release v0.0.1 — 2 Desember 2026</title>
+      <link>devlog.id.html#2-desember-2026</link>
+      <guid isPermaLink="false">gearx-devlog-id-beta-release-v0-0-1-2026-12-02</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;
+&lt;li&gt;Error untuk byte non-UTF-8 pada literal karakter kini dilaporkan di awal literal, sama seperti error literal karakter lainnya.&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Beta Release v0.0.1 — 30 November 2026</title>
+      <link>devlog.id.html#30-november-2026</link>
+      <guid isPermaLink="false">gearx-devlog-id-beta-release-v0-0-1-2026-11-30</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;
+&lt;li&gt;Pemeriksaan isi string, literal karakter, dan komentar diperketat. Error escape kini dilaporkan tepat di posisi &lt;code&gt;\&lt;/code&gt;, dan baris baru setelah &lt;code&gt;\&lt;/code&gt; langsung mengakhiri string.&lt;/li&gt;
+&lt;li&gt;Karakter arah teks (bidirectional) di dalam string dan komentar ditangani dengan aman sesuai perlindungan CVE-2021-42574.&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Beta Release v0.0.1 — 27 November 2026</title>
+      <link>devlog.id.html#27-november-2026</link>
+      <guid isPermaLink="false">gearx-devlog-id-beta-release-v0-0-1-2026-11-27</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;
+&lt;li&gt;Karakter arah teks mentah di string dan komentar kini ditolak dengan error &lt;code&gt;E0101&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Indeks &lt;code&gt;u64&lt;/code&gt; tidak pernah dianggap aman tanpa pengecekan, dan indeks non-literal dianggap bisa tumpang tindih dengan indeks lain.&lt;/li&gt;
+&lt;li&gt;Konfigurasi build diperketat: segmen &lt;code&gt;build.out&lt;/code&gt; yang diawali &lt;code&gt;-&lt;/code&gt; atau &lt;code&gt;@&lt;/code&gt; ditolak, dan jalur berkas ke compiler C harus relatif atau absolut yang valid.&lt;/li&gt;
+&lt;li&gt;Program yang dihentikan oleh sinyal kini melaporkan kode keluar 128 + nomor sinyal, bukan 255.&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Beta Release v0.0.1 — 26 November 2026</title>
+      <link>devlog.id.html#26-november-2026</link>
+      <guid isPermaLink="false">gearx-devlog-id-beta-release-v0-0-1-2026-11-26</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;
+&lt;li&gt;Hint error &lt;code&gt;E0410&lt;/code&gt; untuk literal &lt;code&gt;usize&lt;/code&gt; hanya muncul bila nilainya muat di &lt;code&gt;u64&lt;/code&gt;; nilai negatif dan nilai di atas &lt;code&gt;18446744073709551615&lt;/code&gt; tidak lagi diberi hint yang menyesatkan.&lt;/li&gt;
+&lt;li&gt;Teks hint untuk operan bertipe campuran pada &lt;code&gt;E0412&lt;/code&gt; disesuaikan agar sesuai dengan perilaku compiler.&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Beta Release v0.0.1 — 25 November 2026</title>
+      <link>devlog.id.html#25-november-2026</link>
+      <guid isPermaLink="false">gearx-devlog-id-beta-release-v0-0-1-2026-11-25</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;
+&lt;li&gt;Literal integer bertipe &lt;code&gt;f32&lt;/code&gt; atau &lt;code&gt;f64&lt;/code&gt; kini dibulatkan dengan benar berapa pun panjangnya, dan nilai yang menjadi tak hingga dilaporkan sebagai &lt;code&gt;E0410&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Pembulatan literal float langsung dilakukan ke tipe tujuan tanpa pembulatan ganda.&lt;/li&gt;
+&lt;li&gt;Operasi &lt;code&gt;usize&lt;/code&gt; di dalam &lt;code&gt;immune&lt;/code&gt; tidak lagi dihitung dengan lebar 64 bit dan operasi yang bergantung pada lebar ditolak dengan &lt;code&gt;E0440&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Hint untuk operasi aritmetika dan overflow dibuat lebih tepat sesuai tipe operan.&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Beta Release v0.0.1 — 24 November 2026</title>
+      <link>devlog.id.html#24-november-2026</link>
+      <guid isPermaLink="false">gearx-devlog-id-beta-release-v0-0-1-2026-11-24</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;
+&lt;li&gt;Literal &lt;code&gt;usize&lt;/code&gt; wajib muat dalam 32 bit; nilai yang lebih besar ditolak dengan &lt;code&gt;E0410&lt;/code&gt; dan saran memakai &lt;code&gt;u64&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Literal float yang meluap atau berubah menjadi nol setelah dibulatkan ditolak dengan &lt;code&gt;E0410&lt;/code&gt;, termasuk di dalam &lt;code&gt;immune&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Hint konversi untuk operan bertipe campuran kini menyebut fungsi konversi yang benar untuk operan kiri lalu kanan.&lt;/li&gt;
+&lt;li&gt;Operator aritmetika saturasi dan checked pada &lt;code&gt;usize&lt;/code&gt; maupun float, serta beberapa konversi sempit dari float, untuk sementara ditolak dengan &lt;code&gt;E0290&lt;/code&gt; sampai rilis berikutnya.&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Beta Release v0.0.1 — 23 November 2026</title>
+      <link>devlog.id.html#23-november-2026</link>
+      <guid isPermaLink="false">gearx-devlog-id-beta-release-v0-0-1-2026-11-23</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;
+&lt;li&gt;Hint konversi pada &lt;code&gt;E0412&lt;/code&gt; kini hanya muncul untuk bool, enum, struct, dan union.&lt;/li&gt;
+&lt;li&gt;Penggunaan &lt;code&gt;wrap&lt;/code&gt; dan &lt;code&gt;bitcast&lt;/code&gt; dengan float, serta &lt;code&gt;narrow&lt;/code&gt; untuk kasus yang tidak didukung, dilaporkan dengan &lt;code&gt;E0412&lt;/code&gt;; konversi ke tipe yang sama memakai &lt;code&gt;E0450&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Pesan error untuk &lt;code&gt;#[blueprint]&lt;/code&gt; diperbaiki menjadi belum tersedia, bukan tidak tersedia di v0.1.&lt;/li&gt;
+&lt;li&gt;Nama tipe integer hanya menerima ejaan baku; nama seperti &lt;code&gt;u08&lt;/code&gt; ditolak dengan saran ejaan yang benar.&lt;/li&gt;
+&lt;li&gt;Pesan error untuk &lt;code&gt;return error&lt;/code&gt;, nama modul bawaan, dan varian error yang tidak dikenal dibuat lebih jelas.&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Beta Release v0.0.1 — 22 November 2026</title>
+      <link>devlog.id.html#22-november-2026</link>
+      <guid isPermaLink="false">gearx-devlog-id-beta-release-v0-0-1-2026-11-22</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;
+&lt;li&gt;Nama modul &lt;code&gt;std&lt;/code&gt; dan nama bawaan yang bentrok kini dilaporkan dengan &lt;code&gt;E0308&lt;/code&gt; beserta hint.&lt;/li&gt;
+&lt;li&gt;Hint pada &lt;code&gt;E0105&lt;/code&gt; tidak lagi mengarahkan pengguna ke &lt;code&gt;#[blueprint]&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Binding dengan tipe yang salah pada &lt;code&gt;return error e;&lt;/code&gt; dilaporkan sebagai &lt;code&gt;E0620&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Varian sumber ganda pada &lt;code&gt;surface&lt;/code&gt; dilaporkan sebagai &lt;code&gt;E0611&lt;/code&gt;, &lt;code&gt;#[sail]&lt;/code&gt; ditolak dengan &lt;code&gt;E0290&lt;/code&gt;, dan &lt;code&gt;#!&lt;/code&gt; hanya menghasilkan satu error.&lt;/li&gt;
+&lt;li&gt;Hint untuk error build &lt;code&gt;E0706&lt;/code&gt; kini menyebut kemungkinan bug compiler atau batasan compiler C.&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Beta Release v0.0.1 — 21 November 2026</title>
+      <link>devlog.id.html#21-november-2026</link>
+      <guid isPermaLink="false">gearx-devlog-id-beta-release-v0-0-1-2026-11-21</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;
+&lt;li&gt;Bahasa dirapikan: &lt;code&gt;pub&lt;/code&gt; menjadi keyword baru dan visibilitas default menjadi privat.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ok&lt;/code&gt; dan &lt;code&gt;err&lt;/code&gt; tidak lagi menjadi keyword; nama tersebut kini bisa dipakai sebagai nama biasa.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;#[blueprint]&lt;/code&gt; dibatasi untuk domain memori saja.&lt;/li&gt;
+&lt;li&gt;Fungsi utama wajib ditulis sebagai &lt;code&gt;pub fn main&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Fungsi konversi &lt;code&gt;wrap&lt;/code&gt; menggantikan &lt;code&gt;trunc&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Aturan visibilitas field, varian, error set, dan konstruksi lintas modul diperjelas, termasuk kode error &lt;code&gt;E0201&lt;/code&gt;, &lt;code&gt;E0305&lt;/code&gt;, &lt;code&gt;E0503&lt;/code&gt;, &lt;code&gt;E0613&lt;/code&gt;, dan &lt;code&gt;E0705&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Seluruh contoh kode disesuaikan dengan aturan baru.&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Beta Release v0.0.1 — 19 November 2026</title>
+      <link>devlog.id.html#19-november-2026</link>
+      <guid isPermaLink="false">gearx-devlog-id-beta-release-v0-0-1-2026-11-19</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;
+&lt;li&gt;Dokumen spesifikasi bahasa dirapikan dan nama berkasnya disederhanakan.&lt;/li&gt;
+&lt;li&gt;Aturan &lt;code&gt;immune&lt;/code&gt; diperjelas, termasuk jaminan memori read-only dan penggunaan di dalam fungsi.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;const&lt;/code&gt; hanya boleh digunakan di dalam fungsi; &lt;code&gt;const&lt;/code&gt; di tingkat atas ditolak dengan &lt;code&gt;E0201&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Penanganan &lt;code&gt;match&lt;/code&gt; untuk hasil &lt;code&gt;T ? E&lt;/code&gt; diperjelas, dan varian error yang tidak dikenal kini dilaporkan sebagai &lt;code&gt;E0425&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Set error bawaan mendapat aturan yang lebih tegas, termasuk penolakan &lt;code&gt;[]E&lt;/code&gt; dengan &lt;code&gt;E0427&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Installing Gear-X - Gear-X</title>
+  <link rel="icon" type="image/png" href="assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="Gear-X DevLog RSS" href="feed.xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <a class="nav-link active" href="install.html">Install</a>
+          <a class="nav-link" href="docs.html">Documentation</a>
+          <a class="nav-link" href="support.html">Support</a>
+        </div>
+        <a class="brand-center" href="index.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="community.html">Community</a>
+          <a class="nav-link" href="blog.html">Blog</a>
+          <a class="nav-link" href="devlog.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main">
+    <article class="docs-article"><div class="md-body"><h1 id="installing-gear-x">Installing Gear-X</h1>
+<p>The Gear-X compiler is called <code>rotor</code>. It translates <code>.gex</code> source code into C11, then invokes the C compiler on your system to produce a binary program.</p>
+<h2 id="1-system-requirements">1. System Requirements</h2>
+<ul>
+<li><strong>Operating System:</strong> Linux (<code>x86_64</code>) is the current primary target. Windows through WSL2 is only a workaround; native Windows builds are not covered yet.</li>
+<li><strong>C Compiler:</strong> GCC (version 9 minimum) or Clang (version 10 minimum).</li>
+<li><strong>Go:</strong> Version 1.22 minimum (see <code>go.mod</code>).</li>
+<li><strong>Build tools:</strong> <code>git</code> and <code>make</code>.</li>
+</ul>
+<blockquote class="warning-callout" data-footer="Do not use in production">
+<p><strong>Honest note:</strong> Development and builds currently focus on Linux <code>x86_64</code> first because Gear-X is still experimental. Other platforms and architectures, including Windows (with or without WSL2), are not yet tested or guaranteed and may break without notice.</p>
+</blockquote>
+<p class="warning-help">Find an issue? <a href="https://github.com">Help us on GitHub</a>.</p>
+<h2 id="2-building-rotor-from-source">2. Building <code>rotor</code> from Source</h2>
+<p><code>rotor</code> is written in Go. The Makefile's <code>build</code> target runs <code>go build -o bin/rotor ./cmd/rotor</code>.</p>
+<pre><code class="language-bash">git clone https://example.org/gearx.git
+cd gearx
+make build
+</code></pre>
+<p>This produces the binary at <code>bin/rotor</code> (on native Windows: <code>bin/rotor.exe</code>). Check whether the <code>rotor</code> binary is ready to run:</p>
+<pre><code class="language-bash">./bin/rotor --version
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">rotor 0.0.2
+</code></pre>
+<p>Optionally, run the tests or the project's full checks:</p>
+<pre><code class="language-bash">make test
+make check
+</code></pre>
+<p><code>make check</code> runs the hidden-character check, <code>gofmt</code>, <code>go vet</code>, and the full test suite. The Makefile has no <code>install</code> target; run <code>./bin/rotor</code> directly or copy the binary into a directory on <code>PATH</code>, for example:</p>
+<pre><code class="language-bash">sudo install -m 755 bin/rotor /usr/local/bin/rotor
+</code></pre>
+<h2 id="3-creating-your-first-project">3. Creating Your First Project</h2>
+<p>Create a project folder containing a <code>rotor.toml</code> configuration file and a <code>src/</code> folder:</p>
+<pre><code class="language-text">hello/
+├── rotor.toml
+└── src/
+    └── main.gex
+</code></pre>
+<p>Contents of <code>rotor.toml</code>:</p>
+<pre><code class="language-toml">[package]
+name = &quot;hello&quot;
+version = &quot;0.1.0&quot;
+
+[build]
+entry = &quot;src/main.gex&quot;
+cc = &quot;cc&quot;
+cflags = &quot;-O2&quot;
+out = &quot;build&quot;
+</code></pre>
+<p>Contents of <code>src/main.gex</code>:</p>
+<pre><code class="language-gex">use std;
+
+pub fn main() -&gt; void ? std.IoE {
+    std.print(&quot;let's build and soar 🚀\n&quot;)?;
+}
+</code></pre>
+<h2 id="4-running-the-program">4. Running the Program</h2>
+<p>Use <code>rotor run</code> to build and run the program at once, or <code>rotor build</code> to produce only the binary:</p>
+<pre><code class="language-bash">rotor run ./hello
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">let's build and soar 🚀
+</code></pre>
+<p>The compiled output is stored in <code>build/bin/hello</code>, while the translated C11 code can be viewed in <code>build/gen/</code>.</p>
+</div></article>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="install.html">Install</a>
+        <a href="docs.html">Documentation</a>
+        <a href="support.html">Support</a>
+        <a href="community.html">Community</a>
+        <a href="blog.html">Blog</a>
+        <a href="devlog.html">DevLog</a>
+        <a class="footer-rss" href="feed.xml" type="application/rss+xml" title="RSS feed for DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/highlight.js"></script>
+  <script src="assets/language.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2. Leksikal - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="DevLog Gear-X RSS" href="../feed.id.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Navigasi Utama">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.id.html">Install</a>
+          <a class="nav-link active" href="../docs.id.html">Docs</a>
+          <a class="nav-link" href="../support.id.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.id.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.id.html">Community</a>
+          <a class="nav-link" href="../blog.id.html">Blog</a>
+          <a class="nav-link" href="../devlog.id.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.id.html">Pengantar</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.id.html">Panduan Belajar Gear-X</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.id.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.id.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Materi Dasar Bahasa</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#1-memulai">1. Memulai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#2-leksikal">2. Leksikal dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#3-tipe">3. Tipe dan batas nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#4-fungsi">4. Fungsi dan akhir body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#5-binding">5. Binding dan nama</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#6-operator">6. Operator integer</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#7-shift-logika">7. Bitwise, logika, dan presedensi</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#8-konversi">8. Konversi eksplisit</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#9-kontrol">9. Kontrol alur dan label</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#10-panic">10. Main, never, dan panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#11-error">11. Error, propagasi, dan match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#12-output">12. Output standar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#lampiran-a-kode-error">Lampiran A — Kode error</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, Referensi (lend), Method (Inject), dan Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#2-deklarasi-dan-literal">2. Deklarasi dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#3-salinan-dan-akar-assignment">3. Salinan dan akar assignment</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#4-parameter-salinan">4. Parameter salinan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#5-mengubah-beberapa-field-dan-seluruh-nilai">5. Mengubah beberapa field dan seluruh nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#6-referensi-field-yang-terpisah">6. Referensi field yang terpisah</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#7-tabel-konfigurasi-immune-tanpa-array">7. Tabel konfigurasi immune tanpa array</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#8-enkapsulasi-dua-modul-datar">8. Enkapsulasi dua modul datar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#9-mengembalikan-struct-dengan-error-bawaan">9. Mengembalikan struct dengan error bawaan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#10-kegagalan-menghentikan-literal">10. Kegagalan menghentikan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#11-urutan-evaluasi-dan-snapshot-nilai">11. Urutan evaluasi dan snapshot nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#a-diagnostik-yang-diperiksa">A. Diagnostik yang diperiksa</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#12-method-dan-blok-inject-pada-struct">12. Method dan blok Inject pada struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#13-penggantian-seluruh-nilai-self-dan-rantai-tempat-field-p-g-f">13. Penggantian seluruh nilai self dan rantai tempat field (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#14-method-dan-fungsi-terkait-lintas-modul">14. Method dan fungsi terkait lintas modul</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#15-enum-perbandingan-match-dan-immune">15. enum, perbandingan ==/!=, match, dan immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#16-blok-inject-pada-enum-dan-kualifikasi-lintas-modul-modul-enum-varian">16. Blok Inject pada enum dan kualifikasi lintas modul (modul.Enum.Varian)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Spesifikasi Bahasa v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.id.html">0. Ringkasan</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.id.html">1. Struktur program dan modul</a></li>
+<li><a class="sidebar-doc-link active" href="spec-02-lexical.id.html">2. Leksikal</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.id.html">3. Tipe</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.id.html">4. Deklarasi</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.id.html">5. Binding dan visibilitas</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.id.html">6. Ekspresi dan operator</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.id.html">7. Konversi</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.id.html">8. Array, slice, indeks</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.id.html">9. Referensi Parameter (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.id.html">10. Statement dan kontrol</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.id.html">11. Error handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.id.html">12. Library standar, test, rotor.toml, CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.id.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.id.html">14. Ditunda dan dicadangkan</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.id.html">15. Contoh lengkap</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.id.html">16. Diagnostik</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.id.html">Panduan Diagnostik &amp; Dukungan</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="2-leksikal">2. Leksikal</h1>
+<h2 id="2-1-karakter-dan-identifier">2.1 Karakter dan identifier</h2>
+<ul>
+<li>
+<p>File sumber: UTF-8. Di luar string literal dan komentar, hanya karakter ASCII yang boleh. Di luar string literal dan komentar, satu karakter non-ASCII adalah <strong>satu</strong> kesalahan <code>E0101</code> yang menyebut karakter itu. Byte order mark UTF-8 (<code>EF BB BF</code>) di awal file juga satu <code>E0101</code> dengan petunjuk &quot;simpan file tanpa BOM&quot;; ia tidak dilewati diam-diam.</p>
+</li>
+<li>
+<p><strong>Byte yang bukan UTF-8 yang sah ditolak di mana pun</strong>: di identifier, string, literal karakter, komentar, dan di antara token (<code>E0101</code>, &quot;byte 0xNN is not UTF-8&quot;). Satu rentetan byte berurutan yang tidak membentuk UTF-8 yang sah adalah <strong>satu</strong> kesalahan, dilaporkan di byte pertamanya (di literal karakter: di awal literal, seperti semua kesalahan literal karakter, §2.5, Q-071); dua rentetan yang dipisah byte yang sah adalah dua kesalahan. Lexer lanjut sesudah rentetan itu tanpa diagnostik turunan. Escape <code>\xHH</code> di string tetap sah (sumbernya ASCII); UTF-8 yang sah di string dan komentar diterima dan byte-nya sampai ke keluaran.</p>
+</li>
+<li>
+<p><strong>Karakter arah teks</strong> (U+202A sampai U+202E dan U+2066 sampai U+2069) <strong>MUST NOT</strong> muncul mentah di string literal dan komentar (<code>E0101</code>): karakter itu membuat source tampil berbeda dari yang dibaca rotor (&quot;Trojan Source&quot;). Setiap karakter itu satu <code>E0101</code> di posisinya, dengan pesan persis <code>bidirectional text control character U+202E is not allowed in a string literal or comment</code> (kode titik empat digit heksadesimal huruf besar) dan hint persis <code>it can make the source display differently from what rotor reads; in a string, write its bytes with \xHH escapes</code>. Byte yang sama tetap bisa ditulis di string dengan <code>\xHH</code>. Karakter Unicode lain di string dan komentar tetap sah. Karakter kontrol C0 dan DEL mentah di string dan komentar belum diputuskan.</p>
+</li>
+<li>
+<p><strong>Setiap karakter isi string literal, literal karakter, dan komentar diperiksa di posisinya sendiri sebelum dibaca sebagai escape</strong>. Untuk setiap karakter, juga karakter tepat sesudah <code>\</code>, urutannya:</p>
+<ol>
+<li>Akhir baris atau akhir berkas mengakhiri string literal atau literal karakter. Literal yang belum ditutup adalah <code>unterminated string literal</code> atau <code>unterminated character literal</code> di awal literal, juga bila akhir baris itu tepat sesudah <code>\</code>.</li>
+<li>Byte yang bukan UTF-8 yang sah: pesan byte di atas, di posisi byte itu; di literal karakter di awal literal (§2.5, Q-071).</li>
+<li>Di string literal dan komentar, karakter arah teks: pesan karakter arah teks di atas, di posisi karakter itu. Di literal karakter, karakter yang bukan ASCII: <code>character literal '&lt;c&gt;' is not ASCII</code> dengan hint <code>character literals hold ASCII only</code>, di awal literal; karakter yang tidak tercetak ditampilkan sebagai escape (<code>'\u202e'</code>).</li>
+<li>Baru sesudah itu karakter sesudah <code>\</code> dibaca sebagai escape (§2.5).</li>
+</ol>
+<p>Karakter yang ditolak di langkah 1 sampai 3 tidak dibaca sebagai bagian escape: <code>\</code> sebelumnya tidak mendapat pesan escape, dan pembacaan lanjut sesudah karakter itu. Jadi di string, <code>\</code> yang diikuti U+202E adalah satu <code>E0101</code> karakter arah teks di posisi U+202E; <code>\x</code> yang diikuti U+202E adalah <code>E0101</code> escape heksadesimal salah di posisi <code>\</code> ditambah <code>E0101</code> karakter arah teks di posisinya. Literal karakter <code>'</code>, <code>\</code>, U+202E, <code>'</code> adalah satu <code>E0101</code> <code>character literal '\u202e' is not ASCII</code>. Perlindungan ini tidak bergantung pada daftar escape. Daftar sembilan karakter arah teks sama dengan daftar Trojan Source (CVE-2021-42574).</p>
+</li>
+<li>
+<p>Spasi putih adalah spasi, tab, CR, dan LF. Karakter kontrol lain (VT, FF, NUL, DEL, ESC) di luar string literal dan komentar = <code>E0101</code>. Baris dihitung dari LF saja: CRLF satu pemisah baris, CR tunggal hanya spasi putih.</p>
+</li>
+<li>
+<p>Identifier: <code>[A-Za-z_][A-Za-z0-9_]*</code>. Huruf besar/kecil tidak membawa arti apa pun bagi compiler (tidak mengatur visibilitas). <code>a</code> dan <code>A</code> adalah dua nama berbeda.</p>
+</li>
+<li>
+<p><code>_</code> sendirian bukan identifier. Ia hanya dipakai sebagai pengikat yang dibuang di pola (<code>ok(_)</code>) dan di <code>for _ in</code>.</p>
+</li>
+<li>
+<p>Konvensi gaya (tidak dicek compiler v0.1): tipe <code>PascalCase</code>, fungsi dan variabel <code>snake_case</code>, varian enum/union/error <code>PascalCase</code>, <code>immune</code> <code>UPPER_SNAKE_CASE</code>.</p>
+</li>
+</ul>
+<h2 id="2-2-keyword-aktif-v0-1">2.2 Keyword aktif v0.1</h2>
+<pre><code class="language-text">fn type struct enum union error
+pub const var immune use test
+return if else match loop while for in break continue panic
+lend mut and or not true false void never
+surface
+Inject self
+</code></pre>
+<p><code>Inject</code> membuka blok fungsi milik tipe (§4.7); ejaannya persis dan peka huruf besar, tanpa alias (<code>inject</code> dan ejaan lain adalah identifier biasa). Ejaan lama <code>Injct</code> diganti oleh RFC-012 tanpa masa transisi: <code>Injct: T { ... }</code> adalah error sintaks biasa (<code>E0201</code>). <code>self</code> adalah <strong>keyword penerima</strong> (§4.7): ejaannya didefinisikan di satu tempat dan dapat diganti lewat RFC tanpa mengubah semantik. Bagian lain spec menyebutnya &quot;keyword penerima&quot;.</p>
+<p><strong>Bukan keyword.</strong> Kata berikut identifier biasa di luar tempat istimewanya:</p>
+<ul>
+<li><code>ok</code> dan <code>err</code>: bermakna hanya sebagai varian hasil di arm <code>match</code> atas <code>T ? E</code> (§10.6, §11.4). Di tempat lain keduanya nama biasa: variabel, parameter, field, fungsi, modul.</li>
+<li><code>blueprint</code>, <code>cpu</code>, <code>os</code>: nama domain, hanya di dalam <code>#[...]</code> (§2.3, §11.5).</li>
+<li><code>align</code>: hanya tepat sesudah <code>struct</code> (§4.2).</li>
+<li><code>pb</code> dan <code>pv</code>: penanda visibilitas lama, sekarang identifier biasa (<code>var pv: u8 = 0;</code> sah). Ditulis di awal item atau field (<code>pb fn f</code>, <code>pv x: u8</code>) = <code>E0201</code> dengan hint <code>items are private by default; write pub for a public item</code>.</li>
+</ul>
+<h2 id="2-3-kata-dicadangkan-dan-kata-kontekstual">2.3 Kata dicadangkan dan kata kontekstual</h2>
+<p><strong>Kata cadangan penuh</strong> (11 kata, ditolak dengan <code>E0290</code> di posisi mana pun, juga sebagai nama):</p>
+<pre><code class="language-text">Obey sail anchor row cancel secret declassify budget range collect acute
+</code></pre>
+<p>Pesan <code>E0290</code> untuk kata cadangan yang dipakai sebagai nama netral dan tidak menjanjikan fitur: <code>&quot;sail&quot; is a reserved word and cannot be used as a name</code>. Pesan untuk fitur yang memang ditunda (misalnya <code>struct align</code>, §4.2) tidak berubah.</p>
+<p><strong>Kata kontekstual</strong> hanya istimewa di tempat yang disebut; di tempat lain mereka identifier biasa:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kata</th>
+<th>Istimewa di</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pg</code> <code>layout</code> <code>map</code> <code>mmio</code> <code>slot</code> <code>bind</code> <code>static</code> <code>noinit</code></td>
+<td>di dalam blok <code>#[blueprint] { ... }</code></td>
+<td>RFC blueprint (v0.0.6)</td>
+</tr>
+<tr>
+<td><code>asm</code></td>
+<td>di dalam blok <code>#[cpu] { ... }</code></td>
+<td>domain CPU (v0.2+)</td>
+</tr>
+<tr>
+<td><code>blueprint</code> <code>cpu</code> <code>os</code></td>
+<td>sebagai nama domain di dalam <code>#[...]</code></td>
+<td>§11.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Karena seluruh <code>#[blueprint]</code>, <code>#[cpu]</code>, dan <code>#[os]</code> ditolak di v0.1 (§11.5), kata kontekstual di tabel ini dalam praktik adalah nama biasa di v0.1; tabel mencatat tempat mereka kelak istimewa.</p>
+<p><strong>Aturan kata kunci model memori.</strong> Kata kunci model memori kelak <strong>MUST</strong> kontekstual di dalam <code>#[blueprint]</code>, tidak pernah cadangan penuh.</p>
+<p><strong>Kata yang dibebaskan:</strong> <code>expand</code>, <code>targets</code>, <code>with</code>, <code>handle</code>, <code>gpu</code>, <code>ownership</code>, <code>own</code>, <code>linear</code>, <code>copy</code>, <code>move</code> adalah identifier biasa.</p>
+<p><code>Obey</code> dicadangkan untuk blok persetujuan aturan memori; bloknya menunggu RFC blueprint v0.0.6. Ejaannya persis dan peka huruf besar: <code>obey</code> dan ejaan lain adalah identifier biasa. <code>Inject</code> aktif sejak RFC-007 (§2.2, §4.7).</p>
+<p><strong>Keyword yang dihapus.</strong> <code>xor</code> bukan keyword aktif dan bukan fitur yang ditunda: ia dihapus dari bahasa. Memakainya di mana pun, sebagai operator atau sebagai nama, adalah <code>E0108</code> (&quot;XOR ditulis <code>^</code>&quot;), bukan <code>E0290</code>.</p>
+<p><strong>Nama domain.</strong> Di dalam <code>#[...]</code> (§2.4), nama <code>blueprint</code>, <code>cpu</code>, dan <code>os</code> dicadangkan (<code>E0290</code>, §11.5); nama lain, termasuk <code>gpu</code>, = <code>E0201</code>. Di luar <code>#[...]</code> ketiganya identifier biasa.</p>
+<h2 id="2-4-operator-dan-tanda-baca">2.4 Operator dan tanda baca</h2>
+<pre><code class="language-text">+%  -%  *%          wrap (integer)
++|  -|  *|          saturasi (integer)
++?  -?  *?  /?  %?  checked (integer dan float, %? hanya integer)
++~  -~  *~  /~      IEEE mentah (float)
+&amp;  |  ^  ~  &lt;&lt;  &gt;&gt;  bitwise (not adalah keyword; XOR ditulis ^)
+==  !=  &lt;  &lt;=  &gt;  &gt;=
+=   .   ..   ,   :   ;   -&gt;   =&gt;   ?
+(  )  [  ]  {  }
+#[                  penanda domain (§11.5): # harus langsung menempel pada [
+</code></pre>
+<p>Lexer <strong>MUST</strong> menolak token yang tidak ada di daftar, dengan pesan yang membantu:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ditemukan</th>
+<th>Kode</th>
+<th>Pesan / petunjuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code> <code>*</code> <code>/</code> <code>%</code> sendirian</td>
+<td><code>E0102</code></td>
+<td>operator polos tidak ada; gunakan <code>+%</code>, `+</td>
+</tr>
+<tr>
+<td><code>-</code> sendirian (bukan literal negatif, §2.5)</td>
+<td><code>E0102</code></td>
+<td>sama</td>
+</tr>
+<tr>
+<td><code>!</code> sendirian</td>
+<td><code>E0103</code></td>
+<td>gunakan <code>not</code></td>
+</tr>
+<tr>
+<td><code>&amp;&amp;</code>, `</td>
+<td></td>
+<td>`</td>
+</tr>
+<tr>
+<td>urutan persis <code>^[blueprint]</code></td>
+<td><code>E0105</code></td>
+<td>bentuk lama; hint <code>^[blueprint] is the old spelling of #[blueprint], which is not available yet; write surface as a top-level item</code></td>
+</tr>
+<tr>
+<td><code>/*</code></td>
+<td><code>E0106</code></td>
+<td>komentar blok tidak ada; gunakan <code>//</code></td>
+</tr>
+<tr>
+<td><code>&amp;^</code> (<code>&amp;</code> langsung diikuti <code>^</code>)</td>
+<td><code>E0107</code></td>
+<td>AND-NOT tidak ada; tulis <code>a &amp; ~b</code></td>
+</tr>
+<tr>
+<td><code>xor</code> (di mana pun)</td>
+<td><code>E0108</code></td>
+<td><code>xor</code> dihapus; XOR ditulis <code>^</code></td>
+</tr>
+<tr>
+<td><code>#</code> yang tidak langsung diikuti <code>[</code></td>
+<td><code>E0101</code></td>
+<td><code>#</code> hanya sah sebagai <code>#[domain]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hint <code>E0102</code> menurut tipe operasi.</strong> Hint hanya menyebut bentuk yang sah untuk tipe operasinya; bila tidak ada, tanpa hint (seperti D-105 (6)). Pesan tidak berubah.</p>
+<ul>
+<li>
+<p><code>+</code> <code>-</code> <code>*</code> dengan kedua operand satu tipe integer <code>uN</code> atau <code>iN</code>: teks bertipe tiga baris, tidak berubah. Untuk <code>usize</code>, baris saturasi tidak ditulis selama saturasi <code>usize</code> belum tersedia (§6.2):</p>
+<pre><code class="language-text">src/main.gex:2:14: error[E0102]: Gear-X has no plain '+': choose what happens when a + b does not fit in usize
+    hint: want the exact sum or an error?     write a +? b   (checked)
+          want it to wrap around from 0?      write a +% b   (wrap)
+</code></pre>
+<p>Kolom bentuk dan label tetap disejajarkan menurut pertanyaan terpanjang di baris yang ditulis.</p>
+</li>
+<li>
+<p><code>/</code> <code>%</code> dengan satu tipe integer, termasuk <code>usize</code>: teks satu bentuk, tidak berubah.</p>
+</li>
+<li>
+<p>Kedua operand satu tipe float: <code>plain '+' operator is not allowed</code>, hint <code>use '+~' (IEEE arithmetic)</code> (begitu pula <code>-</code> <code>*</code> <code>/</code> dengan <code>-~</code> <code>*~</code> <code>/~</code>). <code>%</code> pada float tanpa hint: sisa bagi float belum ada (§6.3).</p>
+</li>
+<li>
+<p>Kedua operand satu tipe lain (<code>bool</code>, enum, struct, union, array, dan sebagainya): pesan yang sama, tanpa hint.</p>
+</li>
+<li>
+<p>Tipe operand berbeda, atau tipe tidak diketahui: teks lama, tidak berubah (<code>use '+%', '+|', '+?', or '+~'</code>; <code>/</code> <code>use '/?' or '/~'</code>; <code>%</code> <code>use '%?'</code>).</p>
+</li>
+<li>
+<p><code>-x</code> (minus unary polos): <code>plain '-' operator is not allowed</code>, hint menurut tipe operand: signed integer <code>use '-?' (checked) or '-%' (wrap)</code>; unsigned integer dan <code>usize</code> <code>use '-%' (wrap)</code>; float dan tipe lain tanpa hint; tipe tidak diketahui <code>use '-?' (checked) or '-%' (wrap)</code>. (<code>-|</code> dan <code>-~</code> bukan operator unary, §6.7.)</p>
+</li>
+</ul>
+<p>Hint <code>E0201</code> untuk assignment majemuk (<code>x += 1</code>) dilaporkan parser sebelum tipe diketahui dan tidak berubah.</p>
+<p><code>^</code> selalu token operator biner; lexer tidak menebak posisinya dan tidak peka spasi. Satu-satunya pengecualian adalah urutan karakter persis <code>^[blueprint]</code> (<code>E0105</code>). <code>^</code> di posisi prefix (<code>^x</code>) ditolak oleh parser (<code>E0232</code>, §6.4).</p>
+<h2 id="2-5-literal">2.5 Literal</h2>
+<p><strong>Integer</strong></p>
+<ul>
+<li>Desimal <code>123</code>, heksadesimal <code>0xFF</code>, biner <code>0b1010</code>. Pemisah <code>_</code> boleh muncul <strong>tepat satu</strong>, di antara dua digit: <code>1_000</code> sah; <code>1_</code>, <code>1__0</code>, <code>0x_F</code>, <code>0xF_</code>, <code>0b_1</code> = <code>E0101</code>. (<code>_1</code> bukan literal angka: menurut §2.1 itu identifier yang sah, dan nama yang tidak dikenal dilaporkan <code>E0307</code>.) Awalan hanya huruf kecil <code>0x</code> dan <code>0b</code> (digit heksadesimal huruf besar atau kecil); <code>0XFF</code> dan <code>0B1</code> = <code>E0101</code>. Literal desimal tidak boleh diawali nol kecuali <code>0</code> itu sendiri (<code>007</code>, <code>0_7</code> = <code>E0101</code>; tidak ada oktal).</li>
+<li>Literal <strong>tidak bertipe</strong> sampai mendapat tipe dari konteks (§6.8). Nilainya <strong>MUST</strong> muat di tipe itu (<code>E0410</code>). Untuk <code>usize</code>, &quot;muat&quot; berarti muat di 32 bit, <code>[0, 4294967295]</code>, karena <code>usize</code> bisa 32 atau 64 bit (§7, D-105). Pesannya <code>literal value '4294967296' does not fit in usize (range [0, 4294967295])</code> dengan hint <code>usize may have only 32 bits on the target; use u64 for larger values</code>. Hint itu hanya untuk literal yang muat di <code>u64</code>, <code>[4294967296, 18446744073709551615]</code>. Literal negatif dan literal di atas <code>18446744073709551615</code> mendapat pesan rentang yang sama tanpa hint, seperti <code>u8</code> sampai <code>u64</code>: <code>literal value '-1' does not fit in usize (range [0, 4294967295])</code>. Untuk <code>f32</code> dan <code>f64</code> (§6.8), literal integer dibulatkan ke tipe itu seperti literal float (round-to-nearest-even), berapa pun panjangnya: <code>const g: f64 = 18446744073709551616;</code> bernilai 2^64, dan <code>const i: f32 = 16777217;</code> bernilai 16777216. Literal yang sesudah dibulatkan menjadi tak hingga = <code>E0410</code> dengan pesan literal float: <code>literal value '340282366920938463463374607431768211456' does not fit in f32 (its magnitude is above the largest finite f32)</code>.</li>
+<li><strong>Literal negatif:</strong> token <code>-</code> yang langsung menempel (tanpa spasi) ke literal angka, di posisi awal ekspresi atau setelah operator/tanda baca, membentuk literal negatif: <code>-5</code>, <code>-0x10</code>, <code>-1.5</code>. Selain bentuk ini, <code>-</code> sendirian adalah <code>E0102</code>.</li>
+</ul>
+<p><strong>Float</strong></p>
+<ul>
+<li><code>digit+ &quot;.&quot; digit+ [ (&quot;e&quot;|&quot;E&quot;) [&quot;+&quot;|&quot;-&quot;] digit+ ]</code>, contoh <code>1.5</code>, <code>0.25</code>, <code>6.02e23</code>. Titik dan digit di kedua sisi wajib.</li>
+<li>Tidak ada literal <code>NaN</code> atau <code>inf</code>.</li>
+<li>Nilainya dibulatkan ke tipe dari konteks (round-to-nearest-even) dan <strong>MUST</strong> muat (<code>E0410</code>, D-105): literal yang sesudah dibulatkan menjadi tak hingga ditolak (<code>literal value '1.0e39' does not fit in f32 (its magnitude is above the largest finite f32)</code>), begitu pula literal bukan nol yang menjadi nol (<code>literal value '1.0e-50' does not fit in f32 (it would round to zero)</code>). Pembulatan biasa sah: <code>0.1</code>, dan nilai subnormal yang bukan nol. Literal yang ditulis nol (<code>0.0</code>, <code>-0.0</code>) sah. Aturan ini berlaku di semua posisi, termasuk <code>immune</code>.</li>
+<li>Nilai sesudah pembulatan langsung ke tipe adalah <strong>satu-satunya</strong> nilai literal: dipakai untuk <code>E0410</code>, untuk nilai <code>immune</code>, dan di program. Literal tidak pernah dibulatkan dua kali (misalnya ke <code>f64</code> lalu ke <code>f32</code>): <code>const a: f32 = 1.00000005960464477550;</code> bernilai 1.00000011920928955078125, bukan 1.0; <code>340282356779733661637539395458142568447.0</code> sebagai <code>f32</code> adalah <code>f32</code> terbesar yang finite; titik tengahnya <code>340282356779733661637539395458142568448.0</code> dibulatkan ke genap, menjadi tak hingga, dan ditolak (<code>E0410</code>).</li>
+</ul>
+<p><strong>Bool</strong>: <code>true</code>, <code>false</code>.</p>
+<p><strong>Karakter</strong>: <code>'a'</code>, bertipe <code>u8</code>, hanya ASCII. Escape: <code>\n \t \r \0 \\ \' \&quot;</code> dan <code>\xHH</code> (<code>HH</code> ≤ <code>7F</code>).</p>
+<p><strong>String</strong>: <code>&quot;...&quot;</code>, isi UTF-8, escape sama dengan karakter ditambah <code>\xHH</code> penuh (<code>00</code>–<code>FF</code>). Tipe string literal ditentukan konteks (§8.4): <code>[]u8</code> atau <code>[N]u8</code> dengan <code>N</code> sama dengan jumlah byte persis. Isinya disimpan di memori read-only statis. Escape yang salah adalah satu <code>E0101</code> per escape. Di string literal posisinya adalah <code>\</code> escape itu, sehingga dua escape salah di satu string dilaporkan di dua posisi. Pesannya <code>invalid escape sequence '\q'</code> untuk karakter yang tercetak, atau <code>invalid escape sequence: '\' followed by '\u200e'</code> untuk karakter yang tidak tercetak, tanpa hint. <code>\x</code> yang tidak diikuti dua digit heksadesimal adalah <code>invalid hex escape in string literal</code> dengan hint <code>write \x and two hex digits, \x00 to \xFF</code>, dan karakter sesudah <code>\x</code> tetap bagian string. Di literal karakter semua kesalahan dilaporkan di awal literal. Escape salah di string tanpa hint, berbeda dari literal karakter, dicatat untuk v0.0.3 (RV-v0.0.2-25).</p>
+<h2 id="2-6-komentar">2.6 Komentar</h2>
+<ul>
+<li>Hanya <code>//</code> sampai akhir baris.</li>
+<li>Tidak ada komentar blok dan tidak ada komentar bersarang.</li>
+</ul>
+<h2 id="2-7-pemisah">2.7 Pemisah</h2>
+<ul>
+<li>Statement dan deklarasi diakhiri <code>;</code> kecuali yang diakhiri blok <code>{ }</code> (fungsi, <code>type</code>, <code>if</code>, <code>match</code>, loop, <code>test</code>).</li>
+<li>Baris baru tidak punya arti. Tidak ada penyisipan <code>;</code> otomatis.</li>
+<li>Daftar (field, varian, argumen, elemen array) dipisah <code>,</code>. Koma di akhir daftar boleh.</li>
+</ul>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.id.html">Install</a>
+        <a href="../docs.id.html">Docs</a>
+        <a href="../support.id.html">Support</a>
+        <a href="../community.id.html">Community</a>
+        <a href="../blog.id.html">Blog</a>
+        <a href="../devlog.id.html">DevLog</a>
+        <a class="footer-rss" href="../feed.id.xml" type="application/rss+xml" title="Feed RSS DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

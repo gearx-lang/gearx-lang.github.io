@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevLog - Gear-X</title>
+  <link rel="icon" type="image/png" href="assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="Gear-X DevLog RSS" href="feed.xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <a class="nav-link" href="install.html">Install</a>
+          <a class="nav-link" href="docs.html">Documentation</a>
+          <a class="nav-link" href="support.html">Support</a>
+        </div>
+        <a class="brand-center" href="index.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="community.html">Community</a>
+          <a class="nav-link" href="blog.html">Blog</a>
+          <a class="nav-link active" href="devlog.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <div class="sidebar-section-title">Changelog</div>
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="#beta-release-v0-0-1">Beta Release v0.0.1</a></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="gear-x-devlog">Gear-X DevLog</h1>
+<p>A record of changes to the Gear-X language and compiler over time.</p>
+<h2 id="beta-release-v0-0-1">Beta Release v0.0.1</h2>
+<h3 id="december-2-2026">December 2, 2026</h3>
+<ul>
+<li>Errors for non-UTF-8 bytes in character literals are now reported at the start of the literal, matching other character literal errors.</li>
+</ul>
+<h3 id="november-30-2026">November 30, 2026</h3>
+<ul>
+<li>Checking of string contents, character literals, and comments was tightened. Escape errors are now reported at the <code>\</code> position, and a line break right after <code>\</code> ends the string.</li>
+<li>Bidirectional text direction characters inside strings and comments are handled safely in line with CVE-2021-42574 protection.</li>
+</ul>
+<h3 id="november-27-2026">November 27, 2026</h3>
+<ul>
+<li>Raw text direction characters in strings and comments are now rejected with <code>E0101</code>.</li>
+<li><code>u64</code> indices are never treated as safe without checks, and non-literal indices are considered able to overlap any other index.</li>
+<li>Build configuration was hardened: <code>build.out</code> segments starting with <code>-</code> or <code>@</code> are rejected, and the file path passed to the C compiler must be a valid relative or absolute path.</li>
+<li>Programs terminated by a signal now report exit code 128 + signal number instead of 255.</li>
+</ul>
+<h3 id="november-26-2026">November 26, 2026</h3>
+<ul>
+<li>The <code>E0410</code> hint for <code>usize</code> literals now only appears when the value fits in <code>u64</code>; negative values and values above <code>18446744073709551615</code> no longer get a misleading hint.</li>
+<li>The hint text for mixed-type operands in <code>E0412</code> was adjusted to match compiler behavior.</li>
+</ul>
+<h3 id="november-25-2026">November 25, 2026</h3>
+<ul>
+<li>Integer literals typed <code>f32</code> or <code>f64</code> are now rounded correctly regardless of length, and values that become infinite are reported as <code>E0410</code>.</li>
+<li>Float literals are rounded directly to the target type without double rounding.</li>
+<li><code>usize</code> operations inside <code>immune</code> are no longer computed with 64-bit width, and width-dependent operations are rejected with <code>E0440</code>.</li>
+<li>Hints for arithmetic and overflow operations were made more accurate for the operand types.</li>
+</ul>
+<h3 id="november-24-2026">November 24, 2026</h3>
+<ul>
+<li><code>usize</code> literals must fit in 32 bits; larger values are rejected with <code>E0410</code> and a suggestion to use <code>u64</code>.</li>
+<li>Float literals that overflow or become zero after rounding are rejected with <code>E0410</code>, including inside <code>immune</code>.</li>
+<li>Conversion hints for mixed-type operands now name the correct conversion function for the left operand, then the right.</li>
+<li>Saturating and checked arithmetic operators on <code>usize</code> and float, as well as some narrowing float conversions, are temporarily rejected with <code>E0290</code> until the next release.</li>
+</ul>
+<h3 id="november-23-2026">November 23, 2026</h3>
+<ul>
+<li>Conversion hints on <code>E0412</code> now only appear for bool, enum, struct, and union.</li>
+<li>Using <code>wrap</code> and <code>bitcast</code> with floats, and unsupported <code>narrow</code> cases, are reported with <code>E0412</code>; converting to the same type uses <code>E0450</code>.</li>
+<li>The error message for <code>#[blueprint]</code> was fixed to say it is not available yet rather than not available in v0.1.</li>
+<li>Integer type names only accept canonical spelling; names like <code>u08</code> are rejected with a hint for the correct spelling.</li>
+<li>Error messages for <code>return error</code>, built-in module names, and unknown error variants were made clearer.</li>
+</ul>
+<h3 id="november-22-2026">November 22, 2026</h3>
+<ul>
+<li>The <code>std</code> module name and conflicting built-in names are now reported with <code>E0308</code> and a hint.</li>
+<li>The hint on <code>E0105</code> no longer points users to <code>#[blueprint]</code>.</li>
+<li>A binding of the wrong type in <code>return error e;</code> is reported as <code>E0620</code>.</li>
+<li>Duplicate source variants in <code>surface</code> are reported as <code>E0611</code>, <code>#[sail]</code> is rejected with <code>E0290</code>, and <code>#!</code> produces only one error.</li>
+<li>The hint for build error <code>E0706</code> now mentions a possible compiler bug or C compiler limitation.</li>
+</ul>
+<h3 id="november-21-2026">November 21, 2026</h3>
+<ul>
+<li>The language was cleaned up: <code>pub</code> is a new keyword and visibility is private by default.</li>
+<li><code>ok</code> and <code>err</code> are no longer keywords and can be used as ordinary names.</li>
+<li><code>#[blueprint]</code> is limited to the memory domain only.</li>
+<li>The entry point must be written as <code>pub fn main</code>.</li>
+<li>The <code>wrap</code> conversion function replaces <code>trunc</code>.</li>
+<li>Visibility rules for fields, variants, error sets, and cross-module construction were clarified, including error codes <code>E0201</code>, <code>E0305</code>, <code>E0503</code>, <code>E0613</code>, and <code>E0705</code>.</li>
+<li>All code examples were updated to follow the new rules.</li>
+</ul>
+<h3 id="november-19-2026">November 19, 2026</h3>
+<ul>
+<li>The language specification document was cleaned up and its filename simplified.</li>
+<li><code>immune</code> rules were clarified, including read-only memory guarantees and use inside functions.</li>
+<li><code>const</code> is only allowed inside functions; top-level <code>const</code> is rejected with <code>E0201</code>.</li>
+<li><code>match</code> handling for <code>T ? E</code> results was clarified, and unknown error variants are now reported as <code>E0425</code>.</li>
+<li>Built-in error sets got stricter rules, including rejection of <code>[]E</code> with <code>E0427</code>.</li>
+</ul>
+<h3 id="early-language-history-v1-through-v8-5">Early language history (v1 through v8.5)</h3>
+<ul>
+<li><strong>v8.5</strong> — The <code>Inject</code> keyword replaces <code>Injct</code>. User-defined error sets were detailed, including cross-module construction, error payloads, and error variant patterns.</li>
+<li><strong>v8.4</strong> — Unions were detailed: recursion checks, cross-module construction, <code>immune</code> and <code>Inject</code> rules, and rejection of <code>void</code>/<code>never</code> in fields and error payloads.</li>
+<li><strong>v8.3</strong> — <code>E0102</code> for plain operators is detected by the checker.</li>
+<li><strong>v8.2</strong> — Four width conversion functions were defined: <code>widen</code>, <code>narrow</code>, <code>trunc</code>, and <code>bitcast</code>. <code>usize</code> is valid on 32-bit and 64-bit targets.</li>
+<li><strong>v8.1</strong> — Evaluation order for referenced places and assignments was clarified; union construction requires exact argument types.</li>
+<li><strong>v8</strong> — Enums were detailed, enum values became <code>immune</code> constants, <code>Inject</code> for enums was added, and <code>match</code> arm rules were unified.</li>
+<li><strong>v7</strong> — Methods through <code>Inject</code> blocks, the <code>self</code> keyword, method calls, receiver reference access rules, and new error codes.</li>
+<li><strong>v6.1</strong> — Editorial cleanup for the <code>void</code> and <code>never</code> names.</li>
+<li><strong>v6</strong> — Structs in v0.0.2: field encapsulation, field assignment, <code>immune</code> struct types, and reserved field name restrictions.</li>
+<li><strong>v5</strong> — Modules only directly in <code>src/</code>, output directory rules, sources must be regular files, symlink rejection, and a nesting depth limit of 128.</li>
+<li><strong>v4.1</strong> — Module filename rules.</li>
+<li><strong>v4</strong> — The <code>#[...]</code> domain sigil replaces <code>^[blueprint]</code>, XOR becomes the <code>^</code> operator, and <code>&amp;</code>, <code>|</code>, <code>^</code> may not be mixed without parentheses.</li>
+<li><strong>v3.2 and v3.1</strong> — Small table adjustments and a few specification sentence corrections.</li>
+</ul>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="install.html">Install</a>
+        <a href="docs.html">Documentation</a>
+        <a href="support.html">Support</a>
+        <a href="community.html">Community</a>
+        <a href="blog.html">Blog</a>
+        <a href="devlog.html">DevLog</a>
+        <a class="footer-rss" href="feed.xml" type="application/rss+xml" title="RSS feed for DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/highlight.js"></script>
+  <script src="assets/language.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

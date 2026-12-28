@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Language Fundamentals - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="Gear-X DevLog RSS" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.html">Install</a>
+          <a class="nav-link active" href="../docs.html">Documentation</a>
+          <a class="nav-link" href="../support.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.html">Community</a>
+          <a class="nav-link" href="../blog.html">Blog</a>
+          <a class="nav-link" href="../devlog.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.html">Introduction</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.html">Gear-X Learning Guide</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Language Fundamentals</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#1-memulai">1. Getting started</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#2-leksikal">2. Lexical and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#3-tipe">3. Types and value bounds</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#4-fungsi">4. Functions and the end of a body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#5-binding">5. Bindings and names</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#6-operator">6. Integer operators</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#7-shift-logika">7. Bitwise, logic, and precedence</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#8-konversi">8. Explicit conversion</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#9-kontrol">9. Control flow and labels</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#10-panic">10. Main, never, and panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#11-error">11. Errors, propagation, and match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#12-output">12. Standard output</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#appendix-a-error-codes">Appendix A — Error codes</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, References (lend), Methods (Inject), and Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#2-declarations-and-literals">2. Declarations and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#3-copies-and-assignment-roots">3. Copies and assignment roots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#4-copy-parameters">4. Copy parameters</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#5-modifying-multiple-fields-and-whole-values">5. Modifying multiple fields and whole values</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#6-references-to-separate-fields">6. References to separate fields</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#7-immune-configuration-table-without-arrays">7. immune configuration table without arrays</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#8-two-module-flat-encapsulation">8. Two-module flat encapsulation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#9-returning-a-struct-with-built-in-errors">9. Returning a struct with built-in errors</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#10-failure-stops-the-literal">10. Failure stops the literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#11-evaluation-order-and-value-snapshots">11. Evaluation order and value snapshots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#a-diagnostics-checked">A. Diagnostics checked</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#12-methods-and-inject-blocks-on-struct">12. Methods and Inject blocks on struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#13-replacing-the-whole-self-value-and-field-place-chains-p-g-f">13. Replacing the whole self value and field place chains (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#14-cross-module-methods-and-related-functions">14. Cross-module methods and related functions</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#15-enum-comparison-match-and-immune">15. enum, ==/!= comparison, match, and immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#16-inject-blocks-on-enum-and-cross-module-qualification-module-enum-variant">16. Inject blocks on enum and cross-module qualification (module.Enum.Variant)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Language Specification v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.html">0. Overview</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.html">1. Program Structure and Modules</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.html">2. Lexical</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.html">3. Types</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.html">4. Declarations</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.html">5. Bindings and Visibility</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.html">6. Expressions and Operators</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.html">7. Conversions</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.html">8. Arrays, Slices, and Indexing</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.html">9. Parameter References (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.html">10. Statements and Control</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.html">11. Error Handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.html">12. Standard Library, Testing, rotor.toml, and CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.html">14. Deferred and Reserved</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.html">15. Complete Examples</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.html">16. Diagnostics</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.html">Diagnostics &amp; Support Guide</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="language-fundamentals">Language Fundamentals</h1>
+<h2 id="table-of-contents">Table of contents</h2>
+<ul>
+<li><a href="#1-memulai">1. Getting started</a></li>
+<li><a href="#2-leksikal">2. Lexical and literals</a></li>
+<li><a href="#3-tipe">3. Types and value bounds</a></li>
+<li><a href="#4-fungsi">4. Functions and the end of a body</a></li>
+<li><a href="#5-binding">5. Bindings and names</a></li>
+<li><a href="#6-operator">6. Integer operators</a></li>
+<li><a href="#7-shift-logika">7. Bitwise, logic, and precedence</a></li>
+<li><a href="#8-konversi">8. Explicit conversion</a></li>
+<li><a href="#9-kontrol">9. Control flow and labels</a></li>
+<li><a href="#10-panic">10. Main, never, and panic</a></li>
+<li><a href="#11-error">11. Errors, propagation, and match</a></li>
+<li><a href="#12-output">12. Standard output</a></li>
+<li><a href="#lampiran-a--kode-error">Appendix A — Error codes</a></li>
+</ul>
+<h2 id="1-memulai">1. Getting started</h2>
+<p>A project requires rotor.toml and src/main.gex. The package name determines the executable name. <code>use std;</code> makes standard output available. The 0.0.x CLI version follows the tested release, not the spec draft number.</p>
+<p><strong>Syntax.</strong> Use <code>pub fn main() -&gt; void ? std.IoE</code> when output can fail. The <code>void</code> success value does not need to be written.</p>
+<p>Example <code>rotor.toml</code> configuration:</p>
+<pre><code class="language-toml">[package]
+name = &quot;qa&quot;
+version = &quot;0.0.1&quot;
+
+[build]
+entry = &quot;src/main.gex&quot;
+cc = &quot;/usr/bin/gcc&quot;
+cflags = &quot;-O0&quot;
+out = &quot;build&quot;
+</code></pre>
+<p><strong>Example.</strong></p>
+<pre><code class="language-gex">use std;
+
+pub fn main() -&gt; void ? std.IoE {
+    std.print(&quot;hello, gear-x\n&quot;)?;
+    return;
+}
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">hello, gear-x
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Rejected by the compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0307
+pub fn main() -&gt; void ? std.IoE {
+    std.print(&quot;x&quot;)?;
+}
+</code></pre>
+<p>Compiler error message:</p>
+<pre><code class="language-text">src/main.gex:2:24: error[E0307]: module &quot;std&quot; is used without 'use std;'
+    hint: add 'use std;' at the top of the file
+</code></pre>
+<p><strong>Under the hood.</strong> C forms a main shim, calls the Gear-X function, then calls <code>_Exit(0)</code> on success or <code>_Exit(1)</code> on error.</p>
+<p><strong>Note.</strong> The five required package/build configuration keys must be present; <code>out</code> in this example is always <code>build</code>. The version number is package metadata.</p>
+<h2 id="2-leksikal">2. Lexical and literals</h2>
+<p>Identifiers are ASCII and case-sensitive. Files are stored as UTF-8 without BOM; Unicode may appear in strings and comments. Escapes state bytes explicitly.</p>
+<p><strong>Syntax.</strong> Characters use single quotes, strings use double quotes. Comments use <code>//</code>. A character literal is always an ASCII u8. Numbers may use a single <code>_</code> between two digits.</p>
+<p><strong>Example.</strong></p>
+<pre><code class="language-gex">use std;
+pub fn main() -&gt; void ? std.IoE {
+    const code: u8 = '\x41';
+    std.print(&quot;Halo, dunia: é\\n&quot;)?;
+    std.print_uint(widen(code))?;
+    std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">Halo, dunia: é\n65
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Rejected by the compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0101
+pub fn main() -&gt; void {
+    const value: u8 = 1__0;
+}
+</code></pre>
+<p>Compiler error message:</p>
+<pre><code class="language-text">src/main.gex:3:23: error[E0101]: '_' in 1__0 does not stand alone between two digits
+    hint: write one '_' at a time, between two digits, as in 1_000 or 0xFFFF_FFFF
+</code></pre>
+<p><strong>Under the hood.</strong> C strings store bytes with an explicit length; a NUL byte is not an end-of-output marker.</p>
+<p><strong>Note.</strong> The output above intentionally contains two backslash-and-n characters before 65. Files that are not UTF-8 are still accepted along some paths: see QA-0.0.1-001; that is a bug, not permitted syntax.</p>
+<p><a href="qa-0.0.1-001.html">UTF-8 finding QA-0.0.1-001</a>.</p>
+<h2 id="3-tipe">3. Types and value bounds</h2>
+<p>uN is available for N=1..64; signed types are available as i8/i16/i32/i64. There are no implicit conversions. Annotations make value ranges checkable before runtime.</p>
+<p><strong>Syntax.</strong> u7 covers 0..127, i8 covers -128..127. bool, void, and never have roles distinct from integers.</p>
+<p><strong>Example.</strong></p>
+<pre><code class="language-gex">use std;
+pub fn main() -&gt; void ? std.IoE {
+    const bits: u7 = 127;
+    const low: i8 = -128;
+    std.print_uint(widen(bits))?; std.print(&quot;\n&quot;)?;
+    std.print_int(widen(low))?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">127
+-128
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Rejected by the compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0410
+pub fn main() -&gt; void {
+    const value: u7 = 128;
+}
+</code></pre>
+<p>Compiler error message:</p>
+<pre><code class="language-text">src/main.gex:3:23: error[E0410]: literal value '128' does not fit in u7 (range [0, 127])
+</code></pre>
+<p><strong>Under the hood.</strong> uN uses a matching C container and restricts operations that need it to N bits.</p>
+<p><strong>Note.</strong> Literal values outside the range are rejected before C is built. QA numeric testing covers all 68 integer types.</p>
+<h2 id="4-fungsi">4. Functions and the end of a body</h2>
+<p>Top-level functions are private by default; add <code>pub</code> to make a function usable from another module. A value-returning function must return a value along all paths; a void function may reach the end of its body as success.</p>
+<p><strong>Syntax.</strong> Parameters are written name: T; the result follows -&gt;. Values from function calls must not be discarded without a rule that permits it.</p>
+<p><strong>Example.</strong></p>
+<pre><code class="language-gex">use std;
+fn twice(value: u8) -&gt; u8 { return value +% value; }
+fn empty() -&gt; void {}
+pub fn main() -&gt; void ? std.IoE { empty(); std.print_uint(widen(twice(9)))?; std.print(&quot;\n&quot;)?; }
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">18
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Rejected by the compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0510
+fn value(flag: bool) -&gt; u8 { if flag { return 1; } }
+pub fn main() -&gt; void {
+    
+}
+</code></pre>
+<p>Compiler error message:</p>
+<pre><code class="language-text">src/main.gex:2:1: error[E0510]: function &quot;value&quot; must explicitly return a value along all execution paths
+    hint: add return statement before the end of the function body
+</code></pre>
+<p><strong>Under the hood.</strong> Named C functions are prefixed with package/module names; private functions (without <code>pub</code>) become static.</p>
+<p><strong>Note.</strong> Recursion is not certified in v0.0.1. RFC-003 is still a draft at this commit; no E0512 is active.</p>
+<h2 id="5-binding">5. Bindings and names</h2>
+<p>const cannot be reassigned; var can. Both must be initialized. The prohibition on shadowing prevents a name from silently changing meaning.</p>
+<p><strong>Syntax.</strong> Use <code>const name: T = value;</code> or <code>var name: T = value;</code>. Assignment uses <code>=</code>.</p>
+<p><strong>Example.</strong></p>
+<pre><code class="language-gex">use std;
+pub fn main() -&gt; void ? std.IoE {
+    const start: u16 = 4;
+    var value: u16 = start;
+    value = value +% 3;
+    std.print_uint(widen(value))?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">7
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Rejected by the compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0502
+pub fn main() -&gt; void {
+    const value: u8 = 1; value = 2;
+}
+</code></pre>
+<p>Compiler error message:</p>
+<pre><code class="language-text">src/main.gex:3:26: error[E0502]: cannot assign to immutable 'const' binding &quot;value&quot;
+</code></pre>
+<p><strong>Under the hood.</strong> Bindings become C local values; this example does not need the heap.</p>
+<p><strong>Note.</strong> Type inference requires clear context. An integer literal without context does not automatically become int like in C.</p>
+<h2 id="6-operator">6. Integer operators</h2>
+<p>The overflow choice must be written: % for wrap, | for saturation, ? for error. That choice changes the result and the cost.</p>
+<p><strong>Syntax.</strong> For addition, subtraction, multiplication: +% / -% / *%, +| / -| / *|, +? / -? / *?. Division and remainder use /? and %?.</p>
+<p><strong>Example.</strong></p>
+<pre><code class="language-gex">use std;
+
+fn explain(e: ArithE) -&gt; void ? std.IoE {
+    match e {
+        Overflow =&gt; std.print(&quot;O\n&quot;)?,
+        DivZero =&gt; std.print(&quot;D\n&quot;)?,
+        NotFinite =&gt; std.print(&quot;N\n&quot;)?,
+    }
+}
+
+pub fn main() -&gt; void ? std.IoE {
+    const value: u8 = 255;
+    std.print_uint(widen(value +% 1))?; std.print(&quot;\n&quot;)?;
+    std.print_uint(widen(value +| 1))?; std.print(&quot;\n&quot;)?;
+    match (value +? 1) { ok(_) =&gt; std.print(&quot;unexpected\n&quot;)?, err(e) =&gt; explain(e)?, }
+}
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">0
+255
+O
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Rejected by the compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0102
+pub fn main() -&gt; void {
+    const value: u8 = 1 + 2;
+}
+</code></pre>
+<p>Compiler error message:</p>
+<pre><code class="language-text">src/main.gex:3:25: error[E0102]: plain '+' operator is not allowed
+    hint: use '+%', '+|', '+?', or '+~'
+</code></pre>
+<p><strong>Under the hood.</strong> Wrap uses unsigned arithmetic/masking; saturation uses a clamping helper; checked carries an error tag. The QA report includes the C and assembly of the u32 function.</p>
+<p><strong>Note.</strong> The letter O in the example is printed by the explain helper for ArithE.Overflow. That is the example program's choice, not an automatic runtime error format.</p>
+<h2 id="7-shift-logika">7. Bitwise, logic, and precedence</h2>
+<p>Shift counts are bounded by the type so shifting does not depend on C's UB rules. Logical operators use and, or, and not so intentions are readable.</p>
+<p><strong>Syntax.</strong> For u8, a variable shift count must be u3. A uN that is not a power of two only accepts literal counts within range. Mixing and/or requires parentheses.</p>
+<p><strong>Example.</strong></p>
+<pre><code class="language-gex">use std;
+pub fn main() -&gt; void ? std.IoE {
+    const value: u8 = 128; const count: u3 = 1;
+    std.print_uint(widen(value &lt;&lt; count))?; std.print(&quot;\n&quot;)?;
+    std.print_bool((true and not false) or false)?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">0
+true
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Rejected by the compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0417
+pub fn main() -&gt; void {
+    const value: u8 = 1; const amount: u8 = 1; const result = value &lt;&lt; amount;
+}
+</code></pre>
+<p>Compiler error message:</p>
+<pre><code class="language-text">src/main.gex:3:72: error[E0417]: shift count type mismatch: shifting u8 requires u3, got u8
+</code></pre>
+<p><strong>Under the hood.</strong> Left shift on u8 is wrapated back to eight bits; 128 &lt;&lt; 1 yields 0.</p>
+<p><strong>Note.</strong> The right operand of and/or must not contain a function call, including functions that appear pure. Use a separate statement for explicit evaluation.</p>
+<h2 id="8-konversi">8. Explicit conversion</h2>
+<p>Implicit conversions are not allowed. widen guarantees every value of the source type fits; narrow checks the value at runtime; wrap takes the value modulo 2^N when the target type is narrower; bitcast preserves the bit pattern with different signedness.</p>
+<p><strong>Syntax.</strong> The result type is determined by context, for example a binding annotation or return. narrow returns a result with ArithE and must be handled. wrap is only valid when the target type is narrower, while widen and bitcast cannot fail.</p>
+<p><strong>Example.</strong></p>
+<pre><code class="language-gex">use std;
+
+fn explain(e: ArithE) -&gt; void ? std.IoE {
+    match e {
+        Overflow =&gt; std.print(&quot;O\n&quot;)?,
+        DivZero =&gt; std.print(&quot;D\n&quot;)?,
+        NotFinite =&gt; std.print(&quot;N\n&quot;)?,
+    }
+}
+
+fn small(value: u16) -&gt; u8 ? ArithE { return narrow(value)?; }
+pub fn main() -&gt; void ? std.IoE {
+    const negative: i8 = -1;
+    const extended: i16 = widen(negative);
+    const bits: u16 = bitcast(extended);
+    std.print_uint(widen(bits))?; std.print(&quot;\n&quot;)?;
+    match small(256) { ok(_) =&gt; std.print(&quot;unexpected\n&quot;)?, err(e) =&gt; explain(e)?, }
+}
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">65535
+O
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Rejected by the compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0450
+pub fn main() -&gt; void {
+    const value: u16 = 1; const result: u8 = widen(value);
+}
+</code></pre>
+<p>Compiler error message:</p>
+<pre><code class="language-text">src/main.gex:3:46: error[E0450]: illegal widen conversion from 'u16' to 'u8'
+    hint: widen is only legal when the target type is guaranteed to represent all source values without data loss
+</code></pre>
+<p><strong>Under the hood.</strong> The example i8(-1) to u16 through widen then bitcast yields 65535. bitcast preserves the bit pattern after sign-extension; for zero-extension, bitcast to u8 then widen.</p>
+<p><strong>Note.</strong> wrap is only valid when the target type is narrower than the source type; bitcast is only for signed and unsigned integers of the same bit width. The QA matrix tests all 4,624 type pairs.</p>
+<h2 id="9-kontrol">9. Control flow and labels</h2>
+<p>Ranges evaluate their bounds once from left to right. Labels are required to distinguish break/continue targets in nested loops.</p>
+<p><strong>Syntax.</strong> for uses the half-open interval a..b. Loops can be given <code>name:</code>; write <code>break name;</code> or <code>continue name;</code> for a clear target.</p>
+<p><strong>Example.</strong></p>
+<pre><code class="language-gex">use std;
+pub fn main() -&gt; void ? std.IoE {
+    var total: u16 = 0;
+    outer: for a: u8 in 0..3 {
+        inner: for b: u8 in 0..4 {
+            if b == 2 { continue inner; }
+            if a == 2 { break outer; }
+            total = total +% 1;
+        }
+    }
+    std.print_uint(widen(total))?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">6
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Rejected by the compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0560
+pub fn main() -&gt; void {
+    loop { loop { break; } }
+}
+</code></pre>
+<p>Compiler error message:</p>
+<pre><code class="language-text">src/main.gex:3:19: error[E0560]: break in nested loop requires a label
+    hint: specify target loop label: 'break label;'
+</code></pre>
+<p><strong>Under the hood.</strong> C stores the range bounds and uses labels for nested flow. Checked values are stored before use on subsequent paths.</p>
+<p><strong>Note.</strong> An empty range does not run the body. Unbounded loops are tested with a timeout; a deliberate timeout is not treated as a normal program exit.</p>
+<h2 id="10-panic">10. Main, never, and panic</h2>
+<p>panic stops immediately, without unwinding. The hosted shim and panic use _Exit so they do not trigger C flush/atexit.</p>
+<p><strong>Syntax.</strong> panic is a statement with a u32 code. main must be <code>pub</code>, takes no parameters, and may return void, void ? E, or never.</p>
+<p><strong>Example.</strong></p>
+<pre><code class="language-gex">pub fn main() -&gt; never {
+    panic(0x2a);
+}
+</code></pre>
+<p>stdout: empty (0 bytes).</p>
+<p>stderr:</p>
+<pre><code class="language-text">panic: 0x0000002a at src/main.gex:2:5
+</code></pre>
+<p>Exit: <code>101</code>.</p>
+<p><strong>Rejected by the compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0412
+pub fn main() -&gt; void {
+    const value: u64 = 4294967297; panic(value);
+}
+</code></pre>
+<p>Compiler error message:</p>
+<pre><code class="language-text">src/main.gex:3:42: error[E0412]: panic code must be u32, got u64
+    hint: use wrap(value) or narrow(value) to convert u64 to u32
+</code></pre>
+<p><strong>Under the hood.</strong> The runtime writes an eight-digit hex code and the source position to stderr, then calls <code>_Exit(101)</code>.</p>
+<p><strong>Note.</strong> This example intentionally exits 101. A nonzero value does not always mean a test failed; output must be compared with the case expectations.</p>
+<h2 id="11-error">11. Errors, propagation, and match</h2>
+<p>A closed error set makes failure paths visible. The ? operator only propagates an identical set; match handles success and failure branches explicitly.</p>
+<p><strong>Syntax.</strong> A signature is written <code>-&gt; T ? ArithE</code>. Use <code>(operation)?</code> for propagation or <code>match result { ok(v) =&gt; ..., err(e) =&gt; ... }</code> for handling.</p>
+<p><strong>Example.</strong></p>
+<pre><code class="language-gex">use std;
+
+fn explain(e: ArithE) -&gt; void ? std.IoE {
+    match e {
+        Overflow =&gt; std.print(&quot;O\n&quot;)?,
+        DivZero =&gt; std.print(&quot;D\n&quot;)?,
+        NotFinite =&gt; std.print(&quot;N\n&quot;)?,
+    }
+}
+
+fn increment(value: u8) -&gt; u8 ? ArithE { return (value +? 1)?; }
+pub fn main() -&gt; void ? std.IoE {
+    match increment(254) { ok(value) =&gt; { std.print_uint(widen(value))?; std.print(&quot;\n&quot;)?; }, err(e) =&gt; explain(e)?, }
+    match increment(255) { ok(_) =&gt; std.print(&quot;unexpected\n&quot;)?, err(e) =&gt; explain(e)?, }
+}
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">255
+O
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Rejected by the compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0602
+fn increment(value: u8) -&gt; u8 ? ArithE { return (value +? 1)?; }
+pub fn main() -&gt; void {
+    const value = increment(1);
+}
+</code></pre>
+<p>Compiler error message:</p>
+<pre><code class="language-text">src/main.gex:4:19: error[E0602]: fallible result of type 'u8 ? ArithE' cannot be stored directly in a binding
+    hint: handle immediately with '?', '?(Surface)', or 'match'
+</code></pre>
+<p><strong>Under the hood.</strong> C uses a result struct containing the value, error tag, and is_err. Propagation becomes a flag check and early return.</p>
+<p><strong>Note.</strong> The example main uses std.IoE, so ArithE is handled with match. User-defined error sets and surface are not certified in v0.0.1.</p>
+<h2 id="12-output">12. Standard output</h2>
+<p>Standard output uses typed functions. Programs do not write C format strings. A write failure becomes std.IoE.WriteFailed.</p>
+<p><strong>Syntax.</strong> std.print/std.eprint accept string literals; std.print_uint accepts u64, std.print_int accepts i64, std.print_bool accepts bool. Widen smaller integers explicitly.</p>
+<p><strong>Example.</strong></p>
+<pre><code class="language-gex">use std;
+pub fn main() -&gt; void ? std.IoE {
+    std.print(&quot;ok=&quot;)?; std.print_bool(true)?; std.print(&quot;\n&quot;)?;
+    std.eprint(&quot;catatan\n&quot;)?;
+}
+</code></pre>
+<p>stdout:</p>
+<pre><code class="language-text">ok=true
+</code></pre>
+<p>stderr:</p>
+<pre><code class="language-text">catatan
+</code></pre>
+<p>Exit: <code>0</code>.</p>
+<p><strong>Rejected by the compiler.</strong></p>
+<pre><code class="language-gex">// expect: E0412
+pub fn main() -&gt; void {
+    const value: u16 = 'A';
+}
+</code></pre>
+<p>Compiler error message:</p>
+<pre><code class="language-text">src/main.gex:3:5: error[E0412]: type mismatch in binding &quot;value&quot;: expected u16, got u8
+</code></pre>
+<p><strong>Under the hood.</strong> The hosted runtime uses repeated write calls, handling EINTR, partial writes, and failures. The integer formatter uses a local buffer and bounded snprintf.</p>
+<p><strong>Note.</strong> The following negative example shows the output type prerequisite: a character is always u8; assigning it directly to u16 is invalid. It is not a write-failure case. Write failures are tested in the system and memory areas.</p>
+<h2 id="appendix-a-error-codes">Appendix A — Error codes</h2>
+<p>This table contains the codes actually observed in the final suite's negative cases. It is not a copy of the entire draft catalog, which also includes features for later releases. Complete messages and positions are in each case's log; wording changes do not automatically change the code contract.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Rejected example case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E0101</td>
+<td><a href="../cases/v0.0.1/negative/153_literal_0/src/main.gex">negative/153_literal_0</a></td>
+</tr>
+<tr>
+<td>E0102</td>
+<td><a href="../cases/v0.0.1/negative/143_operator_1/src/main.gex">negative/143_operator_1</a></td>
+</tr>
+<tr>
+<td>E0103</td>
+<td><a href="../cases/v0.0.1/negative/147_operator_5/src/main.gex">negative/147_operator_5</a></td>
+</tr>
+<tr>
+<td>E0104</td>
+<td><a href="../cases/v0.0.1/negative/149_operator_7/src/main.gex">negative/149_operator_7</a></td>
+</tr>
+<tr>
+<td>E0105</td>
+<td><a href="../cases/v0.0.1/negative/150_operator_8/src/main.gex">negative/150_operator_8</a></td>
+</tr>
+<tr>
+<td>E0106</td>
+<td><a href="../cases/v0.0.1/negative/151_block_comment/src/main.gex">negative/151_block_comment</a></td>
+</tr>
+<tr>
+<td>E0231</td>
+<td><a href="../cases/v0.0.1/negative/262_if_expression_no_else/src/main.gex">negative/262_if_expression_no_else</a></td>
+</tr>
+<tr>
+<td>E0290</td>
+<td><a href="../cases/v0.0.1/negative/180_reserved_pg/src/main.gex">negative/180_reserved_pg</a></td>
+</tr>
+<tr>
+<td>E0301</td>
+<td><a href="../cases/v0.0.1/negative/231_no_visibility/src/main.gex">negative/231_no_visibility</a></td>
+</tr>
+<tr>
+<td>E0306</td>
+<td><a href="../cases/v0.0.1/negative/209_builtin_top_u1/src/main.gex">negative/209_builtin_top_u1</a></td>
+</tr>
+<tr>
+<td>E0307</td>
+<td><a href="../cases/v0.0.1/negative/234_underscore_digit_identifier/src/main.gex">negative/234_underscore_digit_identifier</a></td>
+</tr>
+<tr>
+<td>E0401</td>
+<td><a href="../cases/v0.0.1/negative/138_unknown_u65/src/main.gex">negative/138_unknown_u65</a></td>
+</tr>
+<tr>
+<td>E0403</td>
+<td><a href="../cases/v0.0.1/negative/237_no_context/src/main.gex">negative/237_no_context</a></td>
+</tr>
+<tr>
+<td>E0410</td>
+<td><a href="../cases/v0.0.1/negative/001_u1_above_max/src/main.gex">negative/001_u1_above_max</a></td>
+</tr>
+<tr>
+<td>E0412</td>
+<td><a href="../cases/v0.0.1/negative/240_different_types/src/main.gex">negative/240_different_types</a></td>
+</tr>
+<tr>
+<td>E0413</td>
+<td><a href="../cases/v0.0.1/negative/242_numeric_condition/src/main.gex">negative/242_numeric_condition</a></td>
+</tr>
+<tr>
+<td>E0416</td>
+<td><a href="../cases/v0.0.1/negative/243_signed_shift/src/main.gex">negative/243_signed_shift</a></td>
+</tr>
+<tr>
+<td>E0417</td>
+<td><a href="../cases/v0.0.1/negative/244_shift_wrong_type/src/main.gex">negative/244_shift_wrong_type</a></td>
+</tr>
+<tr>
+<td>E0450</td>
+<td><a href="../cases/v0.0.1/negative/247_bad_widen/src/main.gex">negative/247_bad_widen</a></td>
+</tr>
+<tr>
+<td>E0501</td>
+<td><a href="../cases/v0.0.1/negative/250_no_initializer/src/main.gex">negative/250_no_initializer</a></td>
+</tr>
+<tr>
+<td>E0502</td>
+<td><a href="../cases/v0.0.1/negative/251_assign_const/src/main.gex">negative/251_assign_const</a></td>
+</tr>
+<tr>
+<td>E0503</td>
+<td><a href="../cases/v0.0.1/negative/210_builtin_local_u1/src/main.gex">negative/210_builtin_local_u1</a></td>
+</tr>
+<tr>
+<td>E0510</td>
+<td><a href="../cases/v0.0.1/negative/255_missing_return/src/main.gex">negative/255_missing_return</a></td>
+</tr>
+<tr>
+<td>E0511</td>
+<td><a href="../cases/v0.0.1/negative/256_never_fallthrough/src/main.gex">negative/256_never_fallthrough</a></td>
+</tr>
+<tr>
+<td>E0520</td>
+<td><a href="../cases/v0.0.1/negative/258_logical_call_rhs/src/main.gex">negative/258_logical_call_rhs</a></td>
+</tr>
+<tr>
+<td>E0521</td>
+<td><a href="../cases/v0.0.1/negative/259_mixed_logic/src/main.gex">negative/259_mixed_logic</a></td>
+</tr>
+<tr>
+<td>E0522</td>
+<td><a href="../cases/v0.0.1/negative/260_comparison_chain/src/main.gex">negative/260_comparison_chain</a></td>
+</tr>
+<tr>
+<td>E0525</td>
+<td><a href="../cases/v0.0.1/negative/261_discard_return/src/main.gex">negative/261_discard_return</a></td>
+</tr>
+<tr>
+<td>E0560</td>
+<td><a href="../cases/v0.0.1/negative/263_break_outside/src/main.gex">negative/263_break_outside</a></td>
+</tr>
+<tr>
+<td>E0601</td>
+<td><a href="../cases/v0.0.1/negative/270_try_non_result/src/main.gex">negative/270_try_non_result</a></td>
+</tr>
+<tr>
+<td>E0602</td>
+<td><a href="../cases/v0.0.1/negative/271_unhandled_result/src/main.gex">negative/271_unhandled_result</a></td>
+</tr>
+<tr>
+<td>E0603</td>
+<td><a href="../cases/v0.0.1/negative/273_try_wrong_set/src/main.gex">negative/273_try_wrong_set</a></td>
+</tr>
+<tr>
+<td>E0605</td>
+<td><a href="../cases/v0.0.1/negative/274_try_in_infallible/src/main.gex">negative/274_try_in_infallible</a></td>
+</tr>
+<tr>
+<td>E0610</td>
+<td><a href="../cases/v0.0.1/negative/275_match_missing_arm/src/main.gex">negative/275_match_missing_arm</a></td>
+</tr>
+<tr>
+<td>E0611</td>
+<td><a href="../cases/v0.0.1/negative/276_match_duplicate_arm/src/main.gex">negative/276_match_duplicate_arm</a></td>
+</tr>
+<tr>
+<td>E0612</td>
+<td><a href="../cases/v0.0.1/negative/277_match_wildcard/src/main.gex">negative/277_match_wildcard</a></td>
+</tr>
+<tr>
+<td>E0620</td>
+<td><a href="../cases/v0.0.1/negative/280_return_error_wrong_set/src/main.gex">negative/280_return_error_wrong_set</a></td>
+</tr>
+<tr>
+<td>E0701</td>
+<td><a href="../cases/v0.0.1/driver/001_missing_name/src/main.gex">driver/001_missing_name</a></td>
+</tr>
+<tr>
+<td>E0702</td>
+<td><a href="../cases/v0.0.1/driver/006_unknown_key/src/main.gex">driver/006_unknown_key</a></td>
+</tr>
+<tr>
+<td>E0703</td>
+<td><a href="../cases/v0.0.1/driver/009_cc_absent/src/main.gex">driver/009_cc_absent</a></td>
+</tr>
+<tr>
+<td>E0704</td>
+<td><a href="../cases/v0.0.1/driver/011_entry_absent/src/main.gex">driver/011_entry_absent</a></td>
+</tr>
+<tr>
+<td>E0705</td>
+<td><a href="../cases/v0.0.1/negative/281_private_main/src/main.gex">negative/281_private_main</a></td>
+</tr>
+<tr>
+<td>E0706</td>
+<td><a href="../cases/v0.0.1/driver/010_cc_rejects/src/main.gex">driver/010_cc_rejects</a></td>
+</tr>
+</tbody>
+</table></div>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.html">Install</a>
+        <a href="../docs.html">Documentation</a>
+        <a href="../support.html">Support</a>
+        <a href="../community.html">Community</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../devlog.html">DevLog</a>
+        <a class="footer-rss" href="../feed.xml" type="application/rss+xml" title="RSS feed for DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

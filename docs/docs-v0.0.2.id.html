@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Struct, Referensi (lend), Method (Inject), dan Enum - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="DevLog Gear-X RSS" href="../feed.id.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Navigasi Utama">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.id.html">Install</a>
+          <a class="nav-link active" href="../docs.id.html">Docs</a>
+          <a class="nav-link" href="../support.id.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.id.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.id.html">Community</a>
+          <a class="nav-link" href="../blog.id.html">Blog</a>
+          <a class="nav-link" href="../devlog.id.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.id.html">Pengantar</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.id.html">Panduan Belajar Gear-X</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.id.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.id.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Materi Dasar Bahasa</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#1-memulai">1. Memulai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#2-leksikal">2. Leksikal dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#3-tipe">3. Tipe dan batas nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#4-fungsi">4. Fungsi dan akhir body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#5-binding">5. Binding dan nama</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#6-operator">6. Operator integer</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#7-shift-logika">7. Bitwise, logika, dan presedensi</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#8-konversi">8. Konversi eksplisit</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#9-kontrol">9. Kontrol alur dan label</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#10-panic">10. Main, never, dan panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#11-error">11. Error, propagasi, dan match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#12-output">12. Output standar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#lampiran-a-kode-error">Lampiran A — Kode error</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, Referensi (lend), Method (Inject), dan Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#2-deklarasi-dan-literal">2. Deklarasi dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#3-salinan-dan-akar-assignment">3. Salinan dan akar assignment</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#4-parameter-salinan">4. Parameter salinan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#5-mengubah-beberapa-field-dan-seluruh-nilai">5. Mengubah beberapa field dan seluruh nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#6-referensi-field-yang-terpisah">6. Referensi field yang terpisah</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#7-tabel-konfigurasi-immune-tanpa-array">7. Tabel konfigurasi immune tanpa array</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#8-enkapsulasi-dua-modul-datar">8. Enkapsulasi dua modul datar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#9-mengembalikan-struct-dengan-error-bawaan">9. Mengembalikan struct dengan error bawaan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#10-kegagalan-menghentikan-literal">10. Kegagalan menghentikan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#11-urutan-evaluasi-dan-snapshot-nilai">11. Urutan evaluasi dan snapshot nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#a-diagnostik-yang-diperiksa">A. Diagnostik yang diperiksa</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#12-method-dan-blok-inject-pada-struct">12. Method dan blok Inject pada struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#13-penggantian-seluruh-nilai-self-dan-rantai-tempat-field-p-g-f">13. Penggantian seluruh nilai self dan rantai tempat field (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#14-method-dan-fungsi-terkait-lintas-modul">14. Method dan fungsi terkait lintas modul</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#15-enum-perbandingan-match-dan-immune">15. enum, perbandingan ==/!=, match, dan immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#16-blok-inject-pada-enum-dan-kualifikasi-lintas-modul-modul-enum-varian">16. Blok Inject pada enum dan kualifikasi lintas modul (modul.Enum.Varian)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Spesifikasi Bahasa v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.id.html">0. Ringkasan</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.id.html">1. Struktur program dan modul</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.id.html">2. Leksikal</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.id.html">3. Tipe</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.id.html">4. Deklarasi</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.id.html">5. Binding dan visibilitas</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.id.html">6. Ekspresi dan operator</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.id.html">7. Konversi</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.id.html">8. Array, slice, indeks</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.id.html">9. Referensi Parameter (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.id.html">10. Statement dan kontrol</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.id.html">11. Error handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.id.html">12. Library standar, test, rotor.toml, CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.id.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.id.html">14. Ditunda dan dicadangkan</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.id.html">15. Contoh lengkap</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.id.html">16. Diagnostik</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.id.html">Panduan Diagnostik &amp; Dukungan</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="struct-referensi-lend-method-inject-dan-enum">Struct, Referensi (lend), Method (Inject), dan Enum</h1>
+<h2 id="2-deklarasi-dan-literal">2. Deklarasi dan literal</h2>
+<p>Setiap field bersifat privat secara default; tulis <code>pub</code> pada field yang boleh diakses dari modul lain. Literal mengisi seluruh field tepat sekali.</p>
+<pre><code class="language-gex">use std;
+pub type User struct {
+    pub id: u32,
+    name_len: u8,
+}
+pub fn main() -&gt; void ? std.IoE {
+const u = User { id: 7, name_len: 3 };
+std.print_uint(widen(u.id))?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">7
+</code></pre>
+<h2 id="3-salinan-dan-akar-assignment">3. Salinan dan akar assignment</h2>
+<p><code>var q = p</code> membuat nilai salinan. Mengubah q tidak mengubah p. Assignment field maupun seluruh struct memerlukan akar var atau parameter lend mut. Tidak ada salin-ubah atau default.</p>
+<pre><code class="language-gex">use std;
+pub type Point struct { pub x: u64, pub y: u64 }
+pub fn main() -&gt; void ? std.IoE {
+var p = Point { x: 1, y: 2 };
+var q = p; q.x = 5;
+p = Point { x: 8, y: 9 };
+std.print_uint(p.x)?; std.print(&quot; &quot;)?;
+std.print_uint(q.x)?; std.print(&quot; &quot;)?;
+std.print_uint(q.y)?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">8 5 2
+</code></pre>
+<h2 id="4-parameter-salinan">4. Parameter salinan</h2>
+<p>Parameter biasa disalin dan tidak dapat diubah lewat nama parameter. Jika ingin mengedit salinan, buat var lokal secara eksplisit. Jika ingin mengubah pemanggil, gunakan lend mut pada signature dan call site.</p>
+<pre><code class="language-gex">use std;
+pub type Point struct { pub x: u64, pub y: u64 }
+fn change(p: Point) -&gt; Point { var local = p; local.x = 9; return local; }
+pub fn main() -&gt; void ? std.IoE {
+const p = Point { x: 5, y: 6 };
+const q = change(p);
+std.print_uint(p.x)?; std.print(&quot; &quot;)?;
+std.print_uint(q.x)?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">5 9
+</code></pre>
+<h2 id="5-mengubah-beberapa-field-dan-seluruh-nilai">5. Mengubah beberapa field dan seluruh nilai</h2>
+<p>Referensi hanya berlaku untuk parameter dan hanya selama pemanggilan. Fungsi <code>tune</code> meneruskan referensi tulis ke tiap field; <code>replace</code> mengganti seluruh nilai. Ini aturan akses, bukan model pengelolaan memori.</p>
+<pre><code class="language-gex">use std;
+pub type Point struct { pub x: u64, pub y: u64 }
+fn bump(x: lend mut u64) -&gt; void { x = x +% 1; }
+fn tune(p: lend mut Point) -&gt; void { bump(lend mut p.x); bump(lend mut p.y); }
+fn replace(p: lend mut Point) -&gt; void { p = Point { x: p.x +% 1, y: p.y +% 1 }; }
+pub fn main() -&gt; void ? std.IoE {
+var p = Point { x: 3, y: 8 };
+tune(lend mut p);
+replace(lend mut p);
+std.print_uint(p.x)?; std.print(&quot; &quot;)?;
+std.print_uint(p.y)?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">5 10
+</code></pre>
+<h2 id="6-referensi-field-yang-terpisah">6. Referensi field yang terpisah</h2>
+<p>Jalur <code>p.x</code> dan <code>p.y</code> terpisah sehingga satu boleh direferensikan untuk ditulis (<code>lend mut</code>) sambil lainnya dibaca (<code>lend</code>). Mereferensikan seluruh <code>p</code> bersamaan dengan <code>p.x</code> ditolak E0554. Tempat sementara ditolak E0553; akar <code>const</code> atau parameter salinan untuk <code>lend mut</code> ditolak E0550.</p>
+<pre><code class="language-gex">use std;
+pub type Point struct { pub x: u64, pub y: u64 }
+fn f(x: lend mut u64, y: lend u64) -&gt; void { x = x +% y; }
+pub fn main() -&gt; void ? std.IoE {
+var p = Point { x: 1, y: 2 };
+f(lend mut p.x, lend p.y);
+std.print_uint(p.x)?; std.print(&quot; &quot;)?;
+std.print_uint(p.y)?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">3 2
+</code></pre>
+<h2 id="7-tabel-konfigurasi-immune-tanpa-array">7. Tabel konfigurasi immune tanpa array</h2>
+<p>Table memuat dua konfigurasi bernama, bukan array. Semua initializer dihitung saat kompilasi. C menyimpan CONFIG dan NEXT_TIMEOUT sebagai static const; var live adalah salinan yang boleh diubah. Perubahan live tidak mengubah CONFIG.</p>
+<pre><code class="language-gex">use std;
+pub type Limits struct { pub retries: u8, pub timeout: u64 }
+pub type Config struct { pub port: u16, pub limits: Limits }
+pub type Table struct { pub development: Config, pub production: Config }
+pub immune CONFIG: Table = Table {
+    development: Config { port: 8080, limits: Limits { retries: 2, timeout: 10 } },
+    production: Config { port: 443, limits: Limits { retries: 4, timeout: 30 } },
+};
+pub immune NEXT_TIMEOUT: u64 = CONFIG.production.limits.timeout +% 1;
+fn tune(c: lend mut Config) -&gt; void {
+    c.limits.retries = c.limits.retries +| 1;
+    c.limits.timeout = NEXT_TIMEOUT;
+}
+pub fn main() -&gt; void ? std.IoE {
+    var live = CONFIG.production;
+    tune(lend mut live);
+    std.print_uint(widen(live.port))?; std.print(&quot; &quot;)?;
+    std.print_uint(widen(live.limits.retries))?; std.print(&quot; &quot;)?;
+    std.print_uint(live.limits.timeout)?; std.print(&quot; &quot;)?;
+    std.print_uint(CONFIG.production.limits.timeout)?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">443 5 31 30
+</code></pre>
+<h2 id="8-enkapsulasi-dua-modul-datar">8. Enkapsulasi dua modul datar</h2>
+<p>Simpan kedua file langsung di src. Pemanggil membuat Order melalui fungsi <code>pub</code> pemilik; field <code>stock</code> tetap privat (tanpa <code>pub</code>). Field id publik dapat diubah dan seluruh nilai sah boleh disalin walaupun memiliki field privat. Literal berfield privat dari modul lain ditolak E0432; baca/tulis privat ditolak E0305.</p>
+<pre><code class="language-gex">pub type Order struct { pub id: u64, stock: u64 }
+pub fn new_order(id: u64) -&gt; Order { return Order { id: id, stock: 7 }; }
+pub fn stock(o: lend Order) -&gt; u64 { return o.stock; }
+pub fn refill(o: lend mut Order) -&gt; void { o.stock = o.stock +% 1; o.id = o.id +% 1; }
+pub immune DEFAULT: Order = Order { id: 10, stock: 11 };
+</code></pre>
+<pre><code class="language-gex">use std;
+use order;
+pub fn main() -&gt; void ? std.IoE {
+    var o = order.new_order(5);
+    o.id = 20;
+    order.refill(lend mut o);
+    std.print_uint(o.id)?; std.print(&quot; &quot;)?;
+    std.print_uint(order.stock(lend o))?; std.print(&quot; &quot;)?;
+    o = order.DEFAULT;
+    const q = o;
+    o = order.new_order(40);
+    std.print_uint(q.id)?; std.print(&quot; &quot;)?;
+    std.print_uint(o.id)?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">21 8 10 40
+</code></pre>
+<h2 id="9-mengembalikan-struct-dengan-error-bawaan">9. Mengembalikan struct dengan error bawaan</h2>
+<p>Fungsi make mengembalikan Triple atau ArithE. Tiap tanda ? di literal meneruskan kegagalan secara eksplisit. Trace mencatat urutan 1, 2, 3; program ini memilih jalur sukses. Tidak ada error buatan user atau surface.</p>
+<pre><code class="language-gex">use std;
+pub type Triple struct { pub a: u64, pub b: u64, pub c: u64 }
+fn step(trace: lend mut u64, id: u64, fail_at: u64) -&gt; u64 ? ArithE {
+    trace = (trace *% 10) +% id;
+    if id == fail_at { return error ArithE.Overflow; }
+    return id;
+}
+fn make(trace: lend mut u64, fail_at: u64) -&gt; Triple ? ArithE {
+    return Triple { a: step(lend mut trace, 1, fail_at)?, b: step(lend mut trace, 2, fail_at)?, c: step(lend mut trace, 3, fail_at)? };
+}
+pub fn main() -&gt; void ? std.IoE {
+var trace: u64 = 0;
+match make(lend mut trace, 0) {
+ ok(t) =&gt; { std.print_uint(t.a)?; std.print(&quot; &quot;)?;
+std.print_uint(t.b)?; std.print(&quot; &quot;)?;
+std.print_uint(t.c)?; std.print(&quot;\n&quot;)?; },
+ err(_) =&gt; { std.print(&quot;caught\n&quot;)?; },
+}
+std.print_uint(trace)?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">1 2 3
+123
+</code></pre>
+<h2 id="10-kegagalan-menghentikan-literal">10. Kegagalan menghentikan literal</h2>
+<p>Kasus ini sama bentuknya dengan contoh sebelumnya, tetapi step kedua gagal. Trace berhenti di 12: field ketiga tidak dievaluasi. Error ditangani match, sehingga main tetap keluar 0. Ini merupakan jalur kegagalan yang benar-benar dijalankan.</p>
+<pre><code class="language-gex">use std;
+pub type Triple struct { pub a: u64, pub b: u64, pub c: u64 }
+fn step(trace: lend mut u64, id: u64, fail_at: u64) -&gt; u64 ? ArithE {
+    trace = (trace *% 10) +% id;
+    if id == fail_at { return error ArithE.Overflow; }
+    return id;
+}
+fn make(trace: lend mut u64, fail_at: u64) -&gt; Triple ? ArithE {
+    return Triple { a: step(lend mut trace, 1, fail_at)?, b: step(lend mut trace, 2, fail_at)?, c: step(lend mut trace, 3, fail_at)? };
+}
+pub fn main() -&gt; void ? std.IoE {
+var trace: u64 = 0;
+match make(lend mut trace, 2) {
+ ok(t) =&gt; { std.print_uint(t.a)?; std.print(&quot; &quot;)?;
+std.print_uint(t.b)?; std.print(&quot; &quot;)?;
+std.print_uint(t.c)?; std.print(&quot;\n&quot;)?; },
+ err(_) =&gt; { std.print(&quot;caught\n&quot;)?; },
+}
+std.print_uint(trace)?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">caught
+12
+</code></pre>
+<h2 id="11-urutan-evaluasi-dan-snapshot-nilai">11. Urutan evaluasi dan snapshot nilai</h2>
+<p>a membaca x saat nilainya 5, lalu b mengubah x menjadi 6. Hasil harus 5 6 di semua profil. Urutan penulisan initializer menentukan evaluasi, bukan urutan deklarasi field.</p>
+<pre><code class="language-gex">use std;
+pub type Pair struct { pub a: u64, pub b: u64 }
+fn bump(x: lend mut u64) -&gt; u64 { x = x +% 1; return x; }
+pub fn main() -&gt; void ? std.IoE {
+var x: u64 = 5;
+const p = Pair { a: x, b: bump(lend mut x) };
+std.print_uint(p.a)?; std.print(&quot; &quot;)?;
+std.print_uint(p.b)?; std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">5 6
+</code></pre>
+<h2 id="a-diagnostik-yang-diperiksa">A. Diagnostik yang diperiksa</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kode</th>
+<th>Aturan dan contoh kasus negatif</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E0305 / E0432</td>
+<td>Akses privat / literal lintas modul: private_read, private_write, private_literal</td>
+</tr>
+<tr>
+<td>E0312</td>
+<td>Tipe privat dalam item publik: public_private_parameter, public_private_return, public_private_field, public_private_immune</td>
+</tr>
+<tr>
+<td>E0420 / E0421 / E0422</td>
+<td>Tipe rekursif, kosong, field ganda: decl_recursive_direct, decl_empty, decl_duplicate</td>
+</tr>
+<tr>
+<td>E0423</td>
+<td>Nama field bawaan: field_reserved_u8, field_reserved_ArithE; void/never saat ini E0201, usulan QA-0.0.2-003</td>
+</tr>
+<tr>
+<td>E0424 / E0290</td>
+<td>Array dalam komposit/immune dan align ditunda: decl_array, immune_array, decl_align; domain <code>#[...]</code> belum tersedia</td>
+</tr>
+<tr>
+<td>E0430 / E0410 / E0412 / E0414</td>
+<td>Field kurang, literal melampaui tipe, tipe berbeda, perbandingan struct: literal_missing, literal_overflow, literal_wrong_type, struct_compare_eq</td>
+</tr>
+<tr>
+<td>E0440 / E0441</td>
+<td>Immune tidak konstan / operasi checked gagal: immune_nonconstant, immune_checked_fail</td>
+</tr>
+<tr>
+<td>E0501 / E0502 / E0551</td>
+<td>Inisialisasi dan akar assignment: literal_no_init, assign_copy_field, assign_lend_field</td>
+</tr>
+<tr>
+<td>E0550 / E0552 / E0553 / E0554</td>
+<td>Akar referensi, kecocokan mode, tempat sementara, dan tumpang tindih akses parameter</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kasus negatif telah dicoba dikompilasi; tidak menghasilkan executable. <code>Point {}</code> ditolak E0201 karena grammar membutuhkan initializer, tetapi pesan “expected ;” kurang membantu.</p>
+<hr>
+<h2 id="12-method-dan-blok-inject-pada-struct">12. Method dan blok <code>Inject</code> pada <code>struct</code></h2>
+<p>Data tetap dideklarasikan di dalam <code>struct</code>, sedangkan fungsi terkait dan method dideklarasikan secara terpisah di dalam blok <code>Inject: NamaTipe { ... }</code> pada modul yang sama. Parameter penerima pertama ditulis <code>self: lend</code> (referensi baca) atau <code>self: lend mut</code> (referensi tulis). Di tempat pemanggilan, method dengan penerima <code>lend mut</code> wajib diawali keyword <code>mut</code> (<code>mut c.bump()</code>), sehingga pembaca langsung melihat kemungkinan perubahan nilai tanpa memeriksa deklarasi.</p>
+<pre><code class="language-gex">use std;
+
+pub type Counter struct {
+    value: u32,
+}
+
+Inject: Counter {
+    pub fn new() -&gt; Counter {
+        return Counter { value: 0 };
+    }
+
+    pub fn get(self: lend) -&gt; u32 {
+        return self.value;
+    }
+
+    pub fn bump(self: lend mut) -&gt; void ? ArithE {
+        self.value = (self.value +? 1)?;
+    }
+}
+
+fn free_get(c: lend Counter) -&gt; u32 {
+    return c.value;
+}
+
+fn free_bump(c: lend mut Counter) -&gt; void ? ArithE {
+    c.value = (c.value +? 1)?;
+}
+
+pub fn main() -&gt; void ? std.IoE {
+    var c = Counter.new();
+    const r1: u32 = match mut c.bump() { ok(_) =&gt; c.get(), err(_) =&gt; 0 };
+    const r2: u32 = match free_bump(lend mut c) { ok(_) =&gt; free_get(lend c), err(_) =&gt; 0 };
+    std.print_uint(widen(r1))?;
+    std.print(&quot; &quot;)?;
+    std.print_uint(widen(r2))?;
+    std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">1 2
+</code></pre>
+<h2 id="13-penggantian-seluruh-nilai-self-dan-rantai-tempat-field-p-g-f">13. Penggantian seluruh nilai <code>self</code> dan rantai tempat field (<code>p.g.f()</code>)</h2>
+<p>Di dalam method ber-<code>self: lend mut</code>, seluruh nilai penerima dapat diganti dengan <code>self = ...</code>, dan method dapat dipanggil langsung pada tempat field bersarang (<code>mut p.g.add_and_read(5)</code>).</p>
+<pre><code class="language-gex">use std;
+
+pub type Gauge struct {
+    level: u64,
+}
+
+Inject: Gauge {
+    pub fn new(v: u64) -&gt; Gauge {
+        return Gauge { level: v };
+    }
+
+    pub fn read(self: lend) -&gt; u64 {
+        return self.level;
+    }
+
+    pub fn reset(self: lend mut, v: u64) -&gt; void {
+        self = Gauge { level: v };
+    }
+
+    pub fn add_and_read(self: lend mut, delta: u64) -&gt; u64 {
+        self.level = self.level +% delta;
+        return self.read();
+    }
+}
+
+pub type Panel struct {
+    pub g: Gauge,
+}
+
+pub fn main() -&gt; void ? std.IoE {
+    var p = Panel { g: Gauge.new(10) };
+    const a = mut p.g.add_and_read(5);
+    mut p.g.reset(42);
+    const b = p.g.read();
+    std.print_uint(a)?;
+    std.print(&quot; &quot;)?;
+    std.print_uint(b)?;
+    std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">15 42
+</code></pre>
+<h2 id="14-method-dan-fungsi-terkait-lintas-modul">14. Method dan fungsi terkait lintas modul</h2>
+<p>Ketika <code>struct</code> memiliki field privat (tanpa <code>pub</code>), modul lain tidak dapat membuat literal secara langsung, tetapi dapat memanggil fungsi terkait <code>pub</code> (<code>account.Account.open(100)</code>) dan method <code>pub</code> (<code>mut acc.deposit(55)</code>, <code>acc.current()</code>).</p>
+<p><code>src/account.gex</code> dan <code>src/main.gex</code>.</p>
+<pre><code class="language-gex">pub type Account struct {
+    balance: u64,
+}
+
+Inject: Account {
+    pub fn open(initial: u64) -&gt; Account {
+        return Account { balance: initial };
+    }
+
+    pub fn current(self: lend) -&gt; u64 {
+        return self.balance;
+    }
+
+    pub fn deposit(self: lend mut, amount: u64) -&gt; u64 ? ArithE {
+        self.balance = (self.balance +? amount)?;
+        return self.balance;
+    }
+}
+</code></pre>
+<pre><code class="language-gex">use std;
+use account;
+
+pub fn main() -&gt; void ? std.IoE {
+    var acc = account.Account.open(100);
+    const after: u64 = match mut acc.deposit(55) {
+        ok(v) =&gt; v,
+        err(_) =&gt; 0,
+    };
+    std.print_uint(acc.current())?;
+    std.print(&quot; &quot;)?;
+    std.print_uint(after)?;
+    std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">155 155
+</code></pre>
+<h2 id="15-enum-perbandingan-match-dan-immune">15. <code>enum</code>, perbandingan <code>==</code>/<code>!=</code>, <code>match</code>, dan <code>immune</code></h2>
+<p><code>enum</code> menyatakan himpunan tertutup varian bernama tanpa payload dan tanpa nilai dasar numerik. Varian memiliki visibilitas yang sama dengan tipe <code>enum</code>-nya, dapat dipakai dalam konstanta <code>immune</code>, dibandingkan dengan <code>==</code> dan <code>!=</code> sesama tipe <code>enum</code>, serta dicocokkan secara lengkap dengan <code>match</code>.</p>
+<pre><code class="language-gex">use std;
+
+pub type Mode enum { Auto, Manual, Off }
+
+pub immune DEFAULT_MODE: Mode = Mode.Auto;
+pub immune IS_DEFAULT_AUTO: bool = DEFAULT_MODE == Mode.Auto;
+
+pub fn label(m: Mode) -&gt; u32 {
+    return match m {
+        Auto =&gt; 1,
+        Manual =&gt; 2,
+        Off =&gt; 3,
+    };
+}
+
+pub fn main() -&gt; void ? std.IoE {
+    const m = DEFAULT_MODE;
+    std.print_uint(widen(label(m)))?;
+    std.print(&quot; &quot;)?;
+    std.print_uint(widen(label(Mode.Off)))?;
+    std.print(&quot; &quot;)?;
+    std.print_bool(IS_DEFAULT_AUTO and (m != Mode.Manual))?;
+    std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">1 3 true
+</code></pre>
+<h2 id="16-blok-inject-pada-enum-dan-kualifikasi-lintas-modul-modul-enum-varian">16. Blok <code>Inject</code> pada <code>enum</code> dan kualifikasi lintas modul (<code>modul.Enum.Varian</code>)</h2>
+<p>Tipe <code>enum</code> juga mendukung blok <code>Inject</code> (selama nama fungsi tidak sama dengan nama varian — aturan P7, <code>E0315</code>). Di dalam method <code>self: lend</code>, <code>match self</code> mencocokkan nilai penerima secara langsung; di dalam method <code>self: lend mut</code>, <code>self = ...</code> mengubah varian di tempat pemanggil.</p>
+<p><code>src/device.gex</code> dan <code>src/main.gex</code>.</p>
+<pre><code class="language-gex">pub type State enum { Idle, Busy, Fault }
+
+Inject: State {
+    pub fn initial() -&gt; State {
+        return State.Idle;
+    }
+
+    pub fn code(self: lend) -&gt; u32 {
+        return match self {
+            Idle =&gt; 10,
+            Busy =&gt; 20,
+            Fault =&gt; 99,
+        };
+    }
+
+    pub fn step(self: lend mut) -&gt; void {
+        self = match self {
+            Idle =&gt; State.Busy,
+            Busy =&gt; State.Idle,
+            Fault =&gt; State.Fault,
+        };
+    }
+}
+</code></pre>
+<pre><code class="language-gex">use std;
+use device;
+
+pub immune BOOT_STATE: device.State = device.State.Idle;
+
+pub fn main() -&gt; void ? std.IoE {
+    var s = device.State.initial();
+    const c0 = BOOT_STATE.code();
+    mut s.step();
+    const c1 = s.code();
+    const is_busy: bool = s == device.State.Busy;
+    const arm_val: u32 = match s {
+        Idle =&gt; 1,
+        Busy =&gt; 2,
+        Fault =&gt; 3,
+    };
+    std.print_uint(widen(c0))?;
+    std.print(&quot; &quot;)?;
+    std.print_uint(widen(c1))?;
+    std.print(&quot; &quot;)?;
+    std.print_bool(is_busy)?;
+    std.print(&quot; &quot;)?;
+    std.print_uint(widen(arm_val))?;
+    std.print(&quot;\n&quot;)?;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">10 20 true 2
+</code></pre>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.id.html">Install</a>
+        <a href="../docs.id.html">Docs</a>
+        <a href="../support.id.html">Support</a>
+        <a href="../community.id.html">Community</a>
+        <a href="../blog.id.html">Blog</a>
+        <a href="../devlog.id.html">DevLog</a>
+        <a class="footer-rss" href="../feed.id.xml" type="application/rss+xml" title="Feed RSS DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

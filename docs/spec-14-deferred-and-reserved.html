@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>14. Deferred and Reserved - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="Gear-X DevLog RSS" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.html">Install</a>
+          <a class="nav-link active" href="../docs.html">Documentation</a>
+          <a class="nav-link" href="../support.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.html">Community</a>
+          <a class="nav-link" href="../blog.html">Blog</a>
+          <a class="nav-link" href="../devlog.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.html">Introduction</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.html">Gear-X Learning Guide</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Language Fundamentals</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#1-memulai">1. Getting started</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#2-leksikal">2. Lexical and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#3-tipe">3. Types and value bounds</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#4-fungsi">4. Functions and the end of a body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#5-binding">5. Bindings and names</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#6-operator">6. Integer operators</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#7-shift-logika">7. Bitwise, logic, and precedence</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#8-konversi">8. Explicit conversion</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#9-kontrol">9. Control flow and labels</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#10-panic">10. Main, never, and panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#11-error">11. Errors, propagation, and match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#12-output">12. Standard output</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#appendix-a-error-codes">Appendix A — Error codes</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, References (lend), Methods (Inject), and Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#2-declarations-and-literals">2. Declarations and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#3-copies-and-assignment-roots">3. Copies and assignment roots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#4-copy-parameters">4. Copy parameters</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#5-modifying-multiple-fields-and-whole-values">5. Modifying multiple fields and whole values</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#6-references-to-separate-fields">6. References to separate fields</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#7-immune-configuration-table-without-arrays">7. immune configuration table without arrays</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#8-two-module-flat-encapsulation">8. Two-module flat encapsulation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#9-returning-a-struct-with-built-in-errors">9. Returning a struct with built-in errors</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#10-failure-stops-the-literal">10. Failure stops the literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#11-evaluation-order-and-value-snapshots">11. Evaluation order and value snapshots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#a-diagnostics-checked">A. Diagnostics checked</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#12-methods-and-inject-blocks-on-struct">12. Methods and Inject blocks on struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#13-replacing-the-whole-self-value-and-field-place-chains-p-g-f">13. Replacing the whole self value and field place chains (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#14-cross-module-methods-and-related-functions">14. Cross-module methods and related functions</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#15-enum-comparison-match-and-immune">15. enum, ==/!= comparison, match, and immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#16-inject-blocks-on-enum-and-cross-module-qualification-module-enum-variant">16. Inject blocks on enum and cross-module qualification (module.Enum.Variant)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Language Specification v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.html">0. Overview</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.html">1. Program Structure and Modules</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.html">2. Lexical</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.html">3. Types</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.html">4. Declarations</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.html">5. Bindings and Visibility</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.html">6. Expressions and Operators</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.html">7. Conversions</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.html">8. Arrays, Slices, and Indexing</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.html">9. Parameter References (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.html">10. Statements and Control</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.html">11. Error Handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.html">12. Standard Library, Testing, rotor.toml, and CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link active" href="spec-14-deferred-and-reserved.html">14. Deferred and Reserved</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.html">15. Complete Examples</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.html">16. Diagnostics</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.html">Diagnostics &amp; Support Guide</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="14-deferred-and-reserved">14. Deferred and Reserved</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#[blueprint]</code> and full blueprint (<code>pg</code>, <code>layout</code>, <code>map</code>, <code>mmio</code>)</td>
+<td>blueprint RFC (v0.0.6), then v0.2+</td>
+<td>All <code>#[blueprint]</code> rejected with <code>E0290</code> in v0.1; <code>surface</code> is a top-level item (§11.5). Contextual memory words inside <code>#[blueprint]</code> (§2.3). Blueprint is where memory management is implemented (project identity document §3)</td>
+</tr>
+<tr>
+<td><code>collect</code></td>
+<td>Deferred</td>
+<td>The representation of an empty error slot has not been decided</td>
+</tr>
+<tr>
+<td>Ownership checker and memory ownership model</td>
+<td>Not planned</td>
+<td>Gear-X has no built-in memory model (project identity document §3). Additional checks enter only through an RFC approved by the owner</td>
+</tr>
+<tr>
+<td><code>lend</code> as a return value</td>
+<td>Deferred</td>
+<td>Needs an RFC approved by the owner: <code>lend</code> is a parameter access rule (§9), not a memory lifetime controller</td>
+</tr>
+<tr>
+<td>The words <code>ownership</code>, <code>own</code>, <code>linear</code>, <code>copy</code>, <code>move</code></td>
+<td>Freed</td>
+<td>Ordinary names; not a memory model. Future memory model keywords MUST be contextual inside <code>#[blueprint]</code> (§2.3)</td>
+</tr>
+<tr>
+<td><code>?[cleanup]</code></td>
+<td>Deferred</td>
+<td>Needs linear types; the meaning of <code>linear</code> has not been decided, so its schedule is not yet certain</td>
+</tr>
+<tr>
+<td><code>sail</code> / <code>anchor</code> / <code>row</code> / <code>cancel</code> (async)</td>
+<td>Deferred</td>
+<td>Fully reserved (§2.3); the async direction has not been decided (could be a third-party package)</td>
+</tr>
+<tr>
+<td>Domains <code>#[cpu]</code>, <code>#[os]</code></td>
+<td>v0.2+</td>
+<td>One sigil <code>#[...]</code> for all domains; <code>@</code> is not used. Rejected with <code>E0290</code>. <code>asm</code> is contextual inside <code>#[cpu]</code>. The <code>gpu</code> domain is removed from the plan</td>
+</tr>
+<tr>
+<td>Generics, <code>Opt(T)</code></td>
+<td>v0.2+</td>
+<td>In v0.1, write your own union</td>
+</tr>
+<tr>
+<td><code>budget</code>, <code>range</code> type, <code>secret</code>, <code>declassify</code></td>
+<td>v0.2+</td>
+<td>Fully reserved (§2.3)</td>
+</tr>
+<tr>
+<td><code>acute</code></td>
+<td>Deferred</td>
+<td>No definition yet</td>
+</tr>
+<tr>
+<td>FFI to C, <code>printf</code></td>
+<td>v0.2+</td>
+<td><code>printf</code> only through blueprint, if allowed later</td>
+</tr>
+<tr>
+<td>Third-party libraries with their own blueprint (rules T1–T6)</td>
+<td>v0.2+</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rotor expand</code></td>
+<td>v0.2+</td>
+<td>For <code>sail</code></td>
+</tr>
+<tr>
+<td>Guaranteed struct memory layout</td>
+<td>v0.2+</td>
+<td>Through <code>layout</code></td>
+</tr>
+<tr>
+<td><code>align(N)</code> on structs</td>
+<td>v0.0.3</td>
+<td>Syntax recognized since v0.0.2 and rejected with <code>E0290</code>; implementation via C11 <code>_Alignas</code>. The compiler never reorders fields; <code>packed</code> only in blueprint</td>
+</tr>
+<tr>
+<td>Arrays in struct fields, union variants, <code>immune</code> types, and error payloads</td>
+<td>v0.0.3</td>
+<td>Rejected with <code>E0424</code> in v0.0.2</td>
+</tr>
+<tr>
+<td>Referencing a union payload in <code>match</code> (e.g. <code>match lend c</code>)</td>
+<td>v0.0.3</td>
+<td>Not yet; arm bindings are copies, also for error payloads</td>
+</tr>
+<tr>
+<td>Error values as full values (fields, return <code>-&gt; E</code>, <code>const</code>/<code>var</code>, <code>immune</code>)</td>
+<td>Via RFC</td>
+<td>Rejected with <code>E0427</code> in v0.1</td>
+</tr>
+<tr>
+<td>Patterns with literal values (<code>Set(5) =&gt;</code>, <code>NotFound { id: 5 } =&gt;</code>)</td>
+<td>Via RFC</td>
+<td><code>E0201</code> with hint</td>
+</tr>
+<tr>
+<td><code>Inject</code> for error sets; <code>surface</code> targets with payload; printing payloads in <code>main</code> output</td>
+<td>Via RFC</td>
+<td><code>E0313</code>, <code>E0632</code>, names only</td>
+</tr>
+<tr>
+<td><code>Obey</code> blocks</td>
+<td>v0.0.6 (blueprint RFC)</td>
+<td>Direction in D-074; <code>Obey</code> reserved (§2.3). Methods via <code>Inject</code> arrive with RFC-007 (§4.7)</td>
+</tr>
+</tbody>
+</table></div>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.html">Install</a>
+        <a href="../docs.html">Documentation</a>
+        <a href="../support.html">Support</a>
+        <a href="../community.html">Community</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../devlog.html">DevLog</a>
+        <a class="footer-rss" href="../feed.xml" type="application/rss+xml" title="RSS feed for DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

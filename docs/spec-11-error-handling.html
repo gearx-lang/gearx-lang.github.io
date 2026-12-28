@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11. Error Handling - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="Gear-X DevLog RSS" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.html">Install</a>
+          <a class="nav-link active" href="../docs.html">Documentation</a>
+          <a class="nav-link" href="../support.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.html">Community</a>
+          <a class="nav-link" href="../blog.html">Blog</a>
+          <a class="nav-link" href="../devlog.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.html">Introduction</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.html">Gear-X Learning Guide</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Language Fundamentals</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#1-memulai">1. Getting started</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#2-leksikal">2. Lexical and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#3-tipe">3. Types and value bounds</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#4-fungsi">4. Functions and the end of a body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#5-binding">5. Bindings and names</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#6-operator">6. Integer operators</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#7-shift-logika">7. Bitwise, logic, and precedence</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#8-konversi">8. Explicit conversion</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#9-kontrol">9. Control flow and labels</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#10-panic">10. Main, never, and panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#11-error">11. Errors, propagation, and match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#12-output">12. Standard output</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#appendix-a-error-codes">Appendix A — Error codes</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, References (lend), Methods (Inject), and Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#2-declarations-and-literals">2. Declarations and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#3-copies-and-assignment-roots">3. Copies and assignment roots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#4-copy-parameters">4. Copy parameters</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#5-modifying-multiple-fields-and-whole-values">5. Modifying multiple fields and whole values</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#6-references-to-separate-fields">6. References to separate fields</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#7-immune-configuration-table-without-arrays">7. immune configuration table without arrays</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#8-two-module-flat-encapsulation">8. Two-module flat encapsulation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#9-returning-a-struct-with-built-in-errors">9. Returning a struct with built-in errors</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#10-failure-stops-the-literal">10. Failure stops the literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#11-evaluation-order-and-value-snapshots">11. Evaluation order and value snapshots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#a-diagnostics-checked">A. Diagnostics checked</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#12-methods-and-inject-blocks-on-struct">12. Methods and Inject blocks on struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#13-replacing-the-whole-self-value-and-field-place-chains-p-g-f">13. Replacing the whole self value and field place chains (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#14-cross-module-methods-and-related-functions">14. Cross-module methods and related functions</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#15-enum-comparison-match-and-immune">15. enum, ==/!= comparison, match, and immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#16-inject-blocks-on-enum-and-cross-module-qualification-module-enum-variant">16. Inject blocks on enum and cross-module qualification (module.Enum.Variant)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Language Specification v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.html">0. Overview</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.html">1. Program Structure and Modules</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.html">2. Lexical</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.html">3. Types</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.html">4. Declarations</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.html">5. Bindings and Visibility</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.html">6. Expressions and Operators</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.html">7. Conversions</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.html">8. Arrays, Slices, and Indexing</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.html">9. Parameter References (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.html">10. Statements and Control</a></li>
+<li><a class="sidebar-doc-link active" href="spec-11-error-handling.html">11. Error Handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.html">12. Standard Library, Testing, rotor.toml, and CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.html">14. Deferred and Reserved</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.html">15. Complete Examples</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.html">16. Diagnostics</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.html">Diagnostics &amp; Support Guide</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="11-error-handling">11. Error Handling</h1>
+<p><strong>Built-in error set principle.</strong> A built-in error set exists only for errors produced by language operations (checked operators, indexing; later float conversion). Errors from a library stay in the library's module and are always written with the module prefix (<code>std.IoE</code>). A new built-in set <strong>MUST</strong> follow this principle and be named in the RFC of the feature that introduces it.</p>
+<h2 id="11-1-error-sets">11.1 Error sets</h2>
+<pre><code class="language-gex">pub type OrderE error {
+    NotFound { id: u32 },
+    TooLarge { need: u64, max: u64 },
+    BadTotal,
+}
+</code></pre>
+<ul>
+<li>Closed set. A variant without data is written with just its name. A variant with data carries <strong>named fields</strong> (<code>NotFound { id: u32 }</code>), at least one field. This style is intentionally different from unions (one unnamed payload): an error carries several pieces of information for the caller.</li>
+<li>The declaration is checked <strong>at declaration time</strong>, also when the set is unused and also in a module that is not <code>use</code>d:
+<ul>
+<li>a set with no variants = <code>E0421</code>;</li>
+<li>a duplicate variant name = <code>E0422</code> (message &quot;variant&quot;, first location); a duplicate field name within one variant = <code>E0422</code> (message &quot;field&quot;);</li>
+<li>a field name that is in the built-in name table §5.1 = <code>E0423</code> (field naming rule §4.2);</li>
+<li>a variant name <code>ok</code> or <code>err</code> = <code>E0423</code> with the hint <code>ok/err are reserved for result patterns; choose another variant name</code>;</li>
+<li>field type: primitive, struct, enum, union. An array, or a struct/union containing an array = <code>E0424</code> (v0.0.3); a slice = <code>E0530</code>; <code>void</code> or <code>never</code> = <code>E0426</code>; an error set type = <code>E0427</code> (§11.4).</li>
+</ul>
+</li>
+<li>An error set cannot be a struct field, union payload, or error payload (<code>E0427</code>), so there is no recursion through an error set and <code>E0420</code> does not apply to it. Example: <code>pub type E error { A { s: S } }</code> with <code>pub type S struct { pub e: E }</code> = exactly one <code>E0427</code> at field <code>e</code>.</li>
+<li>Variants and payload fields <strong>do not</strong> have their own visibility; their contents follow the visibility of the set, so all fields can be read wherever the set is visible. <code>pub</code> in front of a variant or payload field = <code>E0201</code> with the hint <code>the data of a variant follows the visibility of its type</code>.</li>
+<li>A <code>pub</code> set whose payload field has a private type = <code>E0312</code> (rule A3).</li>
+<li>Another module <strong>may</strong> construct a variant of a <code>pub</code> set: <code>return error m.E.V { ... }</code>. This is intentional, for wrapper functions.</li>
+<li>The <code>E</code> suffix (<code>OrderE</code>) is a convention; the compiler does not enforce it.</li>
+</ul>
+<h2 id="11-2-built-in-error-sets">11.2 Built-in error sets</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Variant</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ArithE</code></td>
+<td><code>Overflow</code>, <code>DivZero</code>, <code>NotFinite</code></td>
+<td>Checked operators, <code>narrow</code></td>
+</tr>
+<tr>
+<td><code>IndexE</code></td>
+<td><code>OutOfBounds</code></td>
+<td>Checked indexing and slicing</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>std.IoE</code> and <code>testing.TestE</code> are defined by the standard library (§12).</p>
+<h2 id="11-3-fallible-functions">11.3 Fallible functions</h2>
+<pre><code class="language-gex">fn find(list: []Order, id: u32) -&gt; Order ? OrderE {
+    for o in list {
+        if o.id == id {
+            return o;
+        }
+    }
+    return error OrderE.NotFound { id: id };
+}
+</code></pre>
+<ul>
+<li><code>return v;</code> → success. <code>return;</code> for <code>-&gt; void ? E</code>.</li>
+<li><code>return error E.V;</code> or <code>return error E.V { f: x };</code> → failure. <code>E</code> <strong>MUST</strong> be the same as the set in the signature (<code>E0620</code>).</li>
+<li><code>return error e;</code> with <code>e</code> of type <code>E</code> (for example the result <code>err(e)</code> in a <code>match</code>) is also legal.</li>
+<li>In <code>return error E.V;</code>, <code>E</code> is the path of the error set as visible in that file: <code>ArithE.Overflow</code>, or <code>std.IoE.WriteFailed</code> with <code>use std;</code>. <code>IoE.WriteFailed</code> without <code>std.</code> names nothing (<code>E0401</code>). A single name alone (<code>return error e;</code>) <strong>MUST</strong> be a binding whose type is that set: a name that does not name a binding = <code>E0307</code>; a binding of another type = <code>E0620</code>, with a message that names the binding's type and the set in the signature. A known name that is not a binding (for example <code>immune</code>, a type, a function, or the name of the set itself) says <code>&quot;K&quot; is not a binding; return error takes a variant of OrderE or a binding of type OrderE</code>, not <code>unknown name</code>; an unknown name remains <code>unknown name &quot;K&quot;</code>. The hint <code>a variant is written with its set: 'return error OrderE.K;'</code> appears only when <code>K</code> is a variant of the set in the signature; otherwise the hint lists the variants of that set in declaration order, at most five then <code>, ...</code>: <code>variants of OrderE: NotFound, BadTotal</code>.</li>
+<li>A variant that does not exist in the set (<code>return error E.Nope;</code>, also <code>return error m.E.Nope;</code>) = <code>E0425</code> with the same text as enums and unions: <code>error set E has no variant &quot;Nope&quot;</code>.</li>
+<li>Payload fields are written like a struct literal: each field exactly once, order is free, evaluated in written order (§6.11). Missing, extra, duplicate, or unknown = <code>E0430</code>: missing field <code>missing field &quot;id&quot; in error variant NotFound</code>; extra or unknown field <code>error variant NotFound has no field &quot;x&quot;</code> with a hint listing the fields of that variant; duplicate field uses the struct literal duplicate-field message.</li>
+<li>A variant without data is written without braces: <code>return error E.A;</code>. <code>E.A { }</code> = <code>E0430</code> (&quot;variant A carries no data; write E.A&quot;).</li>
+</ul>
+<h2 id="11-4-handling-a-t-e-result">11.4 Handling a <code>T ? E</code> result</h2>
+<p>An expression of type <code>T ? E</code> <strong>MUST</strong> be immediately followed by one of these (<code>E0602</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Condition</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>expr?</code></td>
+<td>The error set of <code>expr</code> is <strong>identical</strong> to the set in the function signature (<code>E0603</code>)</td>
+<td>On failure, propagate the error</td>
+</tr>
+<tr>
+<td><code>expr?(S)</code></td>
+<td><code>S</code> is a surface from the set of <code>expr</code> to the function's set (<code>E0604</code>)</td>
+<td>On failure, map through <code>S</code>, then propagate</td>
+</tr>
+<tr>
+<td><code>match expr { ok(v) =&gt; ..., err(e) =&gt; ... }</code></td>
+<td>both <code>ok</code> and <code>err</code> are required</td>
+<td>Handled manually</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A <code>T ? E</code> result <strong>MUST NOT</strong> be stored in a binding (<code>const r = f();</code> = <code>E0602</code>).</li>
+<li><code>?</code> in a function that does not return an error = <code>E0605</code>.</li>
+<li><code>ok(_)</code> and <code>err(_)</code> discard their value explicitly.</li>
+</ul>
+<p><strong>Error values.</strong> A value of an error set type exists only in three places: an <code>err(e)</code> binding, a field binding in a <code>match</code> arm whose subject is an error value (§10.6), and a function parameter. Such a value may be the subject of a <code>match</code>, a function argument, and <code>return error e;</code>.</p>
+<ul>
+<li>An error set type in any other place = <code>E0427</code> (&quot;an error value can only be bound by err(e), by a match arm, or passed as a parameter in v0.1&quot;). Those places:
+<ul>
+<li>a struct field, union payload, error payload;</li>
+<li>a return type <code>-&gt; OrderE</code> (not <code>-&gt; T ? OrderE</code>);</li>
+<li>a <code>const</code>/<code>var</code> of an error type, including the copy <code>const x = e;</code>;</li>
+<li><code>immune</code>, an array element, a slice <code>[]E</code>.</li>
+</ul>
+</li>
+<li><code>E0427</code> is checked <strong>at declaration time</strong> for fields, payloads, return types, and <code>immune</code>, also when that declaration is unused and also in a module that is not <code>use</code>d. For local <code>const</code>/<code>var</code>, when the function is checked.</li>
+<li><strong>Priority:</strong> if one declaration (function, struct, union, error set, surface, <code>immune</code>) violates both <code>E0427</code> and <code>E0312</code>, only <code>E0427</code> is reported for that declaration. Example: <code>pub fn f(e: E) -&gt; E</code> with <code>E</code> private = exactly one <code>E0427</code>, at the return type.</li>
+<li><code>OrderE.BadTotal</code> as a value outside <code>return error</code> = <code>E0307</code>. <code>==</code> on error values = <code>E0414</code>. <code>e.id</code> = <code>E0412</code> with the hint <code>the payload of an error is read with match</code>.</li>
+<li><code>?</code> is only for exactly the same (nominal) set: two sets with the same variants are still two different sets; between sets, <code>?(S)</code> is required.</li>
+</ul>
+<h2 id="11-5-surface">11.5 <code>surface</code></h2>
+<p><strong><code>#[...]</code> is a domain marker, not an attribute.</strong> It is always followed by a <code>{ ... }</code> block belonging to that domain, does not attach to other items, has no arguments, and generates no code. In v0.1 <strong>no domain is available</strong>: every <code>#[blueprint] { ... }</code> block, including empty blocks and blocks containing <code>surface</code>, = <code>E0290</code> (<code>domain #[blueprint] is not available yet</code>; D-103) with the hint <code>surface is a top-level item: write surface S: A -&gt; B { ... } without #[blueprint]</code>. <code>#[cpu]</code> and <code>#[os]</code> = <code>E0290</code> without a hint. Other domain names, including <code>gpu</code>, = <code>E0201</code>; a full reserved word after <code>#[</code> (<code>#[sail]</code>) remains <code>E0290</code>, because §2.3 applies &quot;at any position&quot;. A marker that is not followed by a block (<code>#[blueprint]</code> then <code>pub fn ...</code>) or that has arguments (<code>#[blueprint(x)] { }</code>) is the syntax error <code>E0201</code> for any domain name, before the <code>E0290</code> rule above. There is no <code>#![...]</code>, <code>#[derive]</code>, or <code>#[test]</code>; <code>#!</code> is a single <code>E0101</code> (<code>#</code> not immediately followed by <code>[</code>), with no follow-on diagnostic for <code>!</code>. <code>#</code> must be immediately adjacent to <code>[</code> (§2.4). <strong>Blueprint is a memory domain only; <code>surface</code> is not part of blueprint</strong>. The full blueprint waits for the blueprint RFC (v0.0.6).</p>
+<p><code>surface</code> is an ordinary top-level item for mapping errors between sets, with §4 visibility:</p>
+<pre><code class="language-gex">pub surface ArithToOrder: ArithE -&gt; OrderE {
+    Overflow  =&gt; OrderE.BadTotal,
+    DivZero   =&gt; OrderE.BadTotal,
+    NotFinite =&gt; OrderE.BadTotal,
+}
+</code></pre>
+<ul>
+<li><strong>Exhaustive</strong>: every variant of the source set <strong>MUST</strong> appear exactly once: a variant that does not appear = <code>E0630</code>, a variant that appears twice = <code>E0611</code> (same as <code>match</code>, §10.6; D-099). A wildcard is forbidden (<code>E0631</code>).</li>
+<li>A name on the left of <code>=&gt;</code> is a variant of the source set; a variant that does not exist = <code>E0425</code>.</li>
+<li><strong>The target path</strong> <strong>MUST</strong> be exactly the way the target set is written in that surface's signature, plus <code>.Variant</code>: <code>SrcE -&gt; AppE</code> uses <code>AppE.Missing</code>, <code>SrcE -&gt; m.AppE</code> uses <code>m.AppE.Missing</code>. A prefix that differs from how it is written in the signature (another set, a longer or shorter path, a module prefix that does not exist or does not match the signature) = <code>E0620</code> with a hint that names the correct form (<code>write AppE.Missing</code>), meaning the same as <code>return error E.V</code> whose set is not the signature's set (§11.3). A correct prefix but a variant that does not exist = <code>E0425</code>.</li>
+<li>The target <strong>MUST</strong> be a variant of the target set <strong>without payload</strong> (<code>E0632</code>). The source variant's payload is discarded; this is intentional and stated here.</li>
+<li>A surface is private or <code>pub</code> (§4) and is referenced like other items: <code>x?(order.ArithToOrder)</code> from another module, only for a <code>pub</code> surface.</li>
+<li>A <code>pub</code> surface whose source or target set is private = <code>E0312</code> (rule A3, RFC-012). A private surface may use a private set in its module.</li>
+<li>One module may have many surfaces. A duplicate name = <code>E0310</code>.</li>
+</ul>
+<h2 id="11-6-main">11.6 <code>main</code></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Signature</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pub fn main() -&gt; void</code></td>
+<td>Exits with code 0</td>
+</tr>
+<tr>
+<td><code>pub fn main() -&gt; void ? E</code></td>
+<td>Failure: prints <code>error: main.OrderE.NotFound</code> to stderr, exits with code 1</td>
+</tr>
+<tr>
+<td><code>pub fn main() -&gt; never</code></td>
+<td>Never finishes normally</td>
+</tr>
+</tbody>
+</table></div>
+<p>A user-made set is printed with its module name, <strong>also for the <code>main</code> module</strong>: <code>error: main.OrderE.NotFound</code>, <code>error: m.E.Bad</code>. A built-in set without a module remains without a prefix (<code>error: ArithE.Overflow</code>); <code>std.IoE</code> is printed as before. The payload is not printed. The error set in <code>pub fn main() -&gt; void ? E</code> <strong>MUST</strong> be <code>pub</code> (<code>E0312</code>, rule A3 without an exception for <code>main</code>).</p>
+<p><code>main</code> takes no arguments in v0.1. The entry module is determined by <code>rotor.toml</code> (<code>build.entry</code>).</p>
+<ul>
+<li>The entry module (<code>build.entry</code>, §12.3) <strong>MUST</strong> have a <code>pub fn main()</code> with no parameters, in one of the three forms above. Anything else = <code>E0705</code>: no <code>main</code>, <code>fn main</code> without <code>pub</code> (hint <code>write pub fn main</code>), a <code>main</code> with parameters, or another return type, including <code>-&gt; never ? E</code>.</li>
+</ul>
+<h2 id="11-7-hosted-entry-point">11.7 Hosted entry point</h2>
+<p>A hosted program starts from a C <code>main</code> generated by the compiler (<em>shim</em>). The shim does this, and only this:</p>
+<ol>
+<li><code>gx_rt_init()</code>.</li>
+<li>Calls the Gear-X <code>main</code>.</li>
+<li>Ends the process with <code>_Exit(0)</code> if <code>main</code> finishes successfully, or with <code>_Exit(1)</code> after printing <code>error: &lt;set&gt;.&lt;varian&gt;</code> to stderr if <code>main</code> returns an error (§11.6). The shim does not return from the C <code>main</code> (returning from the C <code>main</code> is equivalent to <code>exit()</code>, which runs the C library shutdown steps).</li>
+</ol>
+<p><code>panic</code> anywhere ends the process immediately with code 101 (§10.7). <code>main -&gt; never</code> never reaches step 3.</p>
+<p>The contents of <code>gx_rt_init</code> per platform:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Step</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux (certified)</td>
+<td><code>signal(SIGPIPE, SIG_IGN)</code></td>
+<td>Writing to an already-closed pipe becomes <code>std.IoE.WriteFailed</code> through the ordinary error path, not a process killed by a signal</td>
+</tr>
+<tr>
+<td>Windows (not yet certified, D-025)</td>
+<td><code>_setmode(1, _O_BINARY)</code>, <code>_setmode(2, _O_BINARY)</code></td>
+<td>stdout and stderr are written as raw bytes, without translation of <code>\n</code> to <code>\r\n</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>There are no other steps. The shim and runtime <strong>MUST NOT</strong>:</p>
+<ul>
+<li>register <code>atexit</code> or <code>at_quick_exit</code> functions;</li>
+<li>allocate heap;</li>
+<li>read the environment, program arguments (the C <code>main</code> is <code>int main(void)</code>), or stdin;</li>
+<li>write through stdio streams (<code>printf</code>, <code>FILE</code>). All output goes through <code>write</code> directly, so there are no buffers that need to be flushed;</li>
+<li>call <code>setlocale</code>. The locale stays <code>&quot;C&quot;</code>, so number formatting does not depend on the environment;</li>
+<li>change signal dispositions other than those in the table.</li>
+</ul>
+<p>Initialization of the C library before the C <code>main</code> (<em>crt0</em>) is outside the compiler's control. A bare-metal entry (reset vector, OS-less startup) is not the shim's concern; it is written by the user in a blueprint, outside v0.1.</p>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.html">Install</a>
+        <a href="../docs.html">Documentation</a>
+        <a href="../support.html">Support</a>
+        <a href="../community.html">Community</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../devlog.html">DevLog</a>
+        <a class="footer-rss" href="../feed.xml" type="application/rss+xml" title="RSS feed for DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

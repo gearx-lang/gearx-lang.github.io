@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gear-X Learning Guide - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="Gear-X DevLog RSS" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.html">Install</a>
+          <a class="nav-link active" href="../docs.html">Documentation</a>
+          <a class="nav-link" href="../support.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.html">Community</a>
+          <a class="nav-link" href="../blog.html">Blog</a>
+          <a class="nav-link" href="../devlog.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.html">Introduction</a></li>
+        <li><a class="sidebar-doc-link active" href="panduan.html">Gear-X Learning Guide</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Language Fundamentals</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#1-memulai">1. Getting started</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#2-leksikal">2. Lexical and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#3-tipe">3. Types and value bounds</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#4-fungsi">4. Functions and the end of a body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#5-binding">5. Bindings and names</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#6-operator">6. Integer operators</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#7-shift-logika">7. Bitwise, logic, and precedence</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#8-konversi">8. Explicit conversion</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#9-kontrol">9. Control flow and labels</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#10-panic">10. Main, never, and panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#11-error">11. Errors, propagation, and match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#12-output">12. Standard output</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#appendix-a-error-codes">Appendix A — Error codes</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, References (lend), Methods (Inject), and Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#2-declarations-and-literals">2. Declarations and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#3-copies-and-assignment-roots">3. Copies and assignment roots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#4-copy-parameters">4. Copy parameters</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#5-modifying-multiple-fields-and-whole-values">5. Modifying multiple fields and whole values</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#6-references-to-separate-fields">6. References to separate fields</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#7-immune-configuration-table-without-arrays">7. immune configuration table without arrays</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#8-two-module-flat-encapsulation">8. Two-module flat encapsulation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#9-returning-a-struct-with-built-in-errors">9. Returning a struct with built-in errors</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#10-failure-stops-the-literal">10. Failure stops the literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#11-evaluation-order-and-value-snapshots">11. Evaluation order and value snapshots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#a-diagnostics-checked">A. Diagnostics checked</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#12-methods-and-inject-blocks-on-struct">12. Methods and Inject blocks on struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#13-replacing-the-whole-self-value-and-field-place-chains-p-g-f">13. Replacing the whole self value and field place chains (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#14-cross-module-methods-and-related-functions">14. Cross-module methods and related functions</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#15-enum-comparison-match-and-immune">15. enum, ==/!= comparison, match, and immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#16-inject-blocks-on-enum-and-cross-module-qualification-module-enum-variant">16. Inject blocks on enum and cross-module qualification (module.Enum.Variant)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Language Specification v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.html">0. Overview</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.html">1. Program Structure and Modules</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.html">2. Lexical</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.html">3. Types</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.html">4. Declarations</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.html">5. Bindings and Visibility</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.html">6. Expressions and Operators</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.html">7. Conversions</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.html">8. Arrays, Slices, and Indexing</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.html">9. Parameter References (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.html">10. Statements and Control</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.html">11. Error Handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.html">12. Standard Library, Testing, rotor.toml, and CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.html">14. Deferred and Reserved</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.html">15. Complete Examples</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.html">16. Diagnostics</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.html">Diagnostics &amp; Support Guide</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="gear-x-learning-guide">Gear-X Learning Guide</h1>
+<p>This guide is organized in sequence for learning Gear-X from your first project through <code>struct</code>, parameter references (<code>lend</code>), methods (<code>Inject</code>), and <code>enum</code>.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#bab-1">1. Introduction</a></li>
+<li><a href="#bab-2">2. First Project</a></li>
+<li><a href="#bab-3">3. Data Types and Variables</a></li>
+<li><a href="#bab-4">4. Functions</a></li>
+<li><a href="#bab-5">5. Arithmetic and Operators</a></li>
+<li><a href="#bab-6">6. Branching and Loops</a></li>
+<li><a href="#bab-7">7. Error Handling</a></li>
+<li><a href="#bab-8">8. Struct</a></li>
+<li><a href="#bab-9">9. Parameter References (<code>lend</code>)</a></li>
+<li><a href="#bab-10">10. Modules and <code>immune</code> Constants</a></li>
+<li><a href="#bab-11">11. Methods and <code>Inject</code> Blocks</a></li>
+<li><a href="#bab-12">12. Enum and <code>match</code> Matching</a></li>
+</ul>
+<hr>
+<h2 id="bab-1">1. Introduction</h2>
+<p>Gear-X is a low-level systems programming language with a compiler called <code>rotor</code>. <code>.gex</code> source code is translated to C11 and then compiled into a native binary program.</p>
+<p>Gear-X prioritizes behavior that is written clearly in the source code:</p>
+<ul>
+<li>No silent numeric type conversions.</li>
+<li>The choice of arithmetic behavior (<code>+%</code>, <code>+|</code>, <code>+?</code>) is written directly on the operator.</li>
+<li>Functions that can fail state the error possibility in their return type (<code>T ? E</code>).</li>
+<li>Parameter references (<code>lend</code> and <code>lend mut</code>) are visible both in the function declaration and at the call site.</li>
+</ul>
+<hr>
+<h2 id="bab-2">2. First Project</h2>
+<p>Every Gear-X project has a <code>rotor.toml</code> configuration file and a <code>src/</code> folder containing <code>main.gex</code>.</p>
+<pre><code class="language-toml">[package]
+name = &quot;app&quot;
+version = &quot;0.1.0&quot;
+
+[build]
+entry = &quot;src/main.gex&quot;
+cc = &quot;cc&quot;
+cflags = &quot;-O2&quot;
+out = &quot;build&quot;
+</code></pre>
+<p>The simplest program in <code>src/main.gex</code>:</p>
+<pre><code class="language-gex">use std;
+
+pub fn main() -&gt; void ? std.IoE {
+    std.print(&quot;hello, gear-x\n&quot;)?;
+}
+</code></pre>
+<p>Run it with <code>rotor run .</code> or build the binary with <code>rotor build .</code>. See the complete basic examples in <a href="docs-v0.0.1.html">Language Fundamentals</a>.</p>
+<hr>
+<h2 id="bab-3">3. Data Types and Variables</h2>
+<h3 id="3-1-integers-booleans-and-bit-width">3.1 Integers, Booleans, and Bit Width</h3>
+<p>Gear-X provides:</p>
+<ul>
+<li>Unsigned integers with precise bit widths from <code>u1</code> to <code>u64</code> (for example <code>u1</code>, <code>u8</code>, <code>u12</code>, <code>u16</code>, <code>u32</code>, <code>u64</code>).</li>
+<li>Signed integers <code>i8</code>, <code>i16</code>, <code>i32</code>, and <code>i64</code>.</li>
+<li>The <code>bool</code> type (<code>true</code> and <code>false</code>), <code>void</code>, and <code>never</code>.</li>
+</ul>
+<h3 id="3-2-const-and-var">3.2 <code>const</code> and <code>var</code></h3>
+<p>Use <code>const</code> for values that do not change and <code>var</code> for variables whose values will be modified.</p>
+<h3 id="3-3-explicit-conversions-widen-narrow-wrap-bitcast">3.3 Explicit Conversions (<code>widen</code>, <code>narrow</code>, <code>wrap</code>, <code>bitcast</code>)</h3>
+<p>Gear-X does not mix integer types of different widths automatically:</p>
+<ul>
+<li><code>widen(x)</code> — widens the type to one that can hold the entire value range without risk of data loss.</li>
+<li><code>narrow(x)</code> — checks at runtime whether the value fits in the target type, and produces <code>ArithE</code> if it exceeds the bounds.</li>
+<li><code>wrap(x)</code> — takes the value modulo 2^N when the target type is narrower, matching the behavior of <code>+%</code>.</li>
+<li><code>bitcast(x)</code> — preserves the bit pattern while interpreting it as a signed or unsigned type of the same width.</li>
+</ul>
+<hr>
+<h2 id="bab-4">4. Functions</h2>
+<p>Top-level functions are private by default. Add <code>pub</code> to make a function usable from another module; write the <code>fn</code> keyword, a parameter list, and a return type:</p>
+<pre><code class="language-gex">fn tambah(a: u32, b: u32) -&gt; u32 {
+    return a +% b;
+}
+</code></pre>
+<p>Ordinary parameters are received as copies that cannot be modified directly. When a function needs to modify data owned by the caller, use <code>lend mut</code>.</p>
+<hr>
+<h2 id="bab-5">5. Arithmetic and Operators</h2>
+<p>For addition, subtraction, and multiplication, you choose the behavior when <em>overflow</em> occurs:</p>
+<ul>
+<li><strong>Wrapping (<code>+%</code>, <code>-%</code>, <code>*%</code>)</strong> — the value wraps around the bounds of the type's bit width.</li>
+<li><strong>Saturating (<code>+|</code>, <code>-|</code>, <code>*|</code>)</strong> — the value stops at the minimum or maximum bound of the type.</li>
+<li><strong>Checked (<code>+?</code>, <code>-?</code>, <code>*?</code>, <code>/?</code>, <code>%?</code>)</strong> — returns a result of type <code>T ? ArithE</code> that can be propagated with <code>?</code> or handled with <code>match</code>.</li>
+</ul>
+<hr>
+<h2 id="bab-6">6. Branching and Loops</h2>
+<ul>
+<li><code>if</code> can be used as a statement or as an expression producing a value (<code>const maks = if a &gt; b { a } else { b };</code>).</li>
+<li>Loops are available through <code>while</code>, an unconditional <code>loop</code>, and <code>for i: u64 in awal..akhir</code>.</li>
+<li><code>break</code> and <code>continue</code> can be combined with labels (<code>outer: while ...</code>) to exit nested loops.</li>
+</ul>
+<hr>
+<h2 id="bab-7">7. Error Handling</h2>
+<p>Functions that can fail list the value type and error set with a <code>?</code> sign, for example <code>-&gt; u32 ? ArithE</code>.</p>
+<ul>
+<li>Use the <code>?</code> operator at the end of an expression to propagate the error to the caller.</li>
+<li>Use <code>match</code> with the arms <code>ok(value) =&gt; ...</code> and <code>err(e) =&gt; ...</code> to handle the result directly.</li>
+</ul>
+<hr>
+<h2 id="bab-8">8. Struct</h2>
+<p>A <code>struct</code> groups several named fields. Fields are private by default; write <code>pub</code> on fields that may be accessed from another module. Creating a <code>struct</code> value requires filling every field explicitly:</p>
+<pre><code class="language-gex">pub type Point struct {
+    pub x: u64,
+    pub y: u64,
+}
+</code></pre>
+<p>See the complete example in <a href="docs-v0.0.2.html">Struct, References (lend), Methods (Inject), and Enum</a>.</p>
+<hr>
+<h2 id="bab-9">9. Parameter References (<code>lend</code>)</h2>
+<ul>
+<li><code>lend T</code> grants read access to the caller's value without copying the entire data contents.</li>
+<li><code>lend mut T</code> grants modify access to the caller's variable.</li>
+<li>Both the parameter declaration and the call site must write <code>lend</code> or <code>lend mut</code> so the flow of data changes is clearly visible.</li>
+<li>References last only for the call; <code>lend</code> cannot be stored in fields, local bindings, or return types.</li>
+</ul>
+<hr>
+<h2 id="bab-10">10. Modules and <code>immune</code> Constants</h2>
+<ul>
+<li>Other <code>.gex</code> files inside <code>src/</code> can be used with <code>use module_name;</code>.</li>
+<li><code>immune</code> declares a module-level constant that is evaluated at compile time and cannot be changed at runtime:</li>
+</ul>
+<pre><code class="language-gex">pub immune BATAS_MAKS: u64 = 1024;
+</code></pre>
+<hr>
+<h2 id="bab-11">11. Methods and <code>Inject</code> Blocks</h2>
+<p>Data (<code>struct</code>, <code>enum</code>, <code>union</code>) is declared separately from its functions. Methods and related functions are written inside an <code>Inject: TypeName { ... }</code> block:</p>
+<ul>
+<li>Read methods use the receiver <code>self: lend</code> and are called as <code>obj.method_name()</code>.</li>
+<li>Methods that modify the value use the receiver <code>self: lend mut</code> and must be called with the <code>mut</code> prefix: <code>mut obj.method_name()</code>.</li>
+<li>Related functions without <code>self</code> are called through the type name: <code>TypeName.function_name()</code>.</li>
+</ul>
+<hr>
+<h2 id="bab-12">12. Enum and <code>match</code> Matching</h2>
+<p>An <code>enum</code> defines a closed list of symbolic variants with no hidden numbers behind them:</p>
+<pre><code class="language-gex">pub type Mode enum { Auto, Manual, Off }
+</code></pre>
+<p><code>enum</code> values are compared with <code>==</code> or <code>!=</code> and matched exhaustively using <code>match</code>. A complete example is available in <a href="docs-v0.0.2.html">Struct, Inject Methods, and Enum</a>.</p>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.html">Install</a>
+        <a href="../docs.html">Documentation</a>
+        <a href="../support.html">Support</a>
+        <a href="../community.html">Community</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../devlog.html">DevLog</a>
+        <a class="footer-rss" href="../feed.xml" type="application/rss+xml" title="RSS feed for DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

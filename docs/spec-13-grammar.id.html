@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>13. Grammar (EBNF) - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="DevLog Gear-X RSS" href="../feed.id.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Navigasi Utama">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.id.html">Install</a>
+          <a class="nav-link active" href="../docs.id.html">Docs</a>
+          <a class="nav-link" href="../support.id.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.id.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.id.html">Community</a>
+          <a class="nav-link" href="../blog.id.html">Blog</a>
+          <a class="nav-link" href="../devlog.id.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.id.html">Pengantar</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.id.html">Panduan Belajar Gear-X</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.id.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.id.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Materi Dasar Bahasa</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#1-memulai">1. Memulai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#2-leksikal">2. Leksikal dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#3-tipe">3. Tipe dan batas nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#4-fungsi">4. Fungsi dan akhir body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#5-binding">5. Binding dan nama</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#6-operator">6. Operator integer</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#7-shift-logika">7. Bitwise, logika, dan presedensi</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#8-konversi">8. Konversi eksplisit</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#9-kontrol">9. Kontrol alur dan label</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#10-panic">10. Main, never, dan panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#11-error">11. Error, propagasi, dan match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#12-output">12. Output standar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#lampiran-a-kode-error">Lampiran A — Kode error</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, Referensi (lend), Method (Inject), dan Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#2-deklarasi-dan-literal">2. Deklarasi dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#3-salinan-dan-akar-assignment">3. Salinan dan akar assignment</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#4-parameter-salinan">4. Parameter salinan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#5-mengubah-beberapa-field-dan-seluruh-nilai">5. Mengubah beberapa field dan seluruh nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#6-referensi-field-yang-terpisah">6. Referensi field yang terpisah</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#7-tabel-konfigurasi-immune-tanpa-array">7. Tabel konfigurasi immune tanpa array</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#8-enkapsulasi-dua-modul-datar">8. Enkapsulasi dua modul datar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#9-mengembalikan-struct-dengan-error-bawaan">9. Mengembalikan struct dengan error bawaan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#10-kegagalan-menghentikan-literal">10. Kegagalan menghentikan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#11-urutan-evaluasi-dan-snapshot-nilai">11. Urutan evaluasi dan snapshot nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#a-diagnostik-yang-diperiksa">A. Diagnostik yang diperiksa</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#12-method-dan-blok-inject-pada-struct">12. Method dan blok Inject pada struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#13-penggantian-seluruh-nilai-self-dan-rantai-tempat-field-p-g-f">13. Penggantian seluruh nilai self dan rantai tempat field (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#14-method-dan-fungsi-terkait-lintas-modul">14. Method dan fungsi terkait lintas modul</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#15-enum-perbandingan-match-dan-immune">15. enum, perbandingan ==/!=, match, dan immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#16-blok-inject-pada-enum-dan-kualifikasi-lintas-modul-modul-enum-varian">16. Blok Inject pada enum dan kualifikasi lintas modul (modul.Enum.Varian)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Spesifikasi Bahasa v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.id.html">0. Ringkasan</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.id.html">1. Struktur program dan modul</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.id.html">2. Leksikal</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.id.html">3. Tipe</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.id.html">4. Deklarasi</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.id.html">5. Binding dan visibilitas</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.id.html">6. Ekspresi dan operator</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.id.html">7. Konversi</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.id.html">8. Array, slice, indeks</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.id.html">9. Referensi Parameter (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.id.html">10. Statement dan kontrol</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.id.html">11. Error handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.id.html">12. Library standar, test, rotor.toml, CLI</a></li>
+<li><a class="sidebar-doc-link active" href="spec-13-grammar.id.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.id.html">14. Ditunda dan dicadangkan</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.id.html">15. Contoh lengkap</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.id.html">16. Diagnostik</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.id.html">Panduan Diagnostik &amp; Dukungan</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="13-grammar-ebnf">13. Grammar (EBNF)</h1>
+<p>Notasi: <code>{ x }</code> nol atau lebih, <code>[ x ]</code> opsional, <code>|</code> pilihan, <code>&quot;x&quot;</code> token literal.</p>
+<pre><code class="language-ebnf">(* ===== file ===== *)
+file          = { use_decl } { item } ;
+use_decl      = &quot;use&quot; mod_path &quot;;&quot; ;
+mod_path      = IDENT { &quot;.&quot; IDENT } ;
+item          = [ &quot;pub&quot; ] decl | test_decl | domain_block | inject_block ;   (* tanpa &quot;pub&quot; = privat (§4) *)
+inject_block   = &quot;Inject&quot; &quot;:&quot; IDENT &quot;{&quot; { [ &quot;pub&quot; ] fn_decl } &quot;}&quot; ;
+decl          = fn_decl | type_decl | immune_decl | surface_decl ;
+
+(* ===== deklarasi ===== *)
+fn_decl       = &quot;fn&quot; IDENT &quot;(&quot; [ params ] &quot;)&quot; &quot;-&gt;&quot; ret_type block ;
+params        = ( self_param | param ) { &quot;,&quot; param } [ &quot;,&quot; ] ;
+self_param    = &quot;self&quot; &quot;:&quot; &quot;lend&quot; [ &quot;mut&quot; ] ;   (* hanya fungsi di inject_block; &quot;self&quot; = keyword penerima, §2.2 *)
+param         = IDENT &quot;:&quot; [ &quot;lend&quot; [ &quot;mut&quot; ] ] type ;
+ret_type      = type [ &quot;?&quot; path ] ;
+
+type_decl     = &quot;type&quot; IDENT ( struct_def | enum_def | union_def | error_def ) ;
+struct_def    = &quot;struct&quot; [ &quot;align&quot; &quot;(&quot; INT &quot;)&quot; ] &quot;{&quot; [ field { &quot;,&quot; field } [ &quot;,&quot; ] ] &quot;}&quot; ;   (* daftar kosong ditolak checker (E0421); align ditolak di v0.0.2 (E0290) *)
+field         = [ &quot;pub&quot; ] IDENT &quot;:&quot; type ;
+enum_def      = &quot;enum&quot; &quot;{&quot; IDENT { &quot;,&quot; IDENT } [ &quot;,&quot; ] &quot;}&quot; ;
+union_def     = &quot;union&quot; &quot;{&quot; [ variant { &quot;,&quot; variant } [ &quot;,&quot; ] ] &quot;}&quot; ;   (* daftar kosong ditolak checker (E0421), RFC-011 *)
+variant       = IDENT &quot;:&quot; type ;
+error_def     = &quot;error&quot; &quot;{&quot; [ err_variant { &quot;,&quot; err_variant } [ &quot;,&quot; ] ] &quot;}&quot; ;   (* daftar kosong diteruskan ke checker: E0421, RFC-012 *)
+err_variant   = IDENT [ &quot;{&quot; pfield { &quot;,&quot; pfield } [ &quot;,&quot; ] &quot;}&quot; ] ;
+pfield        = IDENT &quot;:&quot; type ;
+
+immune_decl   = &quot;immune&quot; IDENT &quot;:&quot; type &quot;=&quot; expr &quot;;&quot; ;
+test_decl     = &quot;test&quot; STRING block ;
+
+domain_block  = &quot;#&quot; &quot;[&quot; IDENT &quot;]&quot; &quot;{&quot; ... &quot;}&quot; ;   (* &quot;#&quot; langsung menempel pada &quot;[&quot; (§2.4). Di v0.1 seluruh blok ditolak (§11.5):
+                                                    blueprint, cpu, os = E0290; nama lain = E0201 *)
+surface_decl  = &quot;surface&quot; IDENT &quot;:&quot; path &quot;-&gt;&quot; path
+                &quot;{&quot; surface_arm { &quot;,&quot; surface_arm } [ &quot;,&quot; ] &quot;}&quot; ;
+surface_arm   = IDENT &quot;=&gt;&quot; path ;
+
+(* ===== tipe ===== *)
+type          = path                         (* primitif, uN, atau tipe bernama *)
+              | &quot;[&quot; INT &quot;]&quot; type
+              | &quot;[&quot; &quot;]&quot; type
+              | &quot;void&quot; | &quot;never&quot; ;
+path          = IDENT { &quot;.&quot; IDENT } ;
+
+(* ===== statement ===== *)
+block         = &quot;{&quot; { stmt } &quot;}&quot; ;
+stmt          = binding | assign | call_stmt | return_stmt
+              | if_stmt | match_expr | loop_stmt | while_stmt | for_stmt
+              | break_stmt | continue_stmt | panic_stmt | block ;
+binding       = ( &quot;const&quot; | &quot;var&quot; ) IDENT [ &quot;:&quot; type ] &quot;=&quot; expr &quot;;&quot; ;
+assign        = place [ &quot;?&quot; [ &quot;(&quot; path &quot;)&quot; ] ] &quot;=&quot; expr &quot;;&quot; ;
+place         = IDENT { &quot;.&quot; IDENT | &quot;[&quot; expr &quot;]&quot; } ;
+call_stmt     = postfix_expr &quot;;&quot; ;            (* wajib berakhir dengan panggilan *)
+return_stmt   = &quot;return&quot; [ expr | &quot;error&quot; err_value ] &quot;;&quot; ;
+err_value     = path [ &quot;{&quot; [ field_inits ] &quot;}&quot; ] | IDENT ;   (* &quot;{ }&quot; kosong diteruskan ke checker: E0430, RFC-012 *)
+panic_stmt    = &quot;panic&quot; &quot;(&quot; expr &quot;)&quot; &quot;;&quot; ;
+if_stmt       = &quot;if&quot; expr block { &quot;else&quot; &quot;if&quot; expr block } [ &quot;else&quot; block ] ;
+loop_stmt     = [ IDENT &quot;:&quot; ] &quot;loop&quot; block ;
+while_stmt    = [ IDENT &quot;:&quot; ] &quot;while&quot; expr block ;
+for_stmt      = [ IDENT &quot;:&quot; ] &quot;for&quot; for_bind &quot;in&quot; ( range | expr ) block ;
+for_bind      = ( IDENT | &quot;_&quot; ) [ &quot;:&quot; type ] ;
+range         = expr &quot;..&quot; expr ;
+break_stmt    = &quot;break&quot; [ IDENT ] &quot;;&quot; ;
+continue_stmt = &quot;continue&quot; [ IDENT ] &quot;;&quot; ;
+
+(* ===== ekspresi ===== *)
+expr          = or_expr ;
+or_expr       = and_expr { &quot;or&quot; and_expr } ;
+and_expr      = cmp_expr { &quot;and&quot; cmp_expr } ;
+cmp_expr      = bor_expr [ cmp_op bor_expr ] ;
+cmp_op        = &quot;==&quot; | &quot;!=&quot; | &quot;&lt;&quot; | &quot;&lt;=&quot; | &quot;&gt;&quot; | &quot;&gt;=&quot; ;
+bor_expr      = bxor_expr { &quot;|&quot; bxor_expr } ;
+bxor_expr     = band_expr { &quot;^&quot; band_expr } ;
+band_expr     = shift_expr { &quot;&amp;&quot; shift_expr } ;
+              (* a &amp; b | c, dan campuran serupa tanpa tanda kurung, ditolak dengan E0523 (§6.4) *)
+shift_expr    = add_expr { ( &quot;&lt;&lt;&quot; | &quot;&gt;&gt;&quot; ) add_expr } ;
+add_expr      = mul_expr { add_op mul_expr } ;
+add_op        = &quot;+%&quot; | &quot;+|&quot; | &quot;+?&quot; | &quot;+~&quot; | &quot;-%&quot; | &quot;-|&quot; | &quot;-?&quot; | &quot;-~&quot; ;
+mul_expr      = unary_expr { mul_op unary_expr } ;
+mul_op        = &quot;*%&quot; | &quot;*|&quot; | &quot;*?&quot; | &quot;*~&quot; | &quot;/?&quot; | &quot;%?&quot; | &quot;/~&quot; ;
+unary_expr    = ( &quot;-?&quot; | &quot;-%&quot; | &quot;~&quot; | &quot;not&quot; ) unary_expr | postfix_expr ;
+postfix_expr  = primary { call_args | &quot;.&quot; IDENT | &quot;[&quot; index &quot;]&quot; | try_op } ;
+call_args     = &quot;(&quot; [ arg { &quot;,&quot; arg } [ &quot;,&quot; ] ] &quot;)&quot; ;
+arg           = [ &quot;lend&quot; [ &quot;mut&quot; ] ] expr ;
+index         = expr | [ expr ] &quot;..&quot; [ expr ] ;
+try_op        = &quot;?&quot; [ &quot;(&quot; path &quot;)&quot; ] ;
+primary       = literal | path | &quot;(&quot; expr &quot;)&quot;
+              | struct_lit | array_lit
+              | if_expr | match_expr | mut_call ;
+mut_call      = &quot;mut&quot; postfix_expr ;   (* postfix_expr MUST berakhir pada panggilan place &quot;.&quot; IDENT call_args, §4.7 *)
+struct_lit    = path &quot;{&quot; field_inits &quot;}&quot; ;
+field_inits   = IDENT &quot;:&quot; expr { &quot;,&quot; IDENT &quot;:&quot; expr } [ &quot;,&quot; ] ;
+array_lit     = &quot;[&quot; expr { &quot;,&quot; expr } [ &quot;,&quot; ] &quot;]&quot; ;
+if_expr       = &quot;if&quot; expr &quot;{&quot; expr &quot;}&quot; &quot;else&quot; &quot;{&quot; expr &quot;}&quot; ;
+match_expr    = &quot;match&quot; expr &quot;{&quot; arm { &quot;,&quot; arm } [ &quot;,&quot; ] &quot;}&quot; ;
+arm           = pattern &quot;=&gt;&quot; ( expr | block ) ;
+pattern       = IDENT [ &quot;(&quot; ( IDENT | &quot;_&quot; ) &quot;)&quot; | &quot;{&quot; [ field_pat { &quot;,&quot; field_pat } [ &quot;,&quot; ] ] &quot;}&quot; ] ;
+              (* ok(v) dan err(e) pada hasil T ? E adalah bentuk ini; ok/err bukan keyword, checker memutuskan dari tipe subjek *)
+field_pat     = IDENT &quot;:&quot; ( IDENT | &quot;_&quot; ) ;   (* RFC-012: pola varian error berdata; bentuk dan jumlah field diperiksa checker (E0613, E0430);
+                                                 bentuk singkat &quot;IDENT&quot; tanpa &quot;:&quot; dan nilai literal = E0201 *)
+literal       = INT | NEG_INT | FLOAT | NEG_FLOAT | CHAR | STRING | &quot;true&quot; | &quot;false&quot; ;
+</code></pre>
+<p>Catatan untuk parser:</p>
+<ul>
+<li><code>call_stmt</code> dan <code>assign</code> dibedakan dengan melihat token <code>=</code> setelah place.</li>
+<li><code>if</code> di posisi ekspresi (setelah <code>=</code>, di argumen, di arm) diparse sebagai <code>if_expr</code>; di posisi statement sebagai <code>if_stmt</code>.</li>
+<li><code>match</code> di posisi statement adalah match-statement (§10.6).</li>
+<li>Kata cadangan penuh (§2.3) di posisi mana pun → <code>E0290</code>.</li>
+</ul>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.id.html">Install</a>
+        <a href="../docs.id.html">Docs</a>
+        <a href="../support.id.html">Support</a>
+        <a href="../community.id.html">Community</a>
+        <a href="../blog.id.html">Blog</a>
+        <a href="../devlog.id.html">DevLog</a>
+        <a class="footer-rss" href="../feed.id.xml" type="application/rss+xml" title="Feed RSS DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

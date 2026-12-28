@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5. Bindings and Visibility - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="Gear-X DevLog RSS" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.html">Install</a>
+          <a class="nav-link active" href="../docs.html">Documentation</a>
+          <a class="nav-link" href="../support.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.html">Community</a>
+          <a class="nav-link" href="../blog.html">Blog</a>
+          <a class="nav-link" href="../devlog.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.html">Introduction</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.html">Gear-X Learning Guide</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Language Fundamentals</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#1-memulai">1. Getting started</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#2-leksikal">2. Lexical and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#3-tipe">3. Types and value bounds</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#4-fungsi">4. Functions and the end of a body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#5-binding">5. Bindings and names</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#6-operator">6. Integer operators</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#7-shift-logika">7. Bitwise, logic, and precedence</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#8-konversi">8. Explicit conversion</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#9-kontrol">9. Control flow and labels</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#10-panic">10. Main, never, and panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#11-error">11. Errors, propagation, and match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#12-output">12. Standard output</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#appendix-a-error-codes">Appendix A — Error codes</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, References (lend), Methods (Inject), and Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#2-declarations-and-literals">2. Declarations and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#3-copies-and-assignment-roots">3. Copies and assignment roots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#4-copy-parameters">4. Copy parameters</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#5-modifying-multiple-fields-and-whole-values">5. Modifying multiple fields and whole values</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#6-references-to-separate-fields">6. References to separate fields</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#7-immune-configuration-table-without-arrays">7. immune configuration table without arrays</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#8-two-module-flat-encapsulation">8. Two-module flat encapsulation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#9-returning-a-struct-with-built-in-errors">9. Returning a struct with built-in errors</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#10-failure-stops-the-literal">10. Failure stops the literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#11-evaluation-order-and-value-snapshots">11. Evaluation order and value snapshots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#a-diagnostics-checked">A. Diagnostics checked</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#12-methods-and-inject-blocks-on-struct">12. Methods and Inject blocks on struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#13-replacing-the-whole-self-value-and-field-place-chains-p-g-f">13. Replacing the whole self value and field place chains (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#14-cross-module-methods-and-related-functions">14. Cross-module methods and related functions</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#15-enum-comparison-match-and-immune">15. enum, ==/!= comparison, match, and immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#16-inject-blocks-on-enum-and-cross-module-qualification-module-enum-variant">16. Inject blocks on enum and cross-module qualification (module.Enum.Variant)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Language Specification v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.html">0. Overview</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.html">1. Program Structure and Modules</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.html">2. Lexical</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.html">3. Types</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.html">4. Declarations</a></li>
+<li><a class="sidebar-doc-link active" href="spec-05-bindings-and-visibility.html">5. Bindings and Visibility</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.html">6. Expressions and Operators</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.html">7. Conversions</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.html">8. Arrays, Slices, and Indexing</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.html">9. Parameter References (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.html">10. Statements and Control</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.html">11. Error Handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.html">12. Standard Library, Testing, rotor.toml, and CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.html">14. Deferred and Reserved</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.html">15. Complete Examples</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.html">16. Diagnostics</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.html">Diagnostics &amp; Support Guide</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="5-bindings-and-visibility">5. Bindings and Visibility</h1>
+<h2 id="5-1-const-and-var">5.1 <code>const</code> and <code>var</code></h2>
+<pre><code class="language-gex">const x: u32 = 10;
+const y = compute(x);      // type from the right-hand side
+var acc: i64 = 0;
+</code></pre>
+<ul>
+<li>
+<p><code>const</code> and <code>var</code> only inside a function. <code>const</code> at top level = <code>E0201</code> with the hint <code>a top-level constant is written immune NAME: T = value;</code> (also for <code>pub const</code>; RFC-013). Differences between <code>const</code> and <code>immune</code> (§4.6):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>const</code></th>
+<th><code>immune</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Place</td>
+<td>inside a function</td>
+<td>top-level only</td>
+</tr>
+<tr>
+<td>Value computed</td>
+<td>when the statement executes; the right-hand side may be any expression</td>
+<td>at compile time (<code>E0440</code>, <code>E0441</code>)</td>
+</tr>
+<tr>
+<td>Visibility</td>
+<td>local to its block</td>
+<td>private or <code>pub</code></td>
+</tr>
+<tr>
+<td>Slice <code>[]T</code></td>
+<td>allowed</td>
+<td>not allowed</td>
+</tr>
+<tr>
+<td>Name spelling (convention, not checked by the compiler)</td>
+<td><code>huruf_kecil</code></td>
+<td><code>HURUF_BESAR</code></td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Must be initialized (<code>E0501</code>). <code>var x: u32;</code> without a value does not exist.</p>
+</li>
+<li>
+<p>Type inference is only from the right-hand side. If the right-hand side has no type of its own (a literal without context), an annotation is required (<code>E0403</code>).</p>
+</li>
+<li>
+<p>The type of a binding <strong>MUST NOT</strong> be <code>void</code> or <code>never</code>, whether written (<code>const x: void = nothing();</code>) or inferred (<code>const x = nothing();</code>): <code>E0426</code> at the <code>const</code> or <code>var</code> keyword (§3.1). A binding of array type with <code>void</code> or <code>never</code> elements gets the array-element <code>E0426</code> (§8.1), not the binding <code>E0426</code>. Such a binding reports no other errors, and its use does not cause follow-on errors (§16).</p>
+</li>
+<li>
+<p><code>const</code> cannot be reassigned (<code>E0502</code>) and cannot be passed as a <code>lend mut</code> parameter (<code>E0550</code>).</p>
+</li>
+<li>
+<p><strong>No shadowing</strong> (<code>E0503</code>): a local name must not be the same as a name visible in any scope that encloses it, including parameters, top-level names in the same module, and module names from <code>use</code>.</p>
+</li>
+<li>
+<p><strong>Built-in names.</strong> This table is the only list of built-in language names; other parts of the spec and the error list refer to it:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uN</code> (1 ≤ N ≤ 64), <code>i8</code>, <code>i16</code>, <code>i32</code>, <code>i64</code>, <code>usize</code>, <code>f32</code>, <code>f64</code>, <code>bool</code></td>
+<td>primitive types (§3.1)</td>
+</tr>
+<tr>
+<td><code>ArithE</code>, <code>IndexE</code></td>
+<td>built-in error sets (§11.2)</td>
+</tr>
+<tr>
+<td><code>widen</code>, <code>narrow</code>, <code>wrap</code>, <code>bitcast</code></td>
+<td>conversion functions (§7)</td>
+</tr>
+<tr>
+<td><code>len</code></td>
+<td>built-in function (§8)</td>
+</tr>
+<tr>
+<td><code>trunc</code></td>
+<td>reserved for float rounding (v0.0.4); not a function in v0.1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Names in the table cannot be redeclared by a program. A declaration with such a name (function, type, <code>immune</code>, <code>surface</code>, parameter, binding, loop variable) = <code>E0306</code> at top level and <code>E0503</code> inside a function. <strong>Field</strong> names (struct and error payload) that are in the table = <code>E0423</code> (§4.2). <code>void</code> and <code>never</code> are also built-in types, but both are keywords (§2.2): in any name position the parser rejects them first with <code>E0201</code>. Variant names are not subject to this rule, except <code>ok</code> and <code>err</code> (§10.6). <code>IoE</code> is not in the table: it belongs to <code>std</code> (§11) and is valid as a name.</p>
+</li>
+<li>
+<p><strong><code>trunc</code>.</strong> A call <code>trunc(x)</code> and any other reference to the name <code>trunc</code> = <code>E0307</code>; a declaration named <code>trunc</code>, including <code>fn trunc()</code>, = <code>E0306</code> at top level and <code>E0503</code> inside a function; a field named <code>trunc</code> = <code>E0423</code>. All those diagnostics carry the exact hint <code>integer truncation is now wrap(x); trunc is reserved for float rounding (v0.0.4)</code>.</p>
+</li>
+<li>
+<p>A top-level type name <strong>MUST NOT</strong> be the same as the name of a module <code>use</code>d in that module (<code>E0316</code>): <code>a.f()</code> must always be unambiguous, whether it is a function of module <code>a</code> or a function belonging to type <code>a</code> (§4.7).</p>
+</li>
+</ul>
+<h2 id="5-2-scope">5.2 Scope</h2>
+<ul>
+<li>Each <code>{ }</code> creates a new scope. A binding ends at the end of the block where it is declared.</li>
+<li>A name in value position <strong>MUST</strong> refer to a binding, function, or item visible at that place. An unknown name, or one that is not a value (type name, function without <code>(...)</code>, error variant outside <code>return error</code>), = <code>E0307</code>.</li>
+</ul>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.html">Install</a>
+        <a href="../docs.html">Documentation</a>
+        <a href="../support.html">Support</a>
+        <a href="../community.html">Community</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../devlog.html">DevLog</a>
+        <a class="footer-rss" href="../feed.xml" type="application/rss+xml" title="RSS feed for DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10. Statements and Control - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="Gear-X DevLog RSS" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.html">Install</a>
+          <a class="nav-link active" href="../docs.html">Documentation</a>
+          <a class="nav-link" href="../support.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.html">Community</a>
+          <a class="nav-link" href="../blog.html">Blog</a>
+          <a class="nav-link" href="../devlog.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.html">Introduction</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.html">Gear-X Learning Guide</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Language Fundamentals</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#1-memulai">1. Getting started</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#2-leksikal">2. Lexical and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#3-tipe">3. Types and value bounds</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#4-fungsi">4. Functions and the end of a body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#5-binding">5. Bindings and names</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#6-operator">6. Integer operators</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#7-shift-logika">7. Bitwise, logic, and precedence</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#8-konversi">8. Explicit conversion</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#9-kontrol">9. Control flow and labels</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#10-panic">10. Main, never, and panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#11-error">11. Errors, propagation, and match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#12-output">12. Standard output</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.html#appendix-a-error-codes">Appendix A — Error codes</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, References (lend), Methods (Inject), and Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#2-declarations-and-literals">2. Declarations and literals</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#3-copies-and-assignment-roots">3. Copies and assignment roots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#4-copy-parameters">4. Copy parameters</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#5-modifying-multiple-fields-and-whole-values">5. Modifying multiple fields and whole values</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#6-references-to-separate-fields">6. References to separate fields</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#7-immune-configuration-table-without-arrays">7. immune configuration table without arrays</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#8-two-module-flat-encapsulation">8. Two-module flat encapsulation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#9-returning-a-struct-with-built-in-errors">9. Returning a struct with built-in errors</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#10-failure-stops-the-literal">10. Failure stops the literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#11-evaluation-order-and-value-snapshots">11. Evaluation order and value snapshots</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#a-diagnostics-checked">A. Diagnostics checked</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#12-methods-and-inject-blocks-on-struct">12. Methods and Inject blocks on struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#13-replacing-the-whole-self-value-and-field-place-chains-p-g-f">13. Replacing the whole self value and field place chains (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#14-cross-module-methods-and-related-functions">14. Cross-module methods and related functions</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#15-enum-comparison-match-and-immune">15. enum, ==/!= comparison, match, and immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.html#16-inject-blocks-on-enum-and-cross-module-qualification-module-enum-variant">16. Inject blocks on enum and cross-module qualification (module.Enum.Variant)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Language Specification v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.html">0. Overview</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.html">1. Program Structure and Modules</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.html">2. Lexical</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.html">3. Types</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.html">4. Declarations</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.html">5. Bindings and Visibility</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.html">6. Expressions and Operators</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.html">7. Conversions</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.html">8. Arrays, Slices, and Indexing</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.html">9. Parameter References (lend)</a></li>
+<li><a class="sidebar-doc-link active" href="spec-10-statements-and-control.html">10. Statements and Control</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.html">11. Error Handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.html">12. Standard Library, Testing, rotor.toml, and CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.html">14. Deferred and Reserved</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.html">15. Complete Examples</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.html">16. Diagnostics</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.html">Diagnostics &amp; Support Guide</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="10-statements-and-control">10. Statements and Control</h1>
+<h2 id="10-1-assignment">10.1 Assignment</h2>
+<ul>
+<li><code>place = expr;</code> with the root place being a local <code>var</code> or a <code>lend mut</code> parameter.</li>
+<li>A place is a name, a field chain (<code>p.x</code>, <code>p.a.b</code>), or a proven array element (§8.2). A whole struct is also a place: <code>p = T { ... };</code> and <code>p = q;</code> are valid. A field of a temporary value (<code>f().x</code>) is not a place for assignment.</li>
+<li>A root that is <code>const</code>, a plain (copy) parameter, or <code>immune</code> = <code>E0502</code>. A root that is a <code>lend</code> parameter = <code>E0551</code>. A private field from another module = <code>E0305</code>.</li>
+<li>There is no compound assignment (<code>+=</code> and the like).</li>
+<li><strong>Order:</strong> the target place, including the index and field chain, is evaluated first, then the right-hand side (read order §6.11). <code>a[i] = f(lend mut i)</code> writes the element with <code>i</code> before <code>f</code> runs. The §9 extension RFC scheduled before slices (v0.0.3) may replace this rule with rejection.</li>
+</ul>
+<h2 id="10-2-expression-statements">10.2 Expression statements</h2>
+<ul>
+<li>Only function calls may be expression statements.</li>
+<li>The result <strong>MUST</strong> be <code>void</code> (<code>E0525</code>). Discarding a return value = error.</li>
+<li>A <code>T ? E</code> result <strong>MUST</strong> be handled (§11.4) (<code>E0602</code>).</li>
+</ul>
+<h2 id="10-3-if-statement">10.3 <code>if</code> (statement)</h2>
+<pre><code class="language-gex">if a &lt; b {
+    ...
+} else if a == b {
+    ...
+} else {
+    ...
+}
+</code></pre>
+<p>The condition <strong>MUST</strong> be <code>bool</code>.</p>
+<h2 id="10-4-if-expression">10.4 <code>if</code> (expression)</h2>
+<pre><code class="language-gex">const m = if a &lt; b { a } else { b };
+</code></pre>
+<ul>
+<li><code>else</code> is required (<code>E0231</code>).</li>
+<li>Each branch contains <strong>exactly one expression</strong> without <code>;</code>. There are no statements inside it. Longer logic is written with an <code>if</code> statement and <code>var</code>.</li>
+<li>The types of both branches are identical, or one of them is <code>never</code>.</li>
+</ul>
+<h2 id="10-5-loop">10.5 Loop</h2>
+<pre><code class="language-gex">loop { ... }                         // endless; exits via break/return
+while cond { ... }
+for x in arr { ... }                 // x = copy of each element; arr: [N]T or []T
+for i: u32 in 0..10 { ... }          // 0, 1, ..., 9
+for _: u8 in 0..8 { ... }            // iteration count; type from the bound context or annotation
+outer: loop { ... }                  // label
+</code></pre>
+<ul>
+<li>Range <code>a..b</code>: the end bound is exclusive. If <code>a ≥ b</code>, the loop does not run. The types of <code>a</code> and <code>b</code> are identical and <strong>MUST</strong> be integer. The loop variable is <code>const</code> in each iteration.</li>
+<li>The type of a range loop variable is its annotated type. Without an annotation, its type is the type of the bound that is not a numeric literal, and the other bound follows that type. If both bounds are literals and there is no annotation, there is no type (<code>E0403</code>).</li>
+<li><code>break</code> and <code>continue</code> inside a loop that is <strong>nested</strong> in another loop (within the same function) <strong>MUST</strong> use a label (<code>E0560</code>), and the target loop <strong>MUST</strong> be labeled. In a loop that is not nested, the label is optional.</li>
+<li><code>break</code> or <code>continue</code> outside a loop = <code>E0560</code>.</li>
+</ul>
+<h2 id="10-6-match">10.6 <code>match</code></h2>
+<pre><code class="language-gex">match mode {
+    Auto =&gt; run_auto(),
+    Manual =&gt; {
+        stop();
+        log();
+    },
+}
+
+match cmd {
+    Set(s) =&gt; apply(s),
+    Target(t) =&gt; set_target(t),
+    Status =&gt; report(),
+}
+</code></pre>
+<ul>
+<li>Subject: an enum, union, error value, or <code>T ? E</code> result (§11.4).</li>
+<li><strong>Exhaustive:</strong> every variant <strong>MUST</strong> appear exactly once (<code>E0610</code>, <code>E0611</code>).</li>
+<li><strong>There is no wildcard arm</strong> (<code>_ =&gt; ...</code>) (<code>E0612</code>). A new variant in a type must force every <code>match</code> to be updated.</li>
+<li><code>_</code> is only allowed as a discarded binding: <code>Set(_) =&gt;</code>.</li>
+<li><strong>Names in arms</strong> (enum and union) are always variant names of the subject type, written without the type name (<code>Auto =&gt;</code>, not <code>Mode.Auto =&gt;</code>, which = <code>E0201</code>). That name <strong>never</strong> becomes a new binding and never captures other cases. A name that is not a variant of the subject type = <code>E0425</code>, also when written in lowercase (<code>other =&gt;</code>), misspelled (<code>Manul =&gt;</code>), or identical to a binding, type, or function visible in scope.</li>
+<li><strong>Arms for a <code>T ? E</code> result.</strong> A result is matched like a type with two variants, <code>ok</code> and <code>err</code>. Any other arm (<code>Foo =&gt;</code>, <code>Foo(z) =&gt;</code>, <code>Bar { k: w } =&gt;</code>, <code>Ok(v) =&gt;</code>, <code>Err(e) =&gt;</code>) = <code>E0425</code> with the hint <code>a result is matched with ok(v) and err(e)</code>; <code>_ =&gt;</code> remains <code>E0612</code>. <code>ok</code> and <code>err</code> are not keywords: the parser reads the arm <code>ok(v)</code> like an ordinary variant, and the checker decides from the subject type. Outside arms, both are ordinary names. Therefore an enum, union, or error set variant named <code>ok</code> or <code>err</code> = <code>E0423</code> (§4.3, §4.4, §11.1). Arm bindings follow the shadowing rules: <code>err(err) =&gt;</code> when <code>err</code> already exists in an outer scope = <code>E0503</code>. The binding forms of <code>ok</code> and <code>err</code> follow the <code>E0613</code> rule below: both carry data, so <code>ok =&gt;</code>, <code>err =&gt;</code>, and the brace form (<code>ok { x: y } =&gt;</code>) = <code>E0613</code>.</li>
+<li><strong>One error per <code>match</code> statement</strong> (§16): one <code>match</code> reports at most one <code>E0425</code>, for the first wrong arm in source order; subsequent wrong arms and <code>E0610</code> are not reported with it. This applies to enums, unions, errors, and results. The contents of an arm block have their own limit.</li>
+<li><strong>Binding count matches the variant</strong> (<code>E0613</code>), in both directions: a variant without data is written without parentheses (<code>Auto(x) =&gt;</code> and <code>Auto(_) =&gt;</code> = <code>E0613</code>); a variant that carries data must be bound or discarded explicitly (<code>Set =&gt;</code> = <code>E0613</code>, write <code>Set(s) =&gt;</code> or <code>Set(_) =&gt;</code>), consistent with <code>ok(_)</code>/<code>err(_)</code> (§11.4).</li>
+<li><strong>Copy (union, RFC-011):</strong> the <code>match</code> subject is evaluated exactly once and <strong>copied</strong> before an arm is chosen. A payload binding (<code>Set(v)</code>) is a copy of that copy of the subject, not a reference. Assignment to a binding = <code>E0502</code>. Changing the subject variable inside an arm (<code>c = Cmd.Set(2);</code>) does not change the binding: the binding keeps the old value. A reference form for large payloads does not exist yet.</li>
+<li><strong>Error variants with data.</strong> The pattern is written <code>Varian { field: name }</code> or <code>Varian { field: _ }</code>, one form only:<pre><code class="language-gex">match e {
+    NotFound { id: x } =&gt; use_id(x),
+    TooLarge { need: n, max: _ } =&gt; report(n),
+    BadTotal =&gt; fallback(),
+}
+</code></pre>
+<ul>
+<li>The shorthand form <code>NotFound { id }</code> = <code>E0201</code> with the hint <code>write id: x or id: _</code>. This is consistent with struct literals, which also have no shorthand form.</li>
+<li>All fields are required exactly once; unused fields are written <code>_</code>. Order is free, like struct literals. A missing, duplicate, or unknown field = <code>E0430</code>.</li>
+<li>The binding form matches the variant (<code>E0613</code>): a variant with data without braces (<code>NotFound =&gt;</code>), the positional form (<code>NotFound(x) =&gt;</code>, hint <code>write NotFound { id: x }</code>), and a variant without data with braces (<code>BadTotal { } =&gt;</code>) are all <code>E0613</code>.</li>
+<li>Field bindings are a copy of the copy of the subject, the same as unions. Assignment to a binding = <code>E0502</code>.</li>
+</ul>
+</li>
+<li><strong>Pattern contents are only a binding name or <code>_</code></strong> (enum, union, error, <code>ok</code>, <code>err</code>). Patterns with literal values (<code>Set(5) =&gt;</code>, <code>NotFound { id: 5 } =&gt;</code>) do not exist in v0.1: <code>E0201</code>, with the hint <code>a pattern holds a name or _; compare the value with if inside the arm</code>.</li>
+<li>Two bindings with the same name in one pattern, or a binding with the same name as one in an outer scope, = <code>E0503</code>.</li>
+<li><strong>Match-statement:</strong> each arm is a block <code>{ ... }</code>, or a function call that acts as an expression statement (§10.2): a result other than <code>void</code> = <code>E0525</code>, an unhandled <code>T ? E</code> result = <code>E0602</code>.</li>
+<li><strong>Match-expression</strong> (<code>const x = match ...</code>): each arm is one expression, or a block that never reaches its end. That block has type <code>never</code>: every path through it ends with <code>return</code>, <code>break</code>, <code>continue</code>, <code>panic</code>, or an endless loop. A block that can reach its end = <code>E0412</code>. All arms have identical types or <code>never</code>.</li>
+</ul>
+<h2 id="10-7-panic">10.7 <code>panic</code></h2>
+<pre><code class="language-gex">panic(0x21);
+</code></pre>
+<ul>
+<li>The argument is <code>u32</code>. <code>panic</code> is a statement; it ends the flow. For an expression position that requires <code>never</code> (for example the <code>else</code> branch of an <code>if</code> expression), call a function <code>-&gt; never</code>.</li>
+<li>The program stops immediately. <strong>No other code is executed.</strong></li>
+<li>The v0.1 hosted runtime prints to stderr <code>panic: 0x00000021 at src/main.gex:12:5</code>, then exits with code <strong>101</strong>.</li>
+<li>The panic code is printed as <code>0x</code> followed by exactly 8 lowercase hexadecimal digits: <code>panic: 0x0000002a at src/main.gex:12:5</code>.</li>
+</ul>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.html">Install</a>
+        <a href="../docs.html">Documentation</a>
+        <a href="../support.html">Support</a>
+        <a href="../community.html">Community</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../devlog.html">DevLog</a>
+        <a class="footer-rss" href="../feed.xml" type="application/rss+xml" title="RSS feed for DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

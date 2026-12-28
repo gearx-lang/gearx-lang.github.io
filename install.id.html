@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instalasi Gear-X - Gear-X</title>
+  <link rel="icon" type="image/png" href="assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="DevLog Gear-X RSS" href="feed.id.xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Navigasi Utama">
+        <div class="nav-group">
+          <a class="nav-link active" href="install.id.html">Install</a>
+          <a class="nav-link" href="docs.id.html">Docs</a>
+          <a class="nav-link" href="support.id.html">Support</a>
+        </div>
+        <a class="brand-center" href="index.id.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="community.id.html">Community</a>
+          <a class="nav-link" href="blog.id.html">Blog</a>
+          <a class="nav-link" href="devlog.id.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main">
+    <article class="docs-article"><div class="md-body"><h1 id="instalasi-gear-x">Instalasi Gear-X</h1>
+<p>Compiler Gear-X bernama <code>rotor</code>. Compiler ini menerjemahkan kode sumber <code>.gex</code> menjadi C11, lalu memanggil compiler C di sistem Anda untuk menghasilkan program biner.</p>
+<h2 id="1-kebutuhan-sistem">1. Kebutuhan Sistem</h2>
+<ul>
+<li><strong>Sistem Operasi:</strong> Linux (<code>x86_64</code>) adalah target utama saat ini. Windows melalui WSL2 hanya jalan pintas; build native Windows belum tercakup.</li>
+<li><strong>Compiler C:</strong> GCC (minimal versi 9) atau Clang (minimal versi 10).</li>
+<li><strong>Go:</strong> Minimal versi 1.22 (lihat <code>go.mod</code>).</li>
+<li><strong>Perkakas build:</strong> <code>git</code> dan <code>make</code>.</li>
+</ul>
+<blockquote class="warning-callout" data-footer="Jangan gunakan di produksi">
+<p><strong>Catatan jujur:</strong> Pengembangan dan build saat ini masih difokuskan untuk Linux <code>x86_64</code> terlebih dahulu karena Gear-X masih eksperimental. Platform dan arsitektur lain, termasuk Windows (dengan atau tanpa WSL2), belum teruji atau terjamin dan bisa rusak tanpa pemberitahuan.</p>
+</blockquote>
+<p class="warning-help">Menemukan masalah? <a href="https://github.com">Bantu kami di GitHub</a>.</p>
+<h2 id="2-membangun-rotor-dari-source">2. Membangun <code>rotor</code> dari Source</h2>
+<p><code>rotor</code> ditulis dalam Go. Target <code>build</code> pada Makefile menjalankan <code>go build -o bin/rotor ./cmd/rotor</code>.</p>
+<pre><code class="language-bash">git clone https://example.org/gearx.git
+cd gearx
+make build
+</code></pre>
+<p>Perintah tersebut menghasilkan binary di <code>bin/rotor</code> (di Windows native: <code>bin/rotor.exe</code>). Periksa apakah binary <code>rotor</code> sudah siap dijalankan:</p>
+<pre><code class="language-bash">./bin/rotor --version
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">rotor 0.0.2
+</code></pre>
+<p>Opsional, jalankan test atau pemeriksaan lengkap proyek:</p>
+<pre><code class="language-bash">make test
+make check
+</code></pre>
+<p><code>make check</code> menjalankan pemeriksaan hiddenchars, <code>gofmt</code>, <code>go vet</code>, lalu seluruh test. Makefile tidak menyediakan target <code>install</code>; jalankan <code>./bin/rotor</code> langsung atau salin binary ke direktori yang ada di <code>PATH</code>, misalnya:</p>
+<pre><code class="language-bash">sudo install -m 755 bin/rotor /usr/local/bin/rotor
+</code></pre>
+<h2 id="3-membuat-proyek-pertama">3. Membuat Proyek Pertama</h2>
+<p>Buat satu folder proyek yang berisi berkas konfigurasi <code>rotor.toml</code> dan folder <code>src/</code>:</p>
+<pre><code class="language-text">hello/
+├── rotor.toml
+└── src/
+    └── main.gex
+</code></pre>
+<p>Isi <code>rotor.toml</code>:</p>
+<pre><code class="language-toml">[package]
+name = &quot;hello&quot;
+version = &quot;0.1.0&quot;
+
+[build]
+entry = &quot;src/main.gex&quot;
+cc = &quot;cc&quot;
+cflags = &quot;-O2&quot;
+out = &quot;build&quot;
+</code></pre>
+<p>Isi <code>src/main.gex</code>:</p>
+<pre><code class="language-gex">use std;
+
+pub fn main() -&gt; void ? std.IoE {
+    std.print(&quot;let's build and soar 🚀\n&quot;)?;
+}
+</code></pre>
+<h2 id="4-menjalankan-program">4. Menjalankan Program</h2>
+<p>Gunakan <code>rotor run</code> untuk membangun sekaligus menjalankan program, atau <code>rotor build</code> untuk menghasilkan binary saja:</p>
+<pre><code class="language-bash">rotor run ./hello
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">let's build and soar 🚀
+</code></pre>
+<p>Hasil kompilasi disimpan di dalam folder <code>build/bin/hello</code>, sedangkan kode C11 hasil terjemahannya dapat dilihat di <code>build/gen/</code>.</p>
+</div></article>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="install.id.html">Install</a>
+        <a href="docs.id.html">Docs</a>
+        <a href="support.id.html">Support</a>
+        <a href="community.id.html">Community</a>
+        <a href="blog.id.html">Blog</a>
+        <a href="devlog.id.html">DevLog</a>
+        <a class="footer-rss" href="feed.id.xml" type="application/rss+xml" title="Feed RSS DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/highlight.js"></script>
+  <script src="assets/language.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

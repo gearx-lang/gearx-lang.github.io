@@ -1,0 +1,146 @@
+[
+  {
+    "source": "/docs/en/introduction.md",
+    "slug": "introduction",
+    "url": "/docs/introduction.html",
+    "title": "Introduction"
+  },
+  {
+    "source": "/docs/en/panduan.md",
+    "slug": "panduan",
+    "url": "/docs/panduan.html",
+    "title": "Gear-X Learning Guide"
+  },
+  {
+    "source": "/docs/en/docs-v0.0.1.md",
+    "slug": "docs-v0.0.1",
+    "url": "/docs/docs-v0.0.1.html",
+    "title": "Language Fundamentals"
+  },
+  {
+    "source": "/docs/en/docs-v0.0.2.md",
+    "slug": "docs-v0.0.2",
+    "url": "/docs/docs-v0.0.2.html",
+    "title": "Struct, References (lend), Methods (Inject), and Enum"
+  },
+  {
+    "source": "/docs/en/install.md",
+    "slug": "install",
+    "url": "/docs/install.html",
+    "title": "Installing Gear-X"
+  },
+  {
+    "source": "/docs/en/hello-world.md",
+    "slug": "hello-world",
+    "url": "/docs/hello-world.html",
+    "title": "Hello World"
+  },
+  {
+    "source": "/docs/en/diagnostics-and-support-guide.md",
+    "slug": "diagnostics-and-support-guide",
+    "url": "/docs/diagnostics-and-support-guide.html",
+    "title": "Diagnostics & Support Guide"
+  },
+  {
+    "source": "/docs/en/spec-00-overview.md",
+    "slug": "spec-00-overview",
+    "url": "/docs/spec-00-overview.html",
+    "title": "Gear-X Specification v0.1 (business layer)"
+  },
+  {
+    "source": "/docs/en/spec-01-program-structure-and-modules.md",
+    "slug": "spec-01-program-structure-and-modules",
+    "url": "/docs/spec-01-program-structure-and-modules.html",
+    "title": "1. Program Structure and Modules"
+  },
+  {
+    "source": "/docs/en/spec-02-lexical.md",
+    "slug": "spec-02-lexical",
+    "url": "/docs/spec-02-lexical.html",
+    "title": "2. Lexical"
+  },
+  {
+    "source": "/docs/en/spec-03-types.md",
+    "slug": "spec-03-types",
+    "url": "/docs/spec-03-types.html",
+    "title": "3. Types"
+  },
+  {
+    "source": "/docs/en/spec-04-declarations.md",
+    "slug": "spec-04-declarations",
+    "url": "/docs/spec-04-declarations.html",
+    "title": "4. Declarations"
+  },
+  {
+    "source": "/docs/en/spec-05-bindings-and-visibility.md",
+    "slug": "spec-05-bindings-and-visibility",
+    "url": "/docs/spec-05-bindings-and-visibility.html",
+    "title": "5. Bindings and Visibility"
+  },
+  {
+    "source": "/docs/en/spec-06-expressions-and-operators.md",
+    "slug": "spec-06-expressions-and-operators",
+    "url": "/docs/spec-06-expressions-and-operators.html",
+    "title": "6. Expressions and Operators"
+  },
+  {
+    "source": "/docs/en/spec-07-conversions.md",
+    "slug": "spec-07-conversions",
+    "url": "/docs/spec-07-conversions.html",
+    "title": "7. Conversions"
+  },
+  {
+    "source": "/docs/en/spec-08-arrays-slices-indexing.md",
+    "slug": "spec-08-arrays-slices-indexing",
+    "url": "/docs/spec-08-arrays-slices-indexing.html",
+    "title": "8. Arrays, Slices, and Indexing"
+  },
+  {
+    "source": "/docs/en/spec-09-parameter-references.md",
+    "slug": "spec-09-parameter-references",
+    "url": "/docs/spec-09-parameter-references.html",
+    "title": "9. Parameter References (lend)"
+  },
+  {
+    "source": "/docs/en/spec-10-statements-and-control.md",
+    "slug": "spec-10-statements-and-control",
+    "url": "/docs/spec-10-statements-and-control.html",
+    "title": "10. Statements and Control"
+  },
+  {
+    "source": "/docs/en/spec-11-error-handling.md",
+    "slug": "spec-11-error-handling",
+    "url": "/docs/spec-11-error-handling.html",
+    "title": "11. Error Handling"
+  },
+  {
+    "source": "/docs/en/spec-12-stdlib-testing-rotor-toml-cli.md",
+    "slug": "spec-12-stdlib-testing-rotor-toml-cli",
+    "url": "/docs/spec-12-stdlib-testing-rotor-toml-cli.html",
+    "title": "12. Standard Library, Testing, rotor.toml, and CLI"
+  },
+  {
+    "source": "/docs/en/spec-13-grammar.md",
+    "slug": "spec-13-grammar",
+    "url": "/docs/spec-13-grammar.html",
+    "title": "13. Grammar (EBNF)"
+  },
+  {
+    "source": "/docs/en/spec-14-deferred-and-reserved.md",
+    "slug": "spec-14-deferred-and-reserved",
+    "url": "/docs/spec-14-deferred-and-reserved.html",
+    "title": "14. Deferred and Reserved"
+  },
+  {
+    "source": "/docs/en/spec-15-complete-examples.md",
+    "slug": "spec-15-complete-examples",
+    "url": "/docs/spec-15-complete-examples.html",
+    "title": "15. Complete Examples"
+  },
+  {
+    "source": "/docs/en/spec-16-diagnostics.md",
+    "slug": "spec-16-diagnostics",
+    "url": "/docs/spec-16-diagnostics.html",
+    "title": "16. Diagnostics"
+  }
+]

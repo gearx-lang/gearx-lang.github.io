@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>14. Ditunda dan dicadangkan - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="DevLog Gear-X RSS" href="../feed.id.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Navigasi Utama">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.id.html">Install</a>
+          <a class="nav-link active" href="../docs.id.html">Docs</a>
+          <a class="nav-link" href="../support.id.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.id.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.id.html">Community</a>
+          <a class="nav-link" href="../blog.id.html">Blog</a>
+          <a class="nav-link" href="../devlog.id.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.id.html">Pengantar</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.id.html">Panduan Belajar Gear-X</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.id.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.id.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Materi Dasar Bahasa</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#1-memulai">1. Memulai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#2-leksikal">2. Leksikal dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#3-tipe">3. Tipe dan batas nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#4-fungsi">4. Fungsi dan akhir body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#5-binding">5. Binding dan nama</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#6-operator">6. Operator integer</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#7-shift-logika">7. Bitwise, logika, dan presedensi</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#8-konversi">8. Konversi eksplisit</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#9-kontrol">9. Kontrol alur dan label</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#10-panic">10. Main, never, dan panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#11-error">11. Error, propagasi, dan match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#12-output">12. Output standar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#lampiran-a-kode-error">Lampiran A — Kode error</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, Referensi (lend), Method (Inject), dan Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#2-deklarasi-dan-literal">2. Deklarasi dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#3-salinan-dan-akar-assignment">3. Salinan dan akar assignment</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#4-parameter-salinan">4. Parameter salinan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#5-mengubah-beberapa-field-dan-seluruh-nilai">5. Mengubah beberapa field dan seluruh nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#6-referensi-field-yang-terpisah">6. Referensi field yang terpisah</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#7-tabel-konfigurasi-immune-tanpa-array">7. Tabel konfigurasi immune tanpa array</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#8-enkapsulasi-dua-modul-datar">8. Enkapsulasi dua modul datar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#9-mengembalikan-struct-dengan-error-bawaan">9. Mengembalikan struct dengan error bawaan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#10-kegagalan-menghentikan-literal">10. Kegagalan menghentikan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#11-urutan-evaluasi-dan-snapshot-nilai">11. Urutan evaluasi dan snapshot nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#a-diagnostik-yang-diperiksa">A. Diagnostik yang diperiksa</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#12-method-dan-blok-inject-pada-struct">12. Method dan blok Inject pada struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#13-penggantian-seluruh-nilai-self-dan-rantai-tempat-field-p-g-f">13. Penggantian seluruh nilai self dan rantai tempat field (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#14-method-dan-fungsi-terkait-lintas-modul">14. Method dan fungsi terkait lintas modul</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#15-enum-perbandingan-match-dan-immune">15. enum, perbandingan ==/!=, match, dan immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#16-blok-inject-pada-enum-dan-kualifikasi-lintas-modul-modul-enum-varian">16. Blok Inject pada enum dan kualifikasi lintas modul (modul.Enum.Varian)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Spesifikasi Bahasa v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.id.html">0. Ringkasan</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.id.html">1. Struktur program dan modul</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.id.html">2. Leksikal</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.id.html">3. Tipe</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.id.html">4. Deklarasi</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.id.html">5. Binding dan visibilitas</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.id.html">6. Ekspresi dan operator</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.id.html">7. Konversi</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.id.html">8. Array, slice, indeks</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.id.html">9. Referensi Parameter (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.id.html">10. Statement dan kontrol</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.id.html">11. Error handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.id.html">12. Library standar, test, rotor.toml, CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.id.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link active" href="spec-14-deferred-and-reserved.id.html">14. Ditunda dan dicadangkan</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.id.html">15. Contoh lengkap</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.id.html">16. Diagnostik</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.id.html">Panduan Diagnostik &amp; Dukungan</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="14-ditunda-dan-dicadangkan">14. Ditunda dan dicadangkan</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fitur</th>
+<th>Status</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#[blueprint]</code> dan blueprint penuh (<code>pg</code>, <code>layout</code>, <code>map</code>, <code>mmio</code>)</td>
+<td>RFC blueprint (v0.0.6), lalu v0.2+</td>
+<td>Seluruh <code>#[blueprint]</code> ditolak <code>E0290</code> di v0.1; <code>surface</code> item top-level (§11.5). Kata memori kontekstual di dalam <code>#[blueprint]</code> (§2.3). Blueprint adalah tempat manajemen memori diimplementasikan (dokumen identitas proyek §3)</td>
+</tr>
+<tr>
+<td><code>collect</code></td>
+<td>Ditunda</td>
+<td>Representasi slot error kosong belum diputuskan</td>
+</tr>
+<tr>
+<td>Pemeriksa kepemilikan dan model kepemilikan memori</td>
+<td>Tidak direncanakan</td>
+<td>Gear-X tidak punya model memori bawaan (dokumen identitas proyek §3). Pemeriksaan tambahan hanya masuk lewat RFC yang disetujui pemilik</td>
+</tr>
+<tr>
+<td><code>lend</code> sebagai nilai kembalian</td>
+<td>Ditunda</td>
+<td>Butuh RFC yang disetujui pemilik: <code>lend</code> adalah aturan akses parameter (§9), bukan pengatur umur memori</td>
+</tr>
+<tr>
+<td>Kata <code>ownership</code>, <code>own</code>, <code>linear</code>, <code>copy</code>, <code>move</code></td>
+<td>Dibebaskan</td>
+<td>Nama biasa; bukan model memori. Kata kunci model memori kelak wajib kontekstual di dalam <code>#[blueprint]</code> (§2.3)</td>
+</tr>
+<tr>
+<td><code>?[cleanup]</code></td>
+<td>Ditunda</td>
+<td>Butuh tipe linear; arti <code>linear</code> belum diputuskan, jadi jadwalnya belum pasti</td>
+</tr>
+<tr>
+<td><code>sail</code> / <code>anchor</code> / <code>row</code> / <code>cancel</code> (async)</td>
+<td>Ditunda</td>
+<td>Cadangan penuh (§2.3); arah async belum diputuskan (bisa paket pihak ketiga)</td>
+</tr>
+<tr>
+<td>Domain <code>#[cpu]</code>, <code>#[os]</code></td>
+<td>v0.2+</td>
+<td>Satu sigil <code>#[...]</code> untuk semua domain; <code>@</code> tidak dipakai. Ditolak <code>E0290</code>. <code>asm</code> kontekstual di dalam <code>#[cpu]</code>. Domain <code>gpu</code> dihapus dari rencana</td>
+</tr>
+<tr>
+<td>Generik, <code>Opt(T)</code></td>
+<td>v0.2+</td>
+<td>Di v0.1, tulis union sendiri</td>
+</tr>
+<tr>
+<td><code>budget</code>, <code>range</code> type, <code>secret</code>, <code>declassify</code></td>
+<td>v0.2+</td>
+<td>Cadangan penuh (§2.3)</td>
+</tr>
+<tr>
+<td><code>acute</code></td>
+<td>Ditunda</td>
+<td>Definisi belum ada</td>
+</tr>
+<tr>
+<td>FFI ke C, <code>printf</code></td>
+<td>v0.2+</td>
+<td><code>printf</code> hanya lewat blueprint, kalau nanti diizinkan</td>
+</tr>
+<tr>
+<td>Library pihak ketiga dengan blueprint sendiri (aturan T1–T6)</td>
+<td>v0.2+</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rotor expand</code></td>
+<td>v0.2+</td>
+<td>Untuk <code>sail</code></td>
+</tr>
+<tr>
+<td>Layout memori struct yang dijamin</td>
+<td>v0.2+</td>
+<td>Lewat <code>layout</code></td>
+</tr>
+<tr>
+<td><code>align(N)</code> pada struct</td>
+<td>v0.0.3</td>
+<td>Sintaks dikenali sejak v0.0.2 dan ditolak dengan <code>E0290</code>; implementasi lewat <code>_Alignas</code> C11. Compiler tidak pernah mengurutkan ulang field; <code>packed</code> hanya di blueprint</td>
+</tr>
+<tr>
+<td>Array di field struct, varian union, tipe <code>immune</code>, dan payload error</td>
+<td>v0.0.3</td>
+<td>Ditolak <code>E0424</code> di v0.0.2</td>
+</tr>
+<tr>
+<td>Meminjam payload union di <code>match</code> (mis. <code>match lend c</code>)</td>
+<td>v0.0.3</td>
+<td>Belum ada; ikatan arm adalah salinan, juga untuk payload error</td>
+</tr>
+<tr>
+<td>Nilai error sebagai nilai penuh (field, kembalian <code>-&gt; E</code>, <code>const</code>/<code>var</code>, <code>immune</code>)</td>
+<td>Lewat RFC</td>
+<td>Ditolak <code>E0427</code> di v0.1</td>
+</tr>
+<tr>
+<td>Pola dengan nilai literal (<code>Set(5) =&gt;</code>, <code>NotFound { id: 5 } =&gt;</code>)</td>
+<td>Lewat RFC</td>
+<td><code>E0201</code> dengan hint</td>
+</tr>
+<tr>
+<td><code>Inject</code> untuk set error; target <code>surface</code> berpayload; mencetak payload di keluaran <code>main</code></td>
+<td>Lewat RFC</td>
+<td><code>E0313</code>, <code>E0632</code>, nama saja</td>
+</tr>
+<tr>
+<td>Blok <code>Obey</code></td>
+<td>v0.0.6 (RFC blueprint)</td>
+<td>Arah di D-074; <code>Obey</code> dicadangkan (§2.3). Method lewat <code>Inject</code> masuk dengan RFC-007 (§4.7)</td>
+</tr>
+</tbody>
+</table></div>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.id.html">Install</a>
+        <a href="../docs.id.html">Docs</a>
+        <a href="../support.id.html">Support</a>
+        <a href="../community.id.html">Community</a>
+        <a href="../blog.id.html">Blog</a>
+        <a href="../devlog.id.html">DevLog</a>
+        <a class="footer-rss" href="../feed.id.xml" type="application/rss+xml" title="Feed RSS DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

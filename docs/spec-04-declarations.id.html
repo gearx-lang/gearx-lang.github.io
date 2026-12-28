@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4. Deklarasi - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="DevLog Gear-X RSS" href="../feed.id.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Navigasi Utama">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.id.html">Install</a>
+          <a class="nav-link active" href="../docs.id.html">Docs</a>
+          <a class="nav-link" href="../support.id.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.id.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.id.html">Community</a>
+          <a class="nav-link" href="../blog.id.html">Blog</a>
+          <a class="nav-link" href="../devlog.id.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.id.html">Pengantar</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.id.html">Panduan Belajar Gear-X</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.id.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.id.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Materi Dasar Bahasa</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#1-memulai">1. Memulai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#2-leksikal">2. Leksikal dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#3-tipe">3. Tipe dan batas nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#4-fungsi">4. Fungsi dan akhir body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#5-binding">5. Binding dan nama</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#6-operator">6. Operator integer</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#7-shift-logika">7. Bitwise, logika, dan presedensi</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#8-konversi">8. Konversi eksplisit</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#9-kontrol">9. Kontrol alur dan label</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#10-panic">10. Main, never, dan panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#11-error">11. Error, propagasi, dan match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#12-output">12. Output standar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#lampiran-a-kode-error">Lampiran A — Kode error</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, Referensi (lend), Method (Inject), dan Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#2-deklarasi-dan-literal">2. Deklarasi dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#3-salinan-dan-akar-assignment">3. Salinan dan akar assignment</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#4-parameter-salinan">4. Parameter salinan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#5-mengubah-beberapa-field-dan-seluruh-nilai">5. Mengubah beberapa field dan seluruh nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#6-referensi-field-yang-terpisah">6. Referensi field yang terpisah</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#7-tabel-konfigurasi-immune-tanpa-array">7. Tabel konfigurasi immune tanpa array</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#8-enkapsulasi-dua-modul-datar">8. Enkapsulasi dua modul datar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#9-mengembalikan-struct-dengan-error-bawaan">9. Mengembalikan struct dengan error bawaan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#10-kegagalan-menghentikan-literal">10. Kegagalan menghentikan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#11-urutan-evaluasi-dan-snapshot-nilai">11. Urutan evaluasi dan snapshot nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#a-diagnostik-yang-diperiksa">A. Diagnostik yang diperiksa</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#12-method-dan-blok-inject-pada-struct">12. Method dan blok Inject pada struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#13-penggantian-seluruh-nilai-self-dan-rantai-tempat-field-p-g-f">13. Penggantian seluruh nilai self dan rantai tempat field (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#14-method-dan-fungsi-terkait-lintas-modul">14. Method dan fungsi terkait lintas modul</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#15-enum-perbandingan-match-dan-immune">15. enum, perbandingan ==/!=, match, dan immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#16-blok-inject-pada-enum-dan-kualifikasi-lintas-modul-modul-enum-varian">16. Blok Inject pada enum dan kualifikasi lintas modul (modul.Enum.Varian)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Spesifikasi Bahasa v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.id.html">0. Ringkasan</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.id.html">1. Struktur program dan modul</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.id.html">2. Leksikal</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.id.html">3. Tipe</a></li>
+<li><a class="sidebar-doc-link active" href="spec-04-declarations.id.html">4. Deklarasi</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.id.html">5. Binding dan visibilitas</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.id.html">6. Ekspresi dan operator</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.id.html">7. Konversi</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.id.html">8. Array, slice, indeks</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.id.html">9. Referensi Parameter (lend)</a></li>
+<li><a class="sidebar-doc-link" href="spec-10-statements-and-control.id.html">10. Statement dan kontrol</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.id.html">11. Error handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.id.html">12. Library standar, test, rotor.toml, CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.id.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.id.html">14. Ditunda dan dicadangkan</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.id.html">15. Contoh lengkap</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.id.html">16. Diagnostik</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.id.html">Panduan Diagnostik &amp; Dukungan</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="4-deklarasi">4. Deklarasi</h1>
+<p><strong>Visibilitas.</strong> Item top-level (<code>fn</code>, <code>type</code>, <code>immune</code>, <code>surface</code>) tanpa <code>pub</code> adalah <strong>privat</strong>: hanya bisa dipakai di modulnya; dari modul lain = <code>E0305</code>. <code>pub</code> membuatnya bisa dipakai modul lain. Aturan yang sama berlaku untuk fungsi blok <code>Inject</code> (§4.7) dan field struct (§4.2).</p>
+<ul>
+<li><code>use</code>, <code>test</code>, <code>Inject:</code>, dan penanda domain <code>#[...]</code> tidak punya visibilitas: <code>pub</code> di depannya = <code>E0201</code> dengan hint <code>use, test, Inject, and #[...] have no visibility; remove pub</code>.</li>
+<li>Varian dan isinya (payload union, field payload set error) tidak punya visibilitas sendiri; mereka mengikuti visibilitas tipenya. <code>pub</code> di depan varian atau field payload = <code>E0201</code> dengan hint <code>the data of a variant follows the visibility of its type</code>.</li>
+<li><code>pb</code> dan <code>pv</code> di awal item atau field = <code>E0201</code> dengan hint <code>items are private by default; write pub for a public item</code> (§2.2).</li>
+</ul>
+<p>Default privat adalah <strong>pengecualian</strong> dari prinsip &quot;tidak ada default&quot; (literal struct tanpa nilai default §6.10, <code>var</code> wajib diinisialisasi <code>E0501</code>, <code>rotor.toml</code> tanpa nilai bawaan <code>E0701</code>). Ia sah karena default-nya paling membatasi dan kesalahannya selalu tertangkap saat compile (<code>E0305</code>). Ia bukan preseden untuk default lain.</p>
+<h2 id="4-1-fungsi">4.1 Fungsi</h2>
+<pre><code class="language-gex">pub fn name(a: T, b: lend U, c: lend mut V) -&gt; R { ... }
+pub fn name(...) -&gt; R ? E { ... }
+</code></pre>
+<ul>
+<li>Tipe kembalian <strong>MUST</strong> ditulis, termasuk <code>-&gt; void</code>.</li>
+<li>Fungsi <code>-&gt; void</code> dan <code>-&gt; void ? E</code> boleh berakhir tanpa <code>return;</code>. Mencapai akhir body sama dengan <code>return;</code>: sukses, tanpa nilai.</li>
+<li>Fungsi bernilai (<code>-&gt; T</code>, <code>-&gt; T ? E</code>) <strong>MUST</strong> <code>return</code> di setiap jalur. Jalur yang bisa mencapai akhir body = <code>E0510</code>.</li>
+<li>Fungsi <code>-&gt; never</code> <strong>MUST NOT</strong> bisa mencapai akhir body atau <code>return</code> (<code>E0511</code>).</li>
+<li>Aturan ini berlaku juga untuk <code>main</code> (§11.6): <code>main -&gt; void</code> dan <code>main -&gt; void ? E</code> boleh berakhir tanpa <code>return;</code>.</li>
+<li>Tidak ada overloading, parameter default, atau variadic.</li>
+<li>Tipe parameter <strong>MUST NOT</strong> <code>void</code> atau <code>never</code>, juga lewat elemen array atau slice (<code>E0426</code>, §3.1; posisi: nama parameter, atau <code>[</code> array atau slice). Satu tanda tangan melaporkan paling banyak satu error tipe, menurut urutan ini: error tipe lain (<code>E0401</code>) lebih dulu, lalu <code>E0426</code> di tipe kembalian, lalu parameter dari kiri.</li>
+<li>Fungsi top-level dipanggil <code>name(...)</code> atau <code>module.name(...)</code>. Fungsi milik tipe ditulis di blok <code>Inject</code> dan dipanggil <code>o.f(...)</code>, <code>mut o.f(...)</code>, atau <code>Tipe.f(...)</code> (§4.7, §6.10).</li>
+</ul>
+<h2 id="4-2-struct">4.2 Struct</h2>
+<pre><code class="language-gex">pub type User struct {
+    pub id: u32,
+    name_len: u8,
+}
+</code></pre>
+<ul>
+<li>Field tanpa <code>pub</code> privat: hanya bisa dibaca atau ditulis dari modul yang sama; dari modul lain = <code>E0305</code>.</li>
+<li>Struct <strong>MUST</strong> punya paling sedikit satu field (<code>E0421</code>); <code>struct { }</code> ditolak.</li>
+<li>Nama field <strong>MUST</strong> unik dalam satu struct (<code>E0422</code>; pesan menyebut lokasi field pertama).</li>
+<li>Nama field <strong>MUST NOT</strong> sama dengan nama di tabel nama bawaan §5.1 (<code>E0423</code>; untuk <code>trunc</code> dengan hint §5.1). <code>IoE</code> tidak ada di tabel itu (milik <code>std</code>, §11) dan sah sebagai nama field. Nama <strong>varian</strong> (enum, union, error) tidak terkena aturan ini, kecuali <code>ok</code> dan <code>err</code> (§10.6); nama <strong>field payload error</strong> terkena. Keyword (§2.2, termasuk <code>void</code> dan <code>never</code>) tidak bisa menjadi nama field sama sekali: parser menolaknya lebih dulu dengan <code>E0201</code>, kata cadangan penuh dengan <code>E0290</code> (§2.3).</li>
+<li>Tipe field <strong>MUST NOT</strong> <code>[]T</code> (<code>E0530</code>).</li>
+<li>Tipe field <strong>MUST NOT</strong> <code>void</code> atau <code>never</code> (<code>E0426</code>, RFC-011): keduanya tidak punya nilai yang bisa disimpan. Diperiksa saat deklarasi, juga bila struct tidak pernah dipakai.</li>
+<li>Di v0.0.2 tipe field <strong>MUST NOT</strong> array <code>[N]T</code> dan <strong>MUST NOT</strong> struct atau union yang memuat array secara langsung atau tidak langsung (<code>E0424</code>: &quot;array di dalam tipe komposit tersedia di v0.0.3&quot;). Larangan ini sementara; ia dibuka di v0.0.3.</li>
+<li>Struct <strong>MUST NOT</strong> berisi dirinya sendiri secara langsung atau tidak langsung, termasuk lewat union (<code>E0420</code>; struct <code>S { u: U }</code> dengan union <code>U { S1: S }</code> = <code>E0420</code>). Semua larangan deklarasi di atas diperiksa saat deklarasi, bukan saat dipakai.</li>
+<li>Tipe field <code>pub</code> <strong>MUST</strong> tipe <code>pub</code> (<code>E0312</code>: &quot;jadikan tipe itu pub, atau jadikan field ini privat&quot;). Field privat boleh bertipe privat.</li>
+<li>Field <code>pub</code> boleh dibaca dan ditulis dari modul lain, walau struct punya field privat.</li>
+<li><strong>Literal struct yang punya paling sedikit satu field privat hanya boleh ditulis di modul pemilik struct itu</strong> (<code>E0432</code>; pesan menyebut field privat yang menghalangi dan menyarankan fungsi <code>pub</code> pembuat, mis. <code>order.new_order(...)</code>). Struct yang semua field-nya <code>pub</code> boleh dibuat literal di mana saja. Menyalin seluruh nilai (<code>p = q</code>, <code>p = f()</code>) tidak terkena larangan ini.</li>
+<li>Sintaks <code>align(N)</code> ditulis tepat sesudah <code>struct</code>: <code>pub type S struct align(16) { ... }</code> (<code>align</code> kata kontekstual, bukan keyword). Di v0.0.2 parser mengenalinya dan compiler menolaknya dengan <code>E0290</code> (&quot;align tersedia di v0.0.3&quot;). Compiler tidak pernah mengurutkan ulang field.</li>
+</ul>
+<h2 id="4-3-enum">4.3 Enum</h2>
+<pre><code class="language-gex">pub type Mode enum { Auto, Manual, Off }
+
+pub fn label(m: Mode) -&gt; u32 {
+    return match m {
+        Auto =&gt; 1,
+        Manual =&gt; 2,
+        Off =&gt; 3,
+    };
+}
+</code></pre>
+<ul>
+<li><code>enum</code> adalah pilihan tertutup <strong>tanpa data dan tanpa nilai angka</strong> yang terlihat. Tidak ada konversi enum ↔ integer atau <code>bool</code> (§6.7), juga tidak lewat <code>widen</code>/<code>narrow</code>/<code>wrap</code>/<code>bitcast</code>. Ukuran dan representasi di memori tidak dijamin (§3.4; <code>layout</code> di blueprint).</li>
+<li>Minimal satu varian: enum kosong = <code>E0421</code>. Nama varian ganda = <code>E0422</code>. Nama varian <code>PascalCase</code> menurut konvensi; nama varian tidak terkena larangan nama bawaan (§5.1). Varian bernama <code>ok</code> atau <code>err</code> = <code>E0423</code> dengan hint <code>ok/err are reserved for result patterns; choose another variant name</code>, diperiksa saat deklarasi, juga bila enum tidak dipakai.</li>
+<li>Nilai ditulis <code>Mode.Auto</code>; dari modul lain <code>m.Mode.Auto</code> (enum <code>pub</code>). Varian yang tidak ada = <code>E0425</code>.</li>
+<li>Operator: hanya <code>==</code> dan <code>!=</code>, dan hanya bila kedua sisi bertipe enum yang <strong>sama</strong>: enum berbeda atau integer = <code>E0412</code>. Operator lain tidak berlaku untuk enum.</li>
+<li>Enum adalah tipe nilai: boleh menjadi tipe <code>const</code>/<code>var</code>, field struct, parameter (salinan, <code>lend</code>, <code>lend mut</code>), kembalian, payload error, dan <code>immune</code> (§4.6). Array of enum mengikuti batasan array v0.0.2.</li>
+<li>Enum privat <strong>MUST NOT</strong> muncul di signature atau field <code>pub</code> (<code>E0312</code>, aturan A3).</li>
+<li><code>match</code> atas enum: §10.6. Fungsi milik enum: §4.7.</li>
+</ul>
+<h2 id="4-4-union">4.4 Union</h2>
+<pre><code class="language-gex">pub type Cmd union {
+    Set: SetCmd,
+    Target: i32,
+    Status: void,
+}
+</code></pre>
+<ul>
+<li><code>union</code> adalah pilihan tertutup: setiap varian membawa tepat satu nilai dari tipenya, atau tidak membawa data (<code>void</code>). Ukuran dan representasi di memori tidak dijamin (§3.4; <code>layout</code> di blueprint).</li>
+<li><strong>Deklarasi</strong> diperiksa saat deklarasi, juga bila union tidak pernah dipakai:
+<ul>
+<li>minimal satu varian; union kosong = <code>E0421</code>;</li>
+<li>nama varian ganda = <code>E0422</code> (pesan menyebut &quot;variant&quot; dan lokasi yang pertama);</li>
+<li>union <strong>MUST NOT</strong> memuat dirinya sendiri, langsung (<code>L { Next: L }</code>) atau tidak langsung lewat struct atau union lain (<code>E0420</code>);</li>
+<li>di v0.0.2 tipe varian <strong>MUST NOT</strong> array <code>[N]T</code> atau struct/union yang memuat array (<code>E0424</code>, sementara sampai v0.0.3, D-059);</li>
+<li>tipe varian <strong>MUST NOT</strong> <code>never</code> (<code>E0426</code>); <code>void</code> hanya berarti &quot;varian tanpa data&quot;;</li>
+<li>tipe varian <strong>MUST NOT</strong> <code>[]T</code> (<code>E0530</code>);</li>
+<li>union <code>pub</code> <strong>MUST NOT</strong> punya varian bertipe privat (<code>E0312</code>, aturan A3 RFC-006);</li>
+<li>varian bernama <code>ok</code> atau <code>err</code> = <code>E0423</code> dengan hint <code>ok/err are reserved for result patterns; choose another variant name</code>.</li>
+</ul>
+</li>
+<li>Nama varian <code>PascalCase</code> menurut konvensi, tidak dipaksa (sama dengan enum); nama varian tidak terkena larangan nama bawaan (§5.1), kecuali <code>ok</code> dan <code>err</code> (di atas). Tidak ada larangan tambahan karena nama C: cgen menjaga nama C tidak bentrok, jadi varian bernama <code>tag</code>, <code>payload</code>, <code>Tag</code>, <code>None</code>, <code>p_Set</code>, dan <code>Set</code> boleh ada dalam satu union.</li>
+<li><strong>Konstruksi:</strong> <code>Cmd.Set(x)</code>, <code>Cmd.Target(2500)</code>; varian <code>void</code>: <code>Cmd.Status</code> tanpa kurung. Dari modul lain: <code>m.Cmd.Set(x)</code>, <code>m.Cmd.Status</code>, hanya untuk union <code>pub</code> (union privat modul lain = <code>E0305</code>).
+<ul>
+<li>Argumen <strong>MUST</strong> bertipe persis tipe varian; tidak ada konversi implisit (<code>E0412</code>; literal yang tidak muat = <code>E0410</code>).</li>
+<li>Jumlah argumen <strong>MUST</strong> sesuai varian (<code>E0412</code>, sama dengan panggilan fungsi yang jumlah argumennya salah): varian berdata tanpa argumen (<code>Cmd.Set</code>), varian <code>void</code> dengan argumen (<code>Cmd.Status(1)</code>), atau lebih dari satu argumen (<code>Cmd.Set(1, 2)</code>). Pesannya memakai satu pola, <code>variant Set of union Cmd ...</code>.</li>
+<li>Payload bukan referensi: <code>Cmd.Set(lend x)</code> = <code>E0552</code> (§9 aturan 1).</li>
+<li>Argumen dievaluasi tepat sekali, sebelum union dibuat. Union menyimpan <strong>salinan</strong>: mengubah variabel asal sesudahnya tidak mengubah union.</li>
+<li>Varian yang tidak ada (<code>Cmd.Nope(1)</code>, <code>Cmd.Nope</code>, <code>m.Cmd.Nope</code>) = <code>E0425</code>.</li>
+</ul>
+</li>
+<li>Isi union hanya bisa dibaca lewat <code>match</code> (§10.6). Akses langsung <code>c.Set</code> = <code>E0412</code> (hint: <code>the data of a union is read with match</code>).</li>
+<li>Union adalah tipe nilai: boleh menjadi tipe <code>const</code>/<code>var</code>, field struct, payload union lain, parameter (salinan, <code>lend</code>, <code>lend mut</code>), kembalian, payload error, dan <code>immune</code> (§4.6). <code>var</code> bertipe union boleh diganti seluruhnya (<code>c = Cmd.Status;</code>). Array of union mengikuti batasan array v0.0.2.</li>
+<li>Operator: tidak ada. <code>==</code>/<code>!=</code> atas union = <code>E0414</code>.</li>
+<li><code>match</code> atas union: §10.6. Fungsi milik union: §4.7.</li>
+</ul>
+<h2 id="4-5-set-error">4.5 Set error</h2>
+<p>Lihat §11.1.</p>
+<h2 id="4-6-immune">4.6 <code>immune</code></h2>
+<pre><code class="language-gex">pub immune MAX_USERS: u32 = 1_000;
+pub immune ORIGIN: Point = Point { x: 0, y: 0 };
+</code></pre>
+<ul>
+<li>Hanya di top-level. <code>immune</code> di dalam fungsi = <code>E0201</code> dengan hint <code>immune is top-level only; inside a function use const</code>.</li>
+<li>Nilainya <strong>MUST</strong> bisa dihitung saat kompilasi (<code>E0440</code>): literal, <code>immune</code> lain, field sebuah <code>immune</code> (<code>ORIGIN.x</code>), nilai enum (<code>Mode.Off</code>, <code>m.Mode.Off</code>; RFC-008), konstruksi union yang argumennya konstan (<code>Cmd.Status</code>, <code>Cmd.Set(5)</code>, <code>Cmd.Move(Point { x: 1, y: 2 })</code>, <code>Cmd.Set(LIMIT)</code>, <code>m.Cmd.Set(5)</code>; RFC-011), struct/array literal, dan operator wrap/saturasi/bitwise/perbandingan. Operator checked di sini dievaluasi saat kompilasi; kalau gagal, hasilnya compile error (<code>E0441</code>).</li>
+<li>Perbandingan float (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>) di nilai <code>immune</code> dihitung seperti saat jalan): NaN tidak sama dengan apa pun dan setiap perbandingan dengan NaN bernilai false kecuali <code>!=</code>; <code>+0</code> sama dengan <code>−0</code>; ±inf dibandingkan seperti bilangan; operand <code>f32</code> dibandingkan sebagai <code>f32</code>. Operasi float di nilai <code>immune</code> mengikuti §6.3, termasuk tanpa penggabungan.</li>
+<li>Bentuk yang belum tersedia (§6.2, §6.3, §6.7, §7; D-105 (1)) juga <code>E0290</code> di nilai <code>immune</code>, dengan teks yang sama: <code>immune K: f64 = (1.5 +? 2.0)?;</code>, <code>immune K: usize = 1 +| 2;</code>, dan <code>narrow</code> dari float (sebelumnya <code>E0440</code>).</li>
+<li>Nilai <code>usize</code> <strong>MUST</strong> sama di target 32 dan 64 bit (§7). Setiap operasi <code>usize</code> di nilai <code>immune</code> dihitung untuk kedua lebar; bila hasilnya berbeda, atau operasi tercek gagal hanya di salah satu lebar, <code>E0440</code> di operasi itu (operand kiri untuk operator biner, operator untuk unary), dengan pesan <code>result of '-%' on usize depends on whether usize has 32 or 64 bits</code> dan hint <code>an immune value must be the same on every target; use u64 for this value</code>. Nama operator di pesan adalah operator operasi itu. Contoh: <code>0 -% 1</code>, <code>65536 *% 65536</code>, <code>65536 &lt;&lt; 16</code>, <code>~0</code>, <code>-%1</code>, <code>(4294967295 +? 1)?</code>, dan <code>A +% 1</code> dengan <code>immune A: usize = 4294967295;</code>. Operasi tercek yang gagal di kedua lebar, misalnya <code>(0 -? 1)?</code>, tetap <code>E0441</code>.</li>
+<li>Tipe <strong>MUST NOT</strong> <code>[]T</code>.</li>
+<li>Di v0.0.2 tipe <strong>MUST NOT</strong> array atau struct yang memuat array (<code>E0424</code>); contoh <code>immune GREETING: [5]u8 = &quot;hello&quot;;</code> berlaku mulai v0.0.3.</li>
+<li>Tipe sebuah <code>pub immune</code> <strong>MUST</strong> tipe <code>pub</code> (<code>E0312</code>).</li>
+<li>Tipe <strong>MUST NOT</strong> <code>void</code> atau <code>never</code> (<code>E0426</code> di awal deklarasi, §3.1).</li>
+<li>Tipe sebuah <code>immune</code> diperiksa lebih dulu daripada nilainya, dan satu <code>immune</code> melaporkan paling banyak satu error (§16): <code>E0401</code>, <code>E0424</code>, <code>E0426</code>, dan <code>E0312</code> mengalahkan <code>E0410</code>, <code>E0440</code>, dan <code>E0441</code>.</li>
+<li><code>immune</code> bertipe struct sah, termasuk struct bersarang; field-nya boleh dibaca di fungsi dan di <code>immune</code> lain. <code>ORIGIN.x = 5</code> = <code>E0502</code> dan <code>lend mut ORIGIN</code> = <code>E0550</code>.</li>
+<li><code>immune</code> bertipe union sah (<code>pub immune DEFAULT_CMD: Cmd = Cmd.Status;</code>); isinya dibaca lewat <code>match DEFAULT_CMD { ... }</code>. <code>DEFAULT_CMD = ...</code> = <code>E0502</code> dan <code>lend mut DEFAULT_CMD</code> = <code>E0550</code>. Argumen konstruksi yang bukan konstanta = <code>E0440</code>.</li>
+<li>Literal <code>immune</code> yang punya field privat dari modul lain = <code>E0432</code> (§4.2); konstanta seperti itu disediakan modul pemilik.</li>
+<li><strong>Batas jaminan</strong>:
+<ul>
+<li><strong>Dijamin bahasa:</strong> tidak ada kode Gear-X, termasuk blueprint, yang bisa menulis lewat nama <code>immune</code> (<code>E0502</code>, <code>E0550</code>). Aturan ini <strong>MUST</strong> tetap berlaku saat blueprint, raw, dan FFI datang (v0.2): blueprint <strong>MUST NOT</strong> mengambil alamat yang bisa ditulis dari <code>immune</code>.</li>
+<li><strong>Tidak dijamin:</strong> lokasi fisik (<code>.rodata</code>, flash, RAM) dan perlindungan dari pointer mentah atau kode C luar. Itu urusan target, linker, dan nanti <code>layout</code> di blueprint (v0.0.6). Di v0.0.2 <code>immune</code> diterjemahkan ke C <code>static const</code>; penempatannya ditentukan target dan linker (di banyak chip AVR, data <code>const</code> disalin ke RAM; dengan optimasi, nilainya bisa dilipat).</li>
+</ul>
+</li>
+<li>Di v0.1 tidak ada <code>const</code> atau <code>var</code> di top-level. <strong>Tidak ada state global yang bisa diubah.</strong></li>
+</ul>
+<h2 id="4-7-blok-inject-fungsi-milik-tipe">4.7 Blok <code>Inject</code> (fungsi milik tipe)</h2>
+<pre><code class="language-gex">pub type Counter struct {
+    value: u32,
+}
+
+Inject: Counter {
+    pub fn new() -&gt; Counter {
+        return Counter { value: 0 };
+    }
+
+    pub fn get(self: lend) -&gt; u32 {
+        return self.value;
+    }
+
+    pub fn bump(self: lend mut) -&gt; void ? ArithE {
+        self.value = (self.value +? 1)?;
+    }
+}
+
+pub fn main() -&gt; void ? ArithE {
+    var c = Counter.new();
+    mut c.bump()?;
+    const v: u32 = c.get();
+}
+</code></pre>
+<ul>
+<li><code>Inject: Nama { ... }</code> adalah deklarasi top-level <strong>tanpa</strong> visibilitas (<code>pub Inject:</code> = <code>E0201</code>, §4). <code>Nama</code> <strong>MUST</strong> tipe <code>struct</code>, <code>enum</code>, atau <code>union</code> buatan user di <strong>modul yang sama</strong>; tipe primitif, set error, dan tipe modul lain = <code>E0313</code>; nama tak dikenal = <code>E0307</code>. <code>Inject</code> untuk <code>union</code> sah sejak RFC-011 (aturan sementara <code>E0290</code> dicabut).</li>
+<li>Paling banyak satu blok <code>Inject</code> per tipe (<code>E0314</code>). Isi blok <strong>hanya</strong> fungsi (<code>E0245</code>), masing-masing privat atau <code>pub</code> (§4) dan mengikuti semua aturan §4.1.</li>
+<li>Dua fungsi bernama sama di satu blok = <code>E0306</code> (tanpa overloading). Nama fungsi <strong>MUST NOT</strong> sama dengan nama <strong>anggota</strong> tipe itu, field atau varian (<code>E0315</code>; untuk varian aturan P7, RFC-008: <code>Mode.Auto</code> sudah berarti varian). Di fungsi enum ber-<code>self: lend mut</code>, <code>self = Mode.Manual;</code> sah dan <code>match self { ... }</code> sah; <code>Mode.Auto.f()</code> = <code>E0553</code> (nilai sementara). Sama untuk union: <code>self = Cmd.Status;</code> dan <code>match self { ... }</code> sah; <code>Cmd.Status.f()</code> dan <code>Cmd.Set(1).f()</code> = <code>E0553</code>; nama fungsi sama dengan nama varian = <code>E0315</code>.</li>
+<li><strong>Penerima.</strong> Fungsi berpenerima menulis keyword penerima (§2.2) sebagai parameter <strong>pertama</strong> dengan mode saja: <code>self: lend</code> atau <code>self: lend mut</code>. Tipenya tidak ditulis; tipenya selalu <code>Nama</code>. Dengan tipe = <code>E0241</code>; tanpa mode = <code>E0242</code>; bukan parameter pertama = <code>E0243</code>; di fungsi di luar blok <code>Inject</code> = <code>E0244</code>; keyword penerima dipakai sebagai nama apa pun = <code>E0240</code>. Pesan error tentang penerima selalu menyebut kata &quot;receiver&quot; dan keyword-nya.</li>
+<li>Tidak ada alias tipe (<code>Self</code>). Field dan fungsi lain hanya diakses lewat <code>self.</code>; nama field saja tidak pernah berarti <code>self.field</code>.</li>
+<li><code>self: lend</code> = pinjam baca (<code>self.value = ...</code> = <code>E0551</code>); <code>self: lend mut</code> = pinjam tulis. Penerima salinan tidak ada.</li>
+<li>Fungsi tanpa penerima (misalnya <code>new</code>) adalah fungsi biasa; <code>new</code> bukan nama istimewa dan tidak ada konstruktor otomatis.</li>
+<li>Pemanggilan (§6.10): fungsi <code>self: lend</code> hanya <code>o.f(...)</code>; fungsi <code>self: lend mut</code> hanya <code>mut o.f(...)</code>; fungsi tanpa penerima hanya <code>Tipe.f(...)</code> (lintas modul <code>modul.Tipe.f(...)</code>). Tanpa <code>mut</code> untuk <code>self: lend mut</code> = <code>E0570</code>; <code>mut</code> di tempat lain = <code>E0571</code>; bentuk salah jenis (<code>Tipe.f(lend o)</code>, <code>o.new()</code>) = <code>E0572</code>; <code>mut</code> yang tidak diikuti <code>place.f(...)</code> = <code>E0246</code>; nama yang tidak ada di blok = <code>E0317</code>.</li>
+<li><code>o</code> <strong>MUST</strong> place (§9 aturan 2). Penerima nilai sementara (<code>make().get()</code>, <code>a[i]?.get()</code>) = <code>E0553</code>, juga untuk fungsi baca; membaca field dari nilai sementara (<code>make().x</code>) tetap sah.</li>
+<li>Penerima adalah argumen referensi pertama: <code>o.f(a)</code> = <code>f(lend o, a)</code> dan <code>mut o.f(a)</code> = <code>f(lend mut o, a)</code>, dengan semua aturan dan kode §9 (<code>E0550</code>, <code>E0553</code>, <code>E0554</code>). Di dalam fungsi, <code>mut self.g()</code> dan <code>g(lend mut self)</code> hanya bila <code>self: lend mut</code>.</li>
+<li>Visibilitas: tipe privat <strong>MUST NOT</strong> punya fungsi <code>pub</code> di blok <code>Inject</code>-nya, dan fungsi <code>pub</code> <strong>MUST NOT</strong> memakai tipe privat di signature, termasuk set error privat di <code>-&gt; T ? E</code> (<code>E0312</code>, RFC-012). Fungsi privat dari modul lain = <code>E0305</code>. Fungsi di blok boleh memakai field privat tipenya (modul yang sama); modul lain tidak bisa menambah fungsi ke tipe itu.</li>
+<li>Dispatch statis: satu panggilan = satu fungsi yang diketahui saat compile; tanpa interface, pewarisan, atau vtable. Biaya <code>o.f()</code> sama dengan <code>f(lend o)</code>.</li>
+<li>Blok <code>Inject</code> berada di luar <code>Obey</code> dan tidak bisa diubah blueprint. <code>Inject</code> bukan dependency injection.</li>
+</ul>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.id.html">Install</a>
+        <a href="../docs.id.html">Docs</a>
+        <a href="../support.id.html">Support</a>
+        <a href="../community.id.html">Community</a>
+        <a href="../blog.id.html">Blog</a>
+        <a href="../devlog.id.html">DevLog</a>
+        <a class="footer-rss" href="../feed.id.xml" type="application/rss+xml" title="Feed RSS DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

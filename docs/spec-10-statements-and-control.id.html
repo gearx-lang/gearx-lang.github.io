@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10. Statement dan kontrol - Gear-X</title>
+  <link rel="icon" type="image/png" href="../assets/gearx-logo-white.png">
+  <link rel="alternate" type="application/rss+xml" title="DevLog Gear-X RSS" href="../feed.id.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="center-nav" aria-label="Navigasi Utama">
+        <div class="nav-group">
+          <a class="nav-link" href="../install.id.html">Install</a>
+          <a class="nav-link active" href="../docs.id.html">Docs</a>
+          <a class="nav-link" href="../support.id.html">Support</a>
+        </div>
+        <a class="brand-center" href="../index.id.html">
+          <span class="brand-wordmark">Gear-X</span>
+        </a>
+        <div class="nav-group">
+          <a class="nav-link" href="../community.id.html">Community</a>
+          <a class="nav-link" href="../blog.id.html">Blog</a>
+          <a class="nav-link" href="../devlog.id.html">DevLog</a>
+        </div>
+      </nav>
+      <div class="language-control" hidden></div>
+    </div>
+  </header>
+  <main class="site-main site-main--docs">
+    <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <ul class="sidebar-doc-list">
+        <li><a class="sidebar-doc-link" href="introduction.id.html">Pengantar</a></li>
+        <li><a class="sidebar-doc-link" href="panduan.id.html">Panduan Belajar Gear-X</a></li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">1. Getting Started</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="install.id.html">1.1 Installation</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="hello-world.id.html">1.2 Hello World</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">2. Materi Dasar Bahasa</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#1-memulai">1. Memulai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#2-leksikal">2. Leksikal dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#3-tipe">3. Tipe dan batas nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#4-fungsi">4. Fungsi dan akhir body</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#5-binding">5. Binding dan nama</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#6-operator">6. Operator integer</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#7-shift-logika">7. Bitwise, logika, dan presedensi</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#8-konversi">8. Konversi eksplisit</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#9-kontrol">9. Kontrol alur dan label</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#10-panic">10. Main, never, dan panic</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#11-error">11. Error, propagasi, dan match</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#12-output">12. Output standar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.1.id.html#lampiran-a-kode-error">Lampiran A — Kode error</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">3. Struct, Referensi (lend), Method (Inject), dan Enum</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#2-deklarasi-dan-literal">2. Deklarasi dan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#3-salinan-dan-akar-assignment">3. Salinan dan akar assignment</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#4-parameter-salinan">4. Parameter salinan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#5-mengubah-beberapa-field-dan-seluruh-nilai">5. Mengubah beberapa field dan seluruh nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#6-referensi-field-yang-terpisah">6. Referensi field yang terpisah</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#7-tabel-konfigurasi-immune-tanpa-array">7. Tabel konfigurasi immune tanpa array</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#8-enkapsulasi-dua-modul-datar">8. Enkapsulasi dua modul datar</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#9-mengembalikan-struct-dengan-error-bawaan">9. Mengembalikan struct dengan error bawaan</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#10-kegagalan-menghentikan-literal">10. Kegagalan menghentikan literal</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#11-urutan-evaluasi-dan-snapshot-nilai">11. Urutan evaluasi dan snapshot nilai</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#a-diagnostik-yang-diperiksa">A. Diagnostik yang diperiksa</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#12-method-dan-blok-inject-pada-struct">12. Method dan blok Inject pada struct</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#13-penggantian-seluruh-nilai-self-dan-rantai-tempat-field-p-g-f">13. Penggantian seluruh nilai self dan rantai tempat field (p.g.f())</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#14-method-dan-fungsi-terkait-lintas-modul">14. Method dan fungsi terkait lintas modul</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#15-enum-perbandingan-match-dan-immune">15. enum, perbandingan ==/!=, match, dan immune</a></li>
+<li><a class="sidebar-doc-link sidebar-sub-link" href="docs-v0.0.2.id.html#16-blok-inject-pada-enum-dan-kualifikasi-lintas-modul-modul-enum-varian">16. Blok Inject pada enum dan kualifikasi lintas modul (modul.Enum.Varian)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group">
+          <details class="sidebar-group-details" open>
+            <summary class="sidebar-group-title">4. Spesifikasi Bahasa v0.1</summary>
+            <ul class="sidebar-sub-list">
+              <li><a class="sidebar-doc-link" href="spec-00-overview.id.html">0. Ringkasan</a></li>
+<li><a class="sidebar-doc-link" href="spec-01-program-structure-and-modules.id.html">1. Struktur program dan modul</a></li>
+<li><a class="sidebar-doc-link" href="spec-02-lexical.id.html">2. Leksikal</a></li>
+<li><a class="sidebar-doc-link" href="spec-03-types.id.html">3. Tipe</a></li>
+<li><a class="sidebar-doc-link" href="spec-04-declarations.id.html">4. Deklarasi</a></li>
+<li><a class="sidebar-doc-link" href="spec-05-bindings-and-visibility.id.html">5. Binding dan visibilitas</a></li>
+<li><a class="sidebar-doc-link" href="spec-06-expressions-and-operators.id.html">6. Ekspresi dan operator</a></li>
+<li><a class="sidebar-doc-link" href="spec-07-conversions.id.html">7. Konversi</a></li>
+<li><a class="sidebar-doc-link" href="spec-08-arrays-slices-indexing.id.html">8. Array, slice, indeks</a></li>
+<li><a class="sidebar-doc-link" href="spec-09-parameter-references.id.html">9. Referensi Parameter (lend)</a></li>
+<li><a class="sidebar-doc-link active" href="spec-10-statements-and-control.id.html">10. Statement dan kontrol</a></li>
+<li><a class="sidebar-doc-link" href="spec-11-error-handling.id.html">11. Error handling</a></li>
+<li><a class="sidebar-doc-link" href="spec-12-stdlib-testing-rotor-toml-cli.id.html">12. Library standar, test, rotor.toml, CLI</a></li>
+<li><a class="sidebar-doc-link" href="spec-13-grammar.id.html">13. Grammar (EBNF)</a></li>
+<li><a class="sidebar-doc-link" href="spec-14-deferred-and-reserved.id.html">14. Ditunda dan dicadangkan</a></li>
+<li><a class="sidebar-doc-link" href="spec-15-complete-examples.id.html">15. Contoh lengkap</a></li>
+<li><a class="sidebar-doc-link" href="spec-16-diagnostics.id.html">16. Diagnostik</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="sidebar-group"><div class="sidebar-group-title">More</div><ul class="sidebar-sub-list"><li><a class="sidebar-doc-link" href="diagnostics-and-support-guide.id.html">Panduan Diagnostik &amp; Dukungan</a></li></ul></li>
+      </ul>
+    </aside>
+    <article class="docs-article">
+      <div class="md-body">
+        <h1 id="10-statement-dan-kontrol">10. Statement dan kontrol</h1>
+<h2 id="10-1-assignment">10.1 Assignment</h2>
+<ul>
+<li><code>place = expr;</code> dengan akar place <code>var</code> lokal atau parameter <code>lend mut</code>.</li>
+<li>Place adalah nama, rantai field (<code>p.x</code>, <code>p.a.b</code>), atau elemen array yang terbukti (§8.2). Seluruh struct juga place: <code>p = T { ... };</code> dan <code>p = q;</code> sah. Field dari nilai sementara (<code>f().x</code>) bukan place untuk assignment.</li>
+<li>Akar <code>const</code>, parameter biasa (salinan), atau <code>immune</code> = <code>E0502</code>. Akar parameter <code>lend</code> = <code>E0551</code>. Field privat dari modul lain = <code>E0305</code>.</li>
+<li>Tidak ada assignment majemuk (<code>+=</code> dan sejenisnya).</li>
+<li><strong>Urutan:</strong> place target, termasuk indeks dan rantai field, dievaluasi lebih dulu, lalu sisi kanan (urutan baca §6.11). <code>a[i] = f(lend mut i)</code> menulis elemen dengan <code>i</code> sebelum <code>f</code> dijalankan. RFC perluasan §9 yang dijadwalkan sebelum slice (v0.0.3) dapat mengganti aturan ini dengan penolakan.</li>
+</ul>
+<h2 id="10-2-statement-ekspresi">10.2 Statement ekspresi</h2>
+<ul>
+<li>Hanya pemanggilan fungsi yang boleh jadi statement ekspresi.</li>
+<li>Hasilnya <strong>MUST</strong> <code>void</code> (<code>E0525</code>). Membuang nilai kembalian = error.</li>
+<li>Hasil <code>T ? E</code> <strong>MUST</strong> ditangani (§11.4) (<code>E0602</code>).</li>
+</ul>
+<h2 id="10-3-if-statement">10.3 <code>if</code> (statement)</h2>
+<pre><code class="language-gex">if a &lt; b {
+    ...
+} else if a == b {
+    ...
+} else {
+    ...
+}
+</code></pre>
+<p>Kondisi <strong>MUST</strong> <code>bool</code>.</p>
+<h2 id="10-4-if-ekspresi">10.4 <code>if</code> (ekspresi)</h2>
+<pre><code class="language-gex">const m = if a &lt; b { a } else { b };
+</code></pre>
+<ul>
+<li><code>else</code> wajib (<code>E0231</code>).</li>
+<li>Setiap cabang berisi <strong>tepat satu ekspresi</strong> tanpa <code>;</code>. Tidak ada statement di dalamnya. Logika yang lebih panjang ditulis dengan <code>if</code> statement dan <code>var</code>.</li>
+<li>Tipe kedua cabang identik, atau salah satunya <code>never</code>.</li>
+</ul>
+<h2 id="10-5-loop">10.5 Loop</h2>
+<pre><code class="language-gex">loop { ... }                         // tanpa akhir; keluar lewat break/return
+while cond { ... }
+for x in arr { ... }                 // x = copy setiap elemen; arr: [N]T atau []T
+for i: u32 in 0..10 { ... }          // 0, 1, ..., 9
+for _: u8 in 0..8 { ... }            // jumlah ulangan; tipe dari konteks batas atau anotasi
+outer: loop { ... }                  // label
+</code></pre>
+<ul>
+<li>Range <code>a..b</code>: ujung akhir tidak termasuk. Kalau <code>a ≥ b</code>, loop tidak jalan. Tipe <code>a</code> dan <code>b</code> identik dan <strong>MUST</strong> integer. Variabel loop <code>const</code> di setiap iterasi.</li>
+<li>Tipe variabel loop range adalah tipe anotasinya. Tanpa anotasi, tipenya adalah tipe batas yang bukan literal angka, dan batas yang lain mengikuti tipe itu. Kalau kedua batas literal dan tidak ada anotasi, tidak ada tipe (<code>E0403</code>).</li>
+<li><code>break</code> dan <code>continue</code> di dalam loop yang <strong>bersarang</strong> di loop lain (dalam fungsi yang sama) <strong>MUST</strong> memakai label (<code>E0560</code>), dan loop yang dituju <strong>MUST</strong> berlabel. Di loop yang tidak bersarang, label opsional.</li>
+<li><code>break</code> atau <code>continue</code> di luar loop = <code>E0560</code>.</li>
+</ul>
+<h2 id="10-6-match">10.6 <code>match</code></h2>
+<pre><code class="language-gex">match mode {
+    Auto =&gt; run_auto(),
+    Manual =&gt; {
+        stop();
+        log();
+    },
+}
+
+match cmd {
+    Set(s) =&gt; apply(s),
+    Target(t) =&gt; set_target(t),
+    Status =&gt; report(),
+}
+</code></pre>
+<ul>
+<li>Subjek: enum, union, nilai error, atau hasil <code>T ? E</code> (§11.4).</li>
+<li><strong>Exhaustive:</strong> setiap varian <strong>MUST</strong> muncul tepat sekali (<code>E0610</code>, <code>E0611</code>).</li>
+<li><strong>Tidak ada arm wildcard</strong> (<code>_ =&gt; ...</code>) (<code>E0612</code>). Varian baru di tipe harus memaksa semua <code>match</code> diperbarui.</li>
+<li><code>_</code> hanya boleh sebagai pengikat yang dibuang: <code>Set(_) =&gt;</code>.</li>
+<li><strong>Nama di arm</strong> (enum dan union) selalu nama varian dari tipe subjek, ditulis tanpa nama tipe (<code>Auto =&gt;</code>, bukan <code>Mode.Auto =&gt;</code>, yang = <code>E0201</code>). Nama itu <strong>tidak pernah</strong> menjadi binding baru dan tidak pernah menangkap kasus lain. Nama yang bukan varian tipe subjek = <code>E0425</code>, juga bila ditulis huruf kecil (<code>other =&gt;</code>), salah ketik (<code>Manul =&gt;</code>), atau sama dengan binding, tipe, atau fungsi yang terlihat di scope.</li>
+<li><strong>Arm untuk hasil <code>T ? E</code>.</strong> Hasil dicocokkan seperti tipe dengan dua varian, <code>ok</code> dan <code>err</code>. Arm lain apa pun (<code>Foo =&gt;</code>, <code>Foo(z) =&gt;</code>, <code>Bar { k: w } =&gt;</code>, <code>Ok(v) =&gt;</code>, <code>Err(e) =&gt;</code>) = <code>E0425</code> dengan hint <code>a result is matched with ok(v) and err(e)</code>; <code>_ =&gt;</code> tetap <code>E0612</code>. <code>ok</code> dan <code>err</code> bukan keyword: parser membaca arm <code>ok(v)</code> seperti varian biasa, dan checker memutuskan dari tipe subjek. Di luar arm, keduanya nama biasa. Karena itu varian enum, union, atau set error bernama <code>ok</code> atau <code>err</code> = <code>E0423</code> (§4.3, §4.4, §11.1). Binding arm mengikuti aturan shadowing: <code>err(err) =&gt;</code> saat <code>err</code> sudah ada di scope luar = <code>E0503</code>. Bentuk ikatan <code>ok</code> dan <code>err</code> mengikuti aturan <code>E0613</code> di bawah: keduanya membawa data, jadi <code>ok =&gt;</code>, <code>err =&gt;</code>, dan bentuk kurung kurawal (<code>ok { x: y } =&gt;</code>) = <code>E0613</code>.</li>
+<li><strong>Satu error per statement <code>match</code></strong> (§16): satu <code>match</code> melaporkan paling banyak satu <code>E0425</code>, untuk arm salah pertama menurut urutan sumber; arm salah berikutnya dan <code>E0610</code> tidak dilaporkan bersamanya. Berlaku untuk enum, union, error, dan hasil. Isi blok arm punya batas sendiri.</li>
+<li><strong>Jumlah ikatan sesuai varian</strong> (<code>E0613</code>), dua arah: varian tanpa data ditulis tanpa kurung (<code>Auto(x) =&gt;</code> dan <code>Auto(_) =&gt;</code> = <code>E0613</code>); varian yang membawa data wajib diikat atau dibuang eksplisit (<code>Set =&gt;</code> = <code>E0613</code>, tulis <code>Set(s) =&gt;</code> atau <code>Set(_) =&gt;</code>), konsisten dengan <code>ok(_)</code>/<code>err(_)</code> (§11.4).</li>
+<li><strong>Salinan (union, RFC-011):</strong> subjek <code>match</code> dievaluasi tepat sekali dan <strong>disalin</strong> sebelum arm dipilih. Ikatan payload (<code>Set(v)</code>) adalah salinan dari salinan subjek itu, bukan referensi. Assignment ke ikatan = <code>E0502</code>. Mengubah variabel subjek di dalam arm (<code>c = Cmd.Set(2);</code>) tidak mengubah ikatan: ikatan tetap bernilai lama. Bentuk pinjam untuk payload besar belum ada.</li>
+<li><strong>Varian error berdata.</strong> Pola ditulis <code>Varian { field: nama }</code> atau <code>Varian { field: _ }</code>, satu bentuk saja:<pre><code class="language-gex">match e {
+    NotFound { id: x } =&gt; use_id(x),
+    TooLarge { need: n, max: _ } =&gt; report(n),
+    BadTotal =&gt; fallback(),
+}
+</code></pre>
+<ul>
+<li>Bentuk singkat <code>NotFound { id }</code> = <code>E0201</code> dengan hint <code>write id: x or id: _</code>. Ini sejalan dengan literal struct, yang juga tidak punya bentuk singkat.</li>
+<li>Semua field wajib tepat sekali; field yang tidak dipakai ditulis <code>_</code>. Urutan bebas, seperti literal struct. Field kurang, ganda, atau tidak dikenal = <code>E0430</code>.</li>
+<li>Bentuk ikatan sesuai varian (<code>E0613</code>): varian berdata tanpa kurung kurawal (<code>NotFound =&gt;</code>), bentuk posisional (<code>NotFound(x) =&gt;</code>, hint <code>write NotFound { id: x }</code>), dan varian tanpa data dengan kurung kurawal (<code>BadTotal { } =&gt;</code>) semuanya <code>E0613</code>.</li>
+<li>Ikatan field adalah salinan dari salinan subjek, sama dengan union. Assignment ke ikatan = <code>E0502</code>.</li>
+</ul>
+</li>
+<li><strong>Isi pola hanya nama binding atau <code>_</code></strong> (enum, union, error, <code>ok</code>, <code>err</code>). Pola dengan nilai literal (<code>Set(5) =&gt;</code>, <code>NotFound { id: 5 } =&gt;</code>) tidak ada di v0.1: <code>E0201</code>, dengan hint <code>a pattern holds a name or _; compare the value with if inside the arm</code>.</li>
+<li>Dua binding bernama sama dalam satu pola, atau binding yang sama dengan nama di scope luar, = <code>E0503</code>.</li>
+<li><strong>Match-statement:</strong> setiap arm adalah blok <code>{ ... }</code>, atau pemanggilan fungsi yang berlaku sebagai statement ekspresi (§10.2): hasil selain <code>void</code> = <code>E0525</code>, hasil <code>T ? E</code> yang tidak ditangani = <code>E0602</code>.</li>
+<li><strong>Match-ekspresi</strong> (<code>const x = match ...</code>): setiap arm adalah satu ekspresi, atau blok yang tidak pernah sampai ke akhirnya. Blok itu bertipe <code>never</code>: setiap jalurnya berakhir dengan <code>return</code>, <code>break</code>, <code>continue</code>, <code>panic</code>, atau loop tanpa akhir. Blok yang bisa sampai ke akhirnya = <code>E0412</code>. Semua arm bertipe identik atau <code>never</code>.</li>
+</ul>
+<h2 id="10-7-panic">10.7 <code>panic</code></h2>
+<pre><code class="language-gex">panic(0x21);
+</code></pre>
+<ul>
+<li>Argumen <code>u32</code>. <code>panic</code> adalah statement; ia mengakhiri alur. Untuk posisi ekspresi yang membutuhkan <code>never</code> (misalnya cabang <code>else</code> pada <code>if</code>-ekspresi), panggil fungsi <code>-&gt; never</code>.</li>
+<li>Program berhenti seketika. <strong>Tidak ada kode lain yang dijalankan.</strong></li>
+<li>Runtime hosted v0.1 mencetak ke stderr <code>panic: 0x00000021 at src/main.gex:12:5</code>, lalu keluar dengan kode <strong>101</strong>.</li>
+<li>Kode panic dicetak sebagai <code>0x</code> diikuti tepat 8 digit heksadesimal huruf kecil: <code>panic: 0x0000002a at src/main.gex:12:5</code>.</li>
+</ul>
+
+      </div>
+    </article>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="../assets/gearx-logo-white.png" alt="Gear-X Logo">
+        <span>Gear-X Programming Language</span>
+      </div>
+      <div class="footer-links">
+        <a href="../install.id.html">Install</a>
+        <a href="../docs.id.html">Docs</a>
+        <a href="../support.id.html">Support</a>
+        <a href="../community.id.html">Community</a>
+        <a href="../blog.id.html">Blog</a>
+        <a href="../devlog.id.html">DevLog</a>
+        <a class="footer-rss" href="../feed.id.xml" type="application/rss+xml" title="Feed RSS DevLog"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/highlight.js"></script>
+  <script src="../assets/language.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
