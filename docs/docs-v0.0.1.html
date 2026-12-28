@@ -29,6 +29,7 @@
       <div class="language-control" hidden></div>
     </div>
   </header>
+  <div class="site-notice" role="note"><svg class="site-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>THIS SITE IS AN EARLY PREVIEW OF GEAR-X LANG — THE COMPILER IS NOT PUBLISHED YET BECAUSE IT IS STILL IN EARLY DEVELOPMENT</span></div>
   <main class="site-main site-main--docs">
     <div class="docs-shell">
     <aside class="docs-sidebar">
@@ -169,7 +170,7 @@ pub fn main() -&gt; void ? std.IoE {
 <pre><code class="language-text">src/main.gex:2:24: error[E0307]: module &quot;std&quot; is used without 'use std;'
     hint: add 'use std;' at the top of the file
 </code></pre>
-<p><strong>Under the hood.</strong> C forms a main shim, calls the Gear-X function, then calls <code>_Exit(0)</code> on success or <code>_Exit(1)</code> on error.</p>
+<p><strong>Under the hood.</strong> Translated code forms a main shim, calls the Gear-X function, then calls <code>_Exit(0)</code> on success or <code>_Exit(1)</code> on error.</p>
 <p><strong>Note.</strong> The five required package/build configuration keys must be present; <code>out</code> in this example is always <code>build</code>. The version number is package metadata.</p>
 <h2 id="2-leksikal">2. Lexical and literals</h2>
 <p>Identifiers are ASCII and case-sensitive. Files are stored as UTF-8 without BOM; Unicode may appear in strings and comments. Escapes state bytes explicitly.</p>
@@ -197,7 +198,7 @@ pub fn main() -&gt; void {
 <pre><code class="language-text">src/main.gex:3:23: error[E0101]: '_' in 1__0 does not stand alone between two digits
     hint: write one '_' at a time, between two digits, as in 1_000 or 0xFFFF_FFFF
 </code></pre>
-<p><strong>Under the hood.</strong> C strings store bytes with an explicit length; a NUL byte is not an end-of-output marker.</p>
+<p><strong>Under the hood.</strong> Strings in translated code store bytes with an explicit length; a NUL byte is not an end-of-output marker.</p>
 <p><strong>Note.</strong> The output above intentionally contains two backslash-and-n characters before 65. Files that are not UTF-8 are still accepted along some paths: see QA-0.0.1-001; that is a bug, not permitted syntax.</p>
 <p><a href="qa-0.0.1-001.html">UTF-8 finding QA-0.0.1-001</a>.</p>
 <h2 id="3-tipe">3. Types and value bounds</h2>
@@ -226,8 +227,8 @@ pub fn main() -&gt; void {
 <p>Compiler error message:</p>
 <pre><code class="language-text">src/main.gex:3:23: error[E0410]: literal value '128' does not fit in u7 (range [0, 127])
 </code></pre>
-<p><strong>Under the hood.</strong> uN uses a matching C container and restricts operations that need it to N bits.</p>
-<p><strong>Note.</strong> Literal values outside the range are rejected before C is built. QA numeric testing covers all 68 integer types.</p>
+<p><strong>Under the hood.</strong> uN uses a matching numeric container and restricts operations that need it to N bits.</p>
+<p><strong>Note.</strong> Literal values outside the range are rejected before translated code is built. QA numeric testing covers all 68 integer types.</p>
 <h2 id="4-fungsi">4. Functions and the end of a body</h2>
 <p>Top-level functions are private by default; add <code>pub</code> to make a function usable from another module. A value-returning function must return a value along all paths; a void function may reach the end of its body as success.</p>
 <p><strong>Syntax.</strong> Parameters are written name: T; the result follows -&gt;. Values from function calls must not be discarded without a rule that permits it.</p>
@@ -252,7 +253,7 @@ pub fn main() -&gt; void {
 <pre><code class="language-text">src/main.gex:2:1: error[E0510]: function &quot;value&quot; must explicitly return a value along all execution paths
     hint: add return statement before the end of the function body
 </code></pre>
-<p><strong>Under the hood.</strong> Named C functions are prefixed with package/module names; private functions (without <code>pub</code>) become static.</p>
+<p><strong>Under the hood.</strong> Named functions in translated code are prefixed with package/module names; private functions (without <code>pub</code>) become static.</p>
 <p><strong>Note.</strong> Recursion is not certified in v0.0.1. RFC-003 is still a draft at this commit; no E0512 is active.</p>
 <h2 id="5-binding">5. Bindings and names</h2>
 <p>const cannot be reassigned; var can. Both must be initialized. The prohibition on shadowing prevents a name from silently changing meaning.</p>
@@ -279,8 +280,8 @@ pub fn main() -&gt; void {
 <p>Compiler error message:</p>
 <pre><code class="language-text">src/main.gex:3:26: error[E0502]: cannot assign to immutable 'const' binding &quot;value&quot;
 </code></pre>
-<p><strong>Under the hood.</strong> Bindings become C local values; this example does not need the heap.</p>
-<p><strong>Note.</strong> Type inference requires clear context. An integer literal without context does not automatically become int like in C.</p>
+<p><strong>Under the hood.</strong> Bindings become local values in translated code; this example does not need the heap.</p>
+<p><strong>Note.</strong> Type inference requires clear context. An integer literal without context has no default type.</p>
 <h2 id="6-operator">6. Integer operators</h2>
 <p>The overflow choice must be written: % for wrap, | for saturation, ? for error. That choice changes the result and the cost.</p>
 <p><strong>Syntax.</strong> For addition, subtraction, multiplication: +% / -% / *%, +| / -| / *|, +? / -? / *?. Division and remainder use /? and %?.</p>
@@ -318,10 +319,10 @@ pub fn main() -&gt; void {
 <pre><code class="language-text">src/main.gex:3:25: error[E0102]: plain '+' operator is not allowed
     hint: use '+%', '+|', '+?', or '+~'
 </code></pre>
-<p><strong>Under the hood.</strong> Wrap uses unsigned arithmetic/masking; saturation uses a clamping helper; checked carries an error tag. The QA report includes the C and assembly of the u32 function.</p>
+<p><strong>Under the hood.</strong> Wrap uses unsigned arithmetic/masking; saturation uses a clamping helper; checked carries an error tag. The QA report includes the translated code and assembly of the u32 function.</p>
 <p><strong>Note.</strong> The letter O in the example is printed by the explain helper for ArithE.Overflow. That is the example program's choice, not an automatic runtime error format.</p>
 <h2 id="7-shift-logika">7. Bitwise, logic, and precedence</h2>
-<p>Shift counts are bounded by the type so shifting does not depend on C's UB rules. Logical operators use and, or, and not so intentions are readable.</p>
+<p>Shift counts are bounded by the type so shifting does not depend on the target language's UB rules. Logical operators use and, or, and not so intentions are readable.</p>
 <p><strong>Syntax.</strong> For u8, a variable shift count must be u3. A uN that is not a power of two only accepts literal counts within range. Mixing and/or requires parentheses.</p>
 <p><strong>Example.</strong></p>
 <pre><code class="language-gex">use std;
@@ -418,10 +419,10 @@ pub fn main() -&gt; void {
 <pre><code class="language-text">src/main.gex:3:19: error[E0560]: break in nested loop requires a label
     hint: specify target loop label: 'break label;'
 </code></pre>
-<p><strong>Under the hood.</strong> C stores the range bounds and uses labels for nested flow. Checked values are stored before use on subsequent paths.</p>
+<p><strong>Under the hood.</strong> Translated code stores the range bounds and uses labels for nested flow. Checked values are stored before use on subsequent paths.</p>
 <p><strong>Note.</strong> An empty range does not run the body. Unbounded loops are tested with a timeout; a deliberate timeout is not treated as a normal program exit.</p>
 <h2 id="10-panic">10. Main, never, and panic</h2>
-<p>panic stops immediately, without unwinding. The hosted shim and panic use _Exit so they do not trigger C flush/atexit.</p>
+<p>panic stops immediately, without unwinding. The hosted shim and panic use _Exit so they do not trigger the target runtime's flush/atexit.</p>
 <p><strong>Syntax.</strong> panic is a statement with a u32 code. main must be <code>pub</code>, takes no parameters, and may return void, void ? E, or never.</p>
 <p><strong>Example.</strong></p>
 <pre><code class="language-gex">pub fn main() -&gt; never {
@@ -481,10 +482,10 @@ pub fn main() -&gt; void {
 <pre><code class="language-text">src/main.gex:4:19: error[E0602]: fallible result of type 'u8 ? ArithE' cannot be stored directly in a binding
     hint: handle immediately with '?', '?(Surface)', or 'match'
 </code></pre>
-<p><strong>Under the hood.</strong> C uses a result struct containing the value, error tag, and is_err. Propagation becomes a flag check and early return.</p>
+<p><strong>Under the hood.</strong> Translated code uses a result struct containing the value, error tag, and is_err. Propagation becomes a flag check and early return.</p>
 <p><strong>Note.</strong> The example main uses std.IoE, so ArithE is handled with match. User-defined error sets and surface are not certified in v0.0.1.</p>
 <h2 id="12-output">12. Standard output</h2>
-<p>Standard output uses typed functions. Programs do not write C format strings. A write failure becomes std.IoE.WriteFailed.</p>
+<p>Standard output uses typed functions. Programs do not write target-language format strings. A write failure becomes std.IoE.WriteFailed.</p>
 <p><strong>Syntax.</strong> std.print/std.eprint accept string literals; std.print_uint accepts u64, std.print_int accepts i64, std.print_bool accepts bool. Widen smaller integers explicitly.</p>
 <p><strong>Example.</strong></p>
 <pre><code class="language-gex">use std;

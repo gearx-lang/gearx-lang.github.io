@@ -1,12 +1,12 @@
 # Installing Gear-X
 
-The Gear-X compiler is called `rotor`. It translates `.gex` source code into C11, then invokes the C compiler on your system to produce a binary program.
+The Gear-X compiler is called `rotor`. It translates `.gex` source code into portable source code, then invokes the system compiler to produce a binary program.
 
 ## 1. System Requirements
 
 - **Operating System:** Linux (`x86_64`) is the current primary target. Windows through WSL2 is only a workaround; native Windows builds are not covered yet.
-- **C Compiler:** GCC (version 9 minimum) or Clang (version 10 minimum).
-- **Go:** Version 1.22 minimum (see `go.mod`).
+- **System compiler:** GCC (version 9 minimum) or Clang (version 10 minimum).
+- **Build toolchain:** Version 1.22 minimum (see `go.mod`).
 - **Build tools:** `git` and `make`.
 
 > [!WARNING]
@@ -16,7 +16,7 @@ The Gear-X compiler is called `rotor`. It translates `.gex` source code into C11
 
 ## 2. Building `rotor` from Source
 
-`rotor` is written in Go. The Makefile's `build` target runs `go build -o bin/rotor ./cmd/rotor`.
+The Makefile's `build` target builds `rotor` from the project source.
 
 ```bash
 git clone https://example.org/gearx.git
@@ -43,7 +43,7 @@ make test
 make check
 ```
 
-`make check` runs the hidden-character check, `gofmt`, `go vet`, and the full test suite. The Makefile has no `install` target; run `./bin/rotor` directly or copy the binary into a directory on `PATH`, for example:
+`make check` runs the hidden-character check, formatting checks, static analysis, and the full test suite. The Makefile has no `install` target; run `./bin/rotor` directly or copy the binary into a directory on `PATH`, for example:
 
 ```bash
 sudo install -m 755 bin/rotor /usr/local/bin/rotor
@@ -98,4 +98,4 @@ Output:
 let's build and soar 🚀
 ```
 
-The compiled output is stored in `build/bin/hello`, while the translated C11 code can be viewed in `build/gen/`.
+The compiled output is stored in `build/bin/hello`, while the translated portable source code can be viewed in `build/gen/`.

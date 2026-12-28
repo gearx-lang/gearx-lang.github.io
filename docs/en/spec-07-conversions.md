@@ -26,8 +26,8 @@ Details of `widen` (`E0450` if invalid):
 Details of `wrap`:
 
 - `wrap(x)` = the value of `x` modulo 2^N in the destination type (N = destination width, smaller than the source width), read as the destination type: `wrap(300: u16)` to `u8` = 44; `wrap(-1: i16)` to `u8` = 255. This meaning is consistent with the operators `+%` `-%` `*%`.
-- The result of `wrap` is identical to Rust `as` and Zig `@truncate`, and to C for unsigned destinations. For narrower signed destinations,
-  C11 §6.3.1.3p3 calls it implementation-defined; Gear-X guarantees the result is the same in all C compilers.
+- The result of `wrap` preserves the bit pattern modulo 2^N and is read as the destination type. For narrower signed destinations,
+  Gear-X guarantees the result is the same across all supported compilers.
 - `trunc` is not a conversion function; that name is reserved (§5.1).
 
 Details of `narrow`:

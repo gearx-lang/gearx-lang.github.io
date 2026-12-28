@@ -1,12 +1,12 @@
 # Instalasi Gear-X
 
-Compiler Gear-X bernama `rotor`. Compiler ini menerjemahkan kode sumber `.gex` menjadi C11, lalu memanggil compiler C di sistem Anda untuk menghasilkan program biner.
+Compiler Gear-X bernama `rotor`. Compiler ini menerjemahkan kode sumber `.gex` menjadi kode sumber portabel, lalu memanggil compiler sistem di sistem Anda untuk menghasilkan program biner.
 
 ## 1. Kebutuhan Sistem
 
 - **Sistem Operasi:** Linux (`x86_64`) adalah target utama saat ini. Windows melalui WSL2 hanya jalan pintas; build native Windows belum tercakup.
-- **Compiler C:** GCC (minimal versi 9) atau Clang (minimal versi 10).
-- **Go:** Minimal versi 1.22 (lihat `go.mod`).
+- **Compiler sistem:** GCC (minimal versi 9) atau Clang (minimal versi 10).
+- **Toolchain build:** Minimal versi 1.22 (lihat `go.mod`).
 - **Perkakas build:** `git` dan `make`.
 
 > [!WARNING]
@@ -16,7 +16,7 @@ Compiler Gear-X bernama `rotor`. Compiler ini menerjemahkan kode sumber `.gex` m
 
 ## 2. Membangun `rotor` dari Source
 
-`rotor` ditulis dalam Go. Target `build` pada Makefile menjalankan `go build -o bin/rotor ./cmd/rotor`.
+Target `build` pada Makefile membangun `rotor` dari source proyek.
 
 ```bash
 git clone https://example.org/gearx.git
@@ -43,7 +43,7 @@ make test
 make check
 ```
 
-`make check` menjalankan pemeriksaan hiddenchars, `gofmt`, `go vet`, lalu seluruh test. Makefile tidak menyediakan target `install`; jalankan `./bin/rotor` langsung atau salin binary ke direktori yang ada di `PATH`, misalnya:
+`make check` menjalankan pemeriksaan hiddenchars, pemeriksaan format, analisis statis, lalu seluruh test. Makefile tidak menyediakan target `install`; jalankan `./bin/rotor` langsung atau salin binary ke direktori yang ada di `PATH`, misalnya:
 
 ```bash
 sudo install -m 755 bin/rotor /usr/local/bin/rotor
@@ -98,4 +98,4 @@ Output:
 let's build and soar 🚀
 ```
 
-Hasil kompilasi disimpan di dalam folder `build/bin/hello`, sedangkan kode C11 hasil terjemahannya dapat dilihat di `build/gen/`.
+Hasil kompilasi disimpan di dalam folder `build/bin/hello`, sedangkan kode sumber portabel hasil terjemahannya dapat dilihat di `build/gen/`.

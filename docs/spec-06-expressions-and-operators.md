@@ -124,7 +124,7 @@ tanpa hint.
    `b == wrap(x)` sama-sama sah bila `b` bertipe jelas. Kalau tidak ada konteks dari sisi mana pun: `E0403`.
 5. Tipe field di struct literal, tipe elemen di array literal, tipe varian di konstruksi union.
 
-Kalau tidak ada konteks: `E0403`. Tidak ada tipe default seperti `i32` di C.
+Kalau tidak ada konteks: `E0403`. Tidak ada tipe default.
 
 Literal karakter selalu `u8` (§2.5); tipe dari konteks berarti konversi implisit. `const c: u16 = widen('a');`
 
@@ -147,7 +147,7 @@ Literal karakter selalu `u8` (§2.5); tipe dari konteks berarti konversi implisi
 Akibat penting: `?` mengikat lebih kuat dari operator biner. `a +? b?` berarti `a +? (b?)`, yang error
 karena `b` bukan hasil (`E0601`). **Tulis `(a +? b)?`.**
 
-`&` lebih kuat dari perbandingan (seperti Go dan Rust, berbeda dari C): `x & 1 == 1` berarti `(x & 1) == 1`. Hal yang sama berlaku untuk `^`
+`&` lebih kuat dari perbandingan: `x & 1 == 1` berarti `(x & 1) == 1`. Hal yang sama berlaku untuk `^`
 dan `|`.
 
 Karena `&`, `^`, dan `|` tidak boleh dicampur tanpa tanda kurung (`E0523`, §6.4), tingkat 6, 7, dan 8 hanya menentukan hubungan terhadap

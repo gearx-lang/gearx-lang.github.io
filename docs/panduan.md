@@ -22,7 +22,7 @@ Panduan ini disusun berurutan untuk mempelajari Gear-X dari proyek pertama hingg
 <a id="bab-1"></a>
 ## 1. Pendahuluan
 
-Gear-X adalah bahasa pemrograman sistem tingkat rendah dengan compiler bernama `rotor`. Kode sumber `.gex` diterjemahkan ke C11 lalu dikompilasi menjadi program biner native.
+Gear-X adalah bahasa pemrograman sistem tingkat rendah dengan compiler bernama `rotor`. Kode sumber `.gex` diterjemahkan menjadi kode sumber portabel lalu dikompilasi menjadi program biner native.
 
 Gear-X mengutamakan perilaku yang tertulis jelas di kode sumber:
 - Tidak ada konversi tipe angka secara diam-diam.

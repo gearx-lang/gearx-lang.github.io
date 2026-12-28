@@ -29,6 +29,7 @@
       <div class="language-control" hidden></div>
     </div>
   </header>
+  <div class="site-notice" role="note"><svg class="site-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>SITUS INI HANYA PREVIEW AWAL GEAR-X LANG — COMPILER BELUM DIPUBLIKASIKAN KARENA MASIH DALAM PENGEMBANGAN AWAL</span></div>
   <main class="site-main site-main--docs">
     <div class="docs-shell">
     <aside class="docs-sidebar">
@@ -199,7 +200,7 @@ pub fn label(m: Mode) -&gt; u32 {
 <li>varian bernama <code>ok</code> atau <code>err</code> = <code>E0423</code> dengan hint <code>ok/err are reserved for result patterns; choose another variant name</code>.</li>
 </ul>
 </li>
-<li>Nama varian <code>PascalCase</code> menurut konvensi, tidak dipaksa (sama dengan enum); nama varian tidak terkena larangan nama bawaan (§5.1), kecuali <code>ok</code> dan <code>err</code> (di atas). Tidak ada larangan tambahan karena nama C: cgen menjaga nama C tidak bentrok, jadi varian bernama <code>tag</code>, <code>payload</code>, <code>Tag</code>, <code>None</code>, <code>p_Set</code>, dan <code>Set</code> boleh ada dalam satu union.</li>
+<li>Nama varian <code>PascalCase</code> menurut konvensi, tidak dipaksa (sama dengan enum); nama varian tidak terkena larangan nama bawaan (§5.1), kecuali <code>ok</code> dan <code>err</code> (di atas). Tidak ada larangan tambahan karena nama keluaran: backend menjaga nama keluaran tidak bentrok, jadi varian bernama <code>tag</code>, <code>payload</code>, <code>Tag</code>, <code>None</code>, <code>p_Set</code>, dan <code>Set</code> boleh ada dalam satu union.</li>
 <li><strong>Konstruksi:</strong> <code>Cmd.Set(x)</code>, <code>Cmd.Target(2500)</code>; varian <code>void</code>: <code>Cmd.Status</code> tanpa kurung. Dari modul lain: <code>m.Cmd.Set(x)</code>, <code>m.Cmd.Status</code>, hanya untuk union <code>pub</code> (union privat modul lain = <code>E0305</code>).
 <ul>
 <li>Argumen <strong>MUST</strong> bertipe persis tipe varian; tidak ada konversi implisit (<code>E0412</code>; literal yang tidak muat = <code>E0410</code>).</li>

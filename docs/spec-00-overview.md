@@ -6,7 +6,7 @@ Yang tidak tertulis di sini **tidak ada** di v0.1. Ambiguitas tidak ditebak.
 ## Tujuan dan domain
 
 Gear-X adalah bahasa sistem tingkat rendah serba guna dengan aturan tanpa magic: biaya dan perilaku program harus bisa dibaca dari
-source. Ia dipakai di mana pun C, Zig, dan Rust dipakai: firmware dan bare-metal, kernel dan OS, server dan jaringan, CLI dan tooling.
+source. Ia ditujukan untuk firmware dan bare-metal, kernel dan OS, server dan jaringan, CLI, serta tooling.
 Hosted (ada OS) dan bare-metal (tanpa OS) sama-sama target kelas satu; Linux x86_64 hanyalah target sertifikasi pertama, bukan batas
 bahasa. Gear-X bukan DSL dan bukan bahasa khusus firmware. Memori tidak diatur oleh model bawaan: programmer mengaturnya sendiri lewat
 blueprint (arena, pool, region, atau strategi lain). Spesifikasi v0.1 mencakup lapisan bisnis saja (`fn`); blueprint belum ada (`surface` adalah item
@@ -16,7 +16,7 @@ biasa, bukan bagian blueprint, §11.5). Aturan yang hanya masuk akal untuk satu 
 ditulis (§6, §7, §8, §11), dan perilaku tidak bergantung pada mode build selama program tidak melebihi sumber daya lingkungan
 (misalnya stack). Compiler dapat menjamin ini karena v0.1 **tidak punya heap dan tidak punya pengelolaan memori**: semua nilai hidup
 di stack atau penyimpanan statis, dan `lend` hanyalah aturan akses parameter (§9), bukan kepemilikan. Memori yang diatur programmer
-(blueprint) belum ada di v0.1; ketika ada, ia dipercaya, bukan dibuktikan compiler (jaminan dua tingkat, D-005). Gear-X tidak menjanjikan keamanan memori seperti Rust dan tidak memakai pemeriksa kepemilikan sebagai model memori.
+(blueprint) belum ada di v0.1; ketika ada, ia dipercaya, bukan dibuktikan compiler (jaminan dua tingkat, D-005). Gear-X tidak menjanjikan keamanan memori secara umum dan tidak memakai pemeriksa kepemilikan sebagai model memori.
 
 Notasi: `MUST` / `MUST NOT` = aturan yang dicek compiler. Setiap pelanggaran punya kode error, dan setiap kesalahan
 dilaporkan tepat satu kali (§16).

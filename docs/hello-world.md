@@ -57,7 +57,7 @@ Output:
 Hello, World!
 ```
 
-Untuk membangun binernya saja, gunakan `rotor build .`. Program hasil kompilasi berada di `build/bin/hello`, sedangkan kode C11 hasil terjemahan dapat dilihat di `build/gen/`.
+Untuk membangun binernya saja, gunakan `rotor build .`. Program hasil kompilasi berada di `build/bin/hello`, sedangkan kode sumber portabel hasil terjemahan dapat dilihat di `build/gen/`.
 
 ## 5. Menambah Berkas di `src/`
 

@@ -22,7 +22,7 @@ This guide is organized in sequence for learning Gear-X from your first project 
 <a id="bab-1"></a>
 ## 1. Introduction
 
-Gear-X is a low-level systems programming language with a compiler called `rotor`. `.gex` source code is translated to C11 and then compiled into a native binary program.
+Gear-X is a low-level systems programming language with a compiler called `rotor`. `.gex` source code is translated into portable source code and then compiled into a native binary program.
 
 Gear-X prioritizes behavior that is written clearly in the source code:
 - No silent numeric type conversions.

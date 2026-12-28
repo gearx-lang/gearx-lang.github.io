@@ -29,6 +29,7 @@
       <div class="language-control" hidden></div>
     </div>
   </header>
+  <div class="site-notice" role="note"><svg class="site-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>SITUS INI HANYA PREVIEW AWAL GEAR-X LANG — COMPILER BELUM DIPUBLIKASIKAN KARENA MASIH DALAM PENGEMBANGAN AWAL</span></div>
   <main class="site-main site-main--docs">
     <div class="docs-shell">
     <aside class="docs-sidebar">
@@ -153,7 +154,7 @@ pub fn main() -&gt; void ? std.IoE {
 <p>Output:</p>
 <pre><code class="language-text">Hello, World!
 </code></pre>
-<p>Untuk membangun binernya saja, gunakan <code>rotor build .</code>. Program hasil kompilasi berada di <code>build/bin/hello</code>, sedangkan kode C11 hasil terjemahan dapat dilihat di <code>build/gen/</code>.</p>
+<p>Untuk membangun binernya saja, gunakan <code>rotor build .</code>. Program hasil kompilasi berada di <code>build/bin/hello</code>, sedangkan kode sumber portabel hasil terjemahan dapat dilihat di <code>build/gen/</code>.</p>
 <h2 id="5-menambah-berkas-di-src">5. Menambah Berkas di <code>src/</code></h2>
 <p>Semua kode sumber proyek tetap berada di dalam <code>src/</code>. Berkas <code>.gex</code> lain dapat ditambahkan ke folder tersebut dan dipakai sebagai modul dengan <code>use nama_modul;</code> dari <code>src/main.gex</code>, tanpa menuliskan ekstensi berkas. Titik masuk program tetap mengikuti <code>entry</code> pada <code>rotor.toml</code>, yaitu <code>src/main.gex</code>.</p>
 

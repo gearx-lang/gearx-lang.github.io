@@ -29,6 +29,7 @@
       <div class="language-control" hidden></div>
     </div>
   </header>
+  <div class="site-notice" role="note"><svg class="site-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>THIS SITE IS AN EARLY PREVIEW OF GEAR-X LANG — THE COMPILER IS NOT PUBLISHED YET BECAUSE IT IS STILL IN EARLY DEVELOPMENT</span></div>
   <main class="site-main site-main--docs">
     <div class="docs-shell">
     <aside class="docs-sidebar">
@@ -165,7 +166,7 @@
 <p>Details of <code>wrap</code>:</p>
 <ul>
 <li><code>wrap(x)</code> = the value of <code>x</code> modulo 2^N in the destination type (N = destination width, smaller than the source width), read as the destination type: <code>wrap(300: u16)</code> to <code>u8</code> = 44; <code>wrap(-1: i16)</code> to <code>u8</code> = 255. This meaning is consistent with the operators <code>+%</code> <code>-%</code> <code>*%</code>.</li>
-<li>The result of <code>wrap</code> is identical to Rust <code>as</code> and Zig <code>@truncate</code>, and to C for unsigned destinations. For narrower signed destinations, C11 §6.3.1.3p3 calls it implementation-defined; Gear-X guarantees the result is the same in all C compilers.</li>
+<li>The result of <code>wrap</code> preserves the bit pattern modulo 2^N and is read as the destination type. For narrower signed destinations, Gear-X guarantees the result is the same across all supported compilers.</li>
 <li><code>trunc</code> is not a conversion function; that name is reserved (§5.1).</li>
 </ul>
 <p>Details of <code>narrow</code>:</p>

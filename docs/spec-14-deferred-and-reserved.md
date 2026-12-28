@@ -13,11 +13,11 @@
 | Generik, `Opt(T)` | v0.2+ | Di v0.1, tulis union sendiri |
 | `budget`, `range` type, `secret`, `declassify` | v0.2+ | Cadangan penuh (§2.3) |
 | `acute` | Ditunda | Definisi belum ada |
-| FFI ke C, `printf` | v0.2+ | `printf` hanya lewat blueprint, kalau nanti diizinkan |
+| FFI ke bahasa eksternal, `printf` | v0.2+ | `printf` hanya lewat blueprint, kalau nanti diizinkan |
 | Library pihak ketiga dengan blueprint sendiri (aturan T1–T6) | v0.2+ | |
 | `rotor expand` | v0.2+ | Untuk `sail` |
 | Layout memori struct yang dijamin | v0.2+ | Lewat `layout` |
-| `align(N)` pada struct | v0.0.3 | Sintaks dikenali sejak v0.0.2 dan ditolak dengan `E0290`; implementasi lewat `_Alignas` C11. Compiler tidak pernah mengurutkan ulang field; `packed` hanya di blueprint |
+| `align(N)` pada struct | v0.0.3 | Sintaks dikenali sejak v0.0.2 dan ditolak dengan `E0290`; implementasi lewat atribut perataan target. Compiler tidak pernah mengurutkan ulang field; `packed` hanya di blueprint |
 | Array di field struct, varian union, tipe `immune`, dan payload error | v0.0.3 | Ditolak `E0424` di v0.0.2 |
 | Meminjam payload union di `match` (mis. `match lend c`) | v0.0.3 | Belum ada; ikatan arm adalah salinan, juga untuk payload error |
 | Nilai error sebagai nilai penuh (field, kembalian `-> E`, `const`/`var`, `immune`) | Lewat RFC | Ditolak `E0427` di v0.1 |

@@ -35,7 +35,7 @@
       <description>&lt;ul&gt;
 &lt;li&gt;Karakter arah teks mentah di string dan komentar kini ditolak dengan error &lt;code&gt;E0101&lt;/code&gt;.&lt;/li&gt;
 &lt;li&gt;Indeks &lt;code&gt;u64&lt;/code&gt; tidak pernah dianggap aman tanpa pengecekan, dan indeks non-literal dianggap bisa tumpang tindih dengan indeks lain.&lt;/li&gt;
-&lt;li&gt;Konfigurasi build diperketat: segmen &lt;code&gt;build.out&lt;/code&gt; yang diawali &lt;code&gt;-&lt;/code&gt; atau &lt;code&gt;@&lt;/code&gt; ditolak, dan jalur berkas ke compiler C harus relatif atau absolut yang valid.&lt;/li&gt;
+&lt;li&gt;Konfigurasi build diperketat: segmen &lt;code&gt;build.out&lt;/code&gt; yang diawali &lt;code&gt;-&lt;/code&gt; atau &lt;code&gt;@&lt;/code&gt; ditolak, dan jalur berkas ke compiler sistem harus relatif atau absolut yang valid.&lt;/li&gt;
 &lt;li&gt;Program yang dihentikan oleh sinyal kini melaporkan kode keluar 128 + nomor sinyal, bukan 255.&lt;/li&gt;
 &lt;/ul&gt;</description>
     </item>
@@ -96,7 +96,7 @@
 &lt;li&gt;Hint pada &lt;code&gt;E0105&lt;/code&gt; tidak lagi mengarahkan pengguna ke &lt;code&gt;#[blueprint]&lt;/code&gt;.&lt;/li&gt;
 &lt;li&gt;Binding dengan tipe yang salah pada &lt;code&gt;return error e;&lt;/code&gt; dilaporkan sebagai &lt;code&gt;E0620&lt;/code&gt;.&lt;/li&gt;
 &lt;li&gt;Varian sumber ganda pada &lt;code&gt;surface&lt;/code&gt; dilaporkan sebagai &lt;code&gt;E0611&lt;/code&gt;, &lt;code&gt;#[sail]&lt;/code&gt; ditolak dengan &lt;code&gt;E0290&lt;/code&gt;, dan &lt;code&gt;#!&lt;/code&gt; hanya menghasilkan satu error.&lt;/li&gt;
-&lt;li&gt;Hint untuk error build &lt;code&gt;E0706&lt;/code&gt; kini menyebut kemungkinan bug compiler atau batasan compiler C.&lt;/li&gt;
+&lt;li&gt;Hint untuk error build &lt;code&gt;E0706&lt;/code&gt; kini menyebut kemungkinan bug compiler atau batasan compiler sistem.&lt;/li&gt;
 &lt;/ul&gt;</description>
     </item>
     <item>

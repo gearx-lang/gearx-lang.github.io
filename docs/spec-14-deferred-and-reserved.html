@@ -29,6 +29,7 @@
       <div class="language-control" hidden></div>
     </div>
   </header>
+  <div class="site-notice" role="note"><svg class="site-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>THIS SITE IS AN EARLY PREVIEW OF GEAR-X LANG — THE COMPILER IS NOT PUBLISHED YET BECAUSE IT IS STILL IN EARLY DEVELOPMENT</span></div>
   <main class="site-main site-main--docs">
     <div class="docs-shell">
     <aside class="docs-sidebar">
@@ -182,7 +183,7 @@
 <td>No definition yet</td>
 </tr>
 <tr>
-<td>FFI to C, <code>printf</code></td>
+<td>FFI to external languages, <code>printf</code></td>
 <td>v0.2+</td>
 <td><code>printf</code> only through blueprint, if allowed later</td>
 </tr>
@@ -204,7 +205,7 @@
 <tr>
 <td><code>align(N)</code> on structs</td>
 <td>v0.0.3</td>
-<td>Syntax recognized since v0.0.2 and rejected with <code>E0290</code>; implementation via C11 <code>_Alignas</code>. The compiler never reorders fields; <code>packed</code> only in blueprint</td>
+<td>Syntax recognized since v0.0.2 and rejected with <code>E0290</code>; implementation via target alignment attributes. The compiler never reorders fields; <code>packed</code> only in blueprint</td>
 </tr>
 <tr>
 <td>Arrays in struct fields, union variants, <code>immune</code> types, and error payloads</td>

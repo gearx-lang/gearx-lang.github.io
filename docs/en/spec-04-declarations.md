@@ -97,7 +97,7 @@ pub type Cmd union {
   - variant types **MUST NOT** be `[]T` (`E0530`);
   - a `pub` union **MUST NOT** have a variant with a private type (`E0312`, rule A3 RFC-006);
   - a variant named `ok` or `err` = `E0423` with hint `ok/err are reserved for result patterns; choose another variant name`.
-- Variant names are `PascalCase` by convention, not enforced (same as enum); variant names are not subject to the built-in name prohibition (§5.1), except `ok` and `err` (above). There are no additional prohibitions because of C names: cgen keeps C names from colliding, so variants named `tag`, `payload`, `Tag`, `None`, `p_Set`, and `Set` may exist in one union.
+- Variant names are `PascalCase` by convention, not enforced (same as enum); variant names are not subject to the built-in name prohibition (§5.1), except `ok` and `err` (above). There are no additional prohibitions because of output names: the backend keeps output names from colliding, so variants named `tag`, `payload`, `Tag`, `None`, `p_Set`, and `Set` may exist in one union.
 - **Construction:** `Cmd.Set(x)`, `Cmd.Target(2500)`; a `void` variant: `Cmd.Status` without parentheses. From another module: `m.Cmd.Set(x)`, `m.Cmd.Status`, only for a `pub` union (a private union of another module = `E0305`).
   - Arguments **MUST** have exactly the variant's type; there is no implicit conversion (`E0412`; a literal that does not fit = `E0410`).
   - The argument count **MUST** match the variant (`E0412`, same as a function call with the wrong number of arguments): a variant with data and no argument (`Cmd.Set`), a `void` variant with an argument (`Cmd.Status(1)`), or more than one argument (`Cmd.Set(1, 2)`). The message uses one pattern, `variant Set of union Cmd ...`.

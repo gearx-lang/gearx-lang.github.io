@@ -75,7 +75,7 @@ src/main.gex:2:24: error[E0307]: module "std" is used without 'use std;'
     hint: add 'use std;' at the top of the file
 ```
 
-**Under the hood.** C forms a main shim, calls the Gear-X function, then calls `_Exit(0)` on success or `_Exit(1)` on error.
+**Under the hood.** Translated code forms a main shim, calls the Gear-X function, then calls `_Exit(0)` on success or `_Exit(1)` on error.
 
 
 **Note.** The five required package/build configuration keys must be present; `out` in this example is always `build`. The version number is package metadata.
@@ -126,7 +126,7 @@ src/main.gex:3:23: error[E0101]: '_' in 1__0 does not stand alone between two di
     hint: write one '_' at a time, between two digits, as in 1_000 or 0xFFFF_FFFF
 ```
 
-**Under the hood.** C strings store bytes with an explicit length; a NUL byte is not an end-of-output marker.
+**Under the hood.** Strings in translated code store bytes with an explicit length; a NUL byte is not an end-of-output marker.
 
 
 **Note.** The output above intentionally contains two backslash-and-n characters before 65. Files that are not UTF-8 are still accepted along some paths: see QA-0.0.1-001; that is a bug, not permitted syntax.
@@ -179,10 +179,10 @@ Compiler error message:
 src/main.gex:3:23: error[E0410]: literal value '128' does not fit in u7 (range [0, 127])
 ```
 
-**Under the hood.** uN uses a matching C container and restricts operations that need it to N bits.
+**Under the hood.** uN uses a matching numeric container and restricts operations that need it to N bits.
 
 
-**Note.** Literal values outside the range are rejected before C is built. QA numeric testing covers all 68 integer types.
+**Note.** Literal values outside the range are rejected before translated code is built. QA numeric testing covers all 68 integer types.
 
 <a id="4-fungsi"></a>
 
@@ -228,7 +228,7 @@ src/main.gex:2:1: error[E0510]: function "value" must explicitly return a value 
     hint: add return statement before the end of the function body
 ```
 
-**Under the hood.** Named C functions are prefixed with package/module names; private functions (without `pub`) become static.
+**Under the hood.** Named functions in translated code are prefixed with package/module names; private functions (without `pub`) become static.
 
 
 **Note.** Recursion is not certified in v0.0.1. RFC-003 is still a draft at this commit; no E0512 is active.
@@ -278,10 +278,10 @@ Compiler error message:
 src/main.gex:3:26: error[E0502]: cannot assign to immutable 'const' binding "value"
 ```
 
-**Under the hood.** Bindings become C local values; this example does not need the heap.
+**Under the hood.** Bindings become local values in translated code; this example does not need the heap.
 
 
-**Note.** Type inference requires clear context. An integer literal without context does not automatically become int like in C.
+**Note.** Type inference requires clear context. An integer literal without context has no default type.
 
 <a id="6-operator"></a>
 
@@ -340,7 +340,7 @@ src/main.gex:3:25: error[E0102]: plain '+' operator is not allowed
     hint: use '+%', '+|', '+?', or '+~'
 ```
 
-**Under the hood.** Wrap uses unsigned arithmetic/masking; saturation uses a clamping helper; checked carries an error tag. The QA report includes the C and assembly of the u32 function.
+**Under the hood.** Wrap uses unsigned arithmetic/masking; saturation uses a clamping helper; checked carries an error tag. The QA report includes the translated code and assembly of the u32 function.
 
 
 **Note.** The letter O in the example is printed by the explain helper for ArithE.Overflow. That is the example program's choice, not an automatic runtime error format.
@@ -350,7 +350,7 @@ src/main.gex:3:25: error[E0102]: plain '+' operator is not allowed
 ## 7. Bitwise, logic, and precedence
 
 
-Shift counts are bounded by the type so shifting does not depend on C's UB rules. Logical operators use and, or, and not so intentions are readable.
+Shift counts are bounded by the type so shifting does not depend on the target language's UB rules. Logical operators use and, or, and not so intentions are readable.
 
 **Syntax.** For u8, a variable shift count must be u3. A uN that is not a power of two only accepts literal counts within range. Mixing and/or requires parentheses.
 
@@ -509,7 +509,7 @@ src/main.gex:3:19: error[E0560]: break in nested loop requires a label
     hint: specify target loop label: 'break label;'
 ```
 
-**Under the hood.** C stores the range bounds and uses labels for nested flow. Checked values are stored before use on subsequent paths.
+**Under the hood.** Translated code stores the range bounds and uses labels for nested flow. Checked values are stored before use on subsequent paths.
 
 
 **Note.** An empty range does not run the body. Unbounded loops are tested with a timeout; a deliberate timeout is not treated as a normal program exit.
@@ -519,7 +519,7 @@ src/main.gex:3:19: error[E0560]: break in nested loop requires a label
 ## 10. Main, never, and panic
 
 
-panic stops immediately, without unwinding. The hosted shim and panic use _Exit so they do not trigger C flush/atexit.
+panic stops immediately, without unwinding. The hosted shim and panic use _Exit so they do not trigger the target runtime's flush/atexit.
 
 **Syntax.** panic is a statement with a u32 code. main must be `pub`, takes no parameters, and may return void, void ? E, or never.
 
@@ -618,7 +618,7 @@ src/main.gex:4:19: error[E0602]: fallible result of type 'u8 ? ArithE' cannot be
     hint: handle immediately with '?', '?(Surface)', or 'match'
 ```
 
-**Under the hood.** C uses a result struct containing the value, error tag, and is_err. Propagation becomes a flag check and early return.
+**Under the hood.** Translated code uses a result struct containing the value, error tag, and is_err. Propagation becomes a flag check and early return.
 
 
 **Note.** The example main uses std.IoE, so ArithE is handled with match. User-defined error sets and surface are not certified in v0.0.1.
@@ -628,7 +628,7 @@ src/main.gex:4:19: error[E0602]: fallible result of type 'u8 ? ArithE' cannot be
 ## 12. Standard output
 
 
-Standard output uses typed functions. Programs do not write C format strings. A write failure becomes std.IoE.WriteFailed.
+Standard output uses typed functions. Programs do not write target-language format strings. A write failure becomes std.IoE.WriteFailed.
 
 **Syntax.** std.print/std.eprint accept string literals; std.print_uint accepts u64, std.print_int accepts i64, std.print_bool accepts bool. Widen smaller integers explicitly.
 

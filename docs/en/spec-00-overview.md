@@ -6,7 +6,7 @@ What is not written here **does not exist** in v0.1. Ambiguities are not guessed
 ## Purpose and Domain
 
 Gear-X is a general-purpose low-level systems language with a with-no-magic rule: the cost and behavior of a program must be readable from
-the source. It is used wherever C, Zig, and Rust are used: firmware and bare-metal, kernels and OSes, servers and networking, CLI and tooling.
+the source. It is intended for firmware and bare-metal, kernels and OSes, servers and networking, CLI, and tooling.
 Hosted (with an OS) and bare-metal (without an OS) are both first-class targets; Linux x86_64 is only the first certification target, not a limit
 of the language. Gear-X is not a DSL and not a firmware-specific language. Memory is not managed by a built-in model: the programmer manages it
 through blueprints (arena, pool, region, or another strategy). The v0.1 specification covers only the business layer (`fn`); blueprints do not exist yet (`surface` is an ordinary item,
@@ -16,7 +16,7 @@ not part of a blueprint, §11.5). Rules that only make sense for one domain beco
 being written (§6, §7, §8, §11), and behavior does not depend on the build mode as long as the program does not exceed the environment's resources
 (for example, stack). The compiler can guarantee this because v0.1 **has no heap and no memory management**: all values live
 on the stack or in static storage, and `lend` is only a parameter access rule (§9), not ownership. Programmer-managed memory
-(blueprints) does not exist yet in v0.1; when it does, it is trusted, not proven by the compiler (two-tier guarantee, D-005). Gear-X does not promise memory safety like Rust and does not use an ownership checker as its memory model.
+(blueprints) does not exist yet in v0.1; when it does, it is trusted, not proven by the compiler (two-tier guarantee, D-005). Gear-X does not promise general memory safety and does not use an ownership checker as its memory model.
 
 Notation: `MUST` / `MUST NOT` = rules checked by the compiler. Every violation has an error code, and every error
 is reported exactly once (§16).

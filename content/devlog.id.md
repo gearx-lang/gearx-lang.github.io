@@ -17,7 +17,7 @@ Catatan perubahan bahasa dan compiler Gear-X dari waktu ke waktu.
 
 - Karakter arah teks mentah di string dan komentar kini ditolak dengan error `E0101`.
 - Indeks `u64` tidak pernah dianggap aman tanpa pengecekan, dan indeks non-literal dianggap bisa tumpang tindih dengan indeks lain.
-- Konfigurasi build diperketat: segmen `build.out` yang diawali `-` atau `@` ditolak, dan jalur berkas ke compiler C harus relatif atau absolut yang valid.
+- Konfigurasi build diperketat: segmen `build.out` yang diawali `-` atau `@` ditolak, dan jalur berkas ke compiler sistem harus relatif atau absolut yang valid.
 - Program yang dihentikan oleh sinyal kini melaporkan kode keluar 128 + nomor sinyal, bukan 255.
 
 ### 26 November 2026
@@ -53,7 +53,7 @@ Catatan perubahan bahasa dan compiler Gear-X dari waktu ke waktu.
 - Hint pada `E0105` tidak lagi mengarahkan pengguna ke `#[blueprint]`.
 - Binding dengan tipe yang salah pada `return error e;` dilaporkan sebagai `E0620`.
 - Varian sumber ganda pada `surface` dilaporkan sebagai `E0611`, `#[sail]` ditolak dengan `E0290`, dan `#!` hanya menghasilkan satu error.
-- Hint untuk error build `E0706` kini menyebut kemungkinan bug compiler atau batasan compiler C.
+- Hint untuk error build `E0706` kini menyebut kemungkinan bug compiler atau batasan compiler sistem.
 
 ### 21 November 2026
 

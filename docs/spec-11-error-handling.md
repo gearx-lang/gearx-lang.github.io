@@ -141,13 +141,13 @@ Set buatan user dicetak dengan nama modulnya, **juga untuk modul `main`**: `erro
 
 ## 11.7 Entry point hosted
 
-Program hosted dimulai dari `main` C yang dibuat compiler (*shim*). Shim mengerjakan ini, dan hanya ini:
+Program hosted dimulai dari `main` yang dibuat compiler (*shim*). Shim mengerjakan ini, dan hanya ini:
 
 1. `gx_rt_init()`.
 2. Memanggil `main` Gear-X.
 3. Mengakhiri proses dengan `_Exit(0)` kalau `main` selesai sukses, atau dengan `_Exit(1)` setelah mencetak
-   `error: <set>.<varian>` ke stderr kalau `main` mengembalikan error (§11.6). Shim tidak kembali dari `main` C
-   (kembali dari `main` C sama dengan `exit()`, yang menjalankan langkah penutupan library C).
+   `error: <set>.<varian>` ke stderr kalau `main` mengembalikan error (§11.6). Shim tidak kembali dari `main`
+   (kembali dari `main` sama dengan `exit()`, yang menjalankan langkah penutupan runtime).
 
 `panic` di mana pun mengakhiri proses seketika dengan kode 101 (§10.7). `main -> never` tidak pernah sampai ke langkah 3.
 
@@ -162,11 +162,11 @@ Tidak ada langkah lain. Shim dan runtime **MUST NOT**:
 
 - mendaftarkan fungsi `atexit` atau `at_quick_exit`;
 - mengalokasi heap;
-- membaca environment, argumen program (`main` C adalah `int main(void)`), atau stdin;
+- membaca environment, argumen program, atau stdin;
 - menulis lewat stream stdio (`printf`, `FILE`). Semua output lewat `write` langsung, jadi tidak ada buffer yang perlu
   di-flush;
-- memanggil `setlocale`. Locale tetap `"C"`, jadi format angka tidak bergantung pada lingkungan;
+- memanggil `setlocale`. Format angka tidak bergantung pada locale lingkungan;
 - mengubah disposisi sinyal selain yang ada di tabel.
 
-Inisialisasi library C sebelum `main` C (*crt0*) di luar kendali compiler. Entry bare-metal (vector reset, startup
+Inisialisasi runtime sebelum `main` (*crt0*) di luar kendali compiler. Entry bare-metal (vector reset, startup
 tanpa OS) bukan urusan shim; itu ditulis user di blueprint, di luar v0.1.

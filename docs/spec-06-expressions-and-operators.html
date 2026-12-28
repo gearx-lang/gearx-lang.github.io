@@ -29,6 +29,7 @@
       <div class="language-control" hidden></div>
     </div>
   </header>
+  <div class="site-notice" role="note"><svg class="site-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>THIS SITE IS AN EARLY PREVIEW OF GEAR-X LANG — THE COMPILER IS NOT PUBLISHED YET BECAUSE IT IS STILL IN EARLY DEVELOPMENT</span></div>
   <main class="site-main site-main--docs">
     <div class="docs-shell">
     <aside class="docs-sidebar">
@@ -331,7 +332,7 @@
 <li>The other operand in a binary operator whose type is already known, on either side: <code>x +% 1</code> and <code>1 +% x</code> with <code>x: u32</code> → <code>1: u32</code>; <code>0 == x</code> with <code>x: u16</code> → <code>0: u16</code>. If both operands are literals, there is no context (<code>E0403</code>). For shift, the left operand gets its type from the outer context, and the right operand from the table in §6.4. This rule applies to conversions on <strong>both sides</strong> of a binary operator, including comparisons: <code>wrap(x) == b</code> and <code>b == wrap(x)</code> are both valid if <code>b</code> has a clear type. If there is no context from either side: <code>E0403</code>.</li>
 <li>Field type in a struct literal, element type in an array literal, variant type in union construction.</li>
 </ol>
-<p>If there is no context: <code>E0403</code>. There is no default type like <code>i32</code> in C.</p>
+<p>If there is no context: <code>E0403</code>. There is no default type.</p>
 <p>Character literals are always <code>u8</code> (§2.5); a type from context means implicit conversion. <code>const c: u16 = widen('a');</code></p>
 <h2 id="6-9-precedence-high-low">6.9 Precedence (high → low)</h2>
 <div class="table-wrap"><table>
@@ -401,7 +402,7 @@
 </tbody>
 </table></div>
 <p>An important consequence: <code>?</code> binds tighter than binary operators. <code>a +? b?</code> means <code>a +? (b?)</code>, which is an error because <code>b</code> is not a result (<code>E0601</code>). <strong>Write <code>(a +? b)?</code>.</strong></p>
-<p><code>&amp;</code> binds tighter than comparison (like Go and Rust, unlike C): <code>x &amp; 1 == 1</code> means <code>(x &amp; 1) == 1</code>. The same applies to <code>^</code> and <code>|</code>.</p>
+<p><code>&amp;</code> binds tighter than comparison: <code>x &amp; 1 == 1</code> means <code>(x &amp; 1) == 1</code>. The same applies to <code>^</code> and <code>|</code>.</p>
 <p>Because <code>&amp;</code>, <code>^</code>, and <code>|</code> may not be mixed without parentheses (<code>E0523</code>, §6.4), levels 6, 7, and 8 only determine their relation to other operators (shift, arithmetic, comparison), not the relation among the three.</p>
 <h2 id="6-10-other-expressions">6.10 Other expressions</h2>
 <div class="table-wrap"><table>

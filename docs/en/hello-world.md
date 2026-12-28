@@ -57,7 +57,7 @@ Output:
 Hello, World!
 ```
 
-To build only the binary, use `rotor build .`. The compiled program is stored at `build/bin/hello`, while the translated C11 code can be viewed in `build/gen/`.
+To build only the binary, use `rotor build .`. The compiled program is stored at `build/bin/hello`, while the translated portable source code can be viewed in `build/gen/`.
 
 ## 5. Adding Files in `src/`
 

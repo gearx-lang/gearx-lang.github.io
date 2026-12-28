@@ -371,6 +371,31 @@
     render();
   }
 
+  function initStickyOffsets() {
+    function sync() {
+      var root = document.documentElement;
+      var header = document.querySelector(".site-header");
+      var notice = document.querySelector(".site-notice");
+      if (header) {
+        root.style.setProperty("--site-header-height", Math.round(header.getBoundingClientRect().height) + "px");
+      }
+      if (notice) {
+        root.style.setProperty("--site-notice-height", Math.round(notice.getBoundingClientRect().height) + "px");
+      }
+    }
+
+    sync();
+    window.addEventListener("resize", sync);
+    window.addEventListener("load", sync);
+    if (window.ResizeObserver) {
+      var observer = new ResizeObserver(sync);
+      var header = document.querySelector(".site-header");
+      var notice = document.querySelector(".site-notice");
+      if (header) observer.observe(header);
+      if (notice) observer.observe(notice);
+    }
+  }
+
   function initDocsScrollSpy() {
     var sidebar = document.querySelector(".site-main--docs .docs-sidebar");
     var article = document.querySelector(".site-main--docs .docs-article");
@@ -421,7 +446,8 @@
 
     function update() {
       var header = document.querySelector(".site-header");
-      var threshold = (header ? header.getBoundingClientRect().height : 0) + 24;
+      var notice = document.querySelector(".site-notice");
+      var threshold = (header ? header.getBoundingClientRect().height : 0) + (notice ? notice.getBoundingClientRect().height : 0) + 24;
       var active = null;
 
       for (var i = 0; i < entries.length; i++) {
@@ -464,6 +490,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    initStickyOffsets();
     initShowcase();
     initDocsScrollSpy();
     initArticleHighlighting();

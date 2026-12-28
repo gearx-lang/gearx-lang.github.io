@@ -12,6 +12,7 @@ const fs = require("fs");
 const path = require("path");
 const MarkdownIt = require("markdown-it");
 const SITE_LINKS = require("./site-links");
+const { renderSiteNotice } = require("./site-notice");
 
 const ROOT_DIR = __dirname;
 const DOCS_DIR = path.join(ROOT_DIR, "docs");
@@ -401,6 +402,7 @@ function wrapDocument({ title, prefix, activeNav, bodyHtml, lang = "en", mainCla
 </head>
 <body${mainClass ? ' class="docs-page"' : ""}>
   ${renderHeader(p, activeNav, lang)}
+  ${renderSiteNotice(lang)}
   <main class="site-main${mainClass ? ` ${mainClass}` : ""}">
     ${bodyHtml}
   </main>

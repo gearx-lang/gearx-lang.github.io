@@ -75,7 +75,7 @@ src/main.gex:2:24: error[E0307]: module "std" is used without 'use std;'
     hint: add 'use std;' at the top of the file
 ```
 
-**Di balik layar.** C membentuk shim main, memanggil fungsi Gear-X, lalu `_Exit(0)` pada sukses atau `_Exit(1)` pada error.
+**Di balik layar.** Kode hasil terjemahan membentuk shim main, memanggil fungsi Gear-X, lalu `_Exit(0)` pada sukses atau `_Exit(1)` pada error.
 
 
 **Catatan.** Lima key konfigurasi build/paket yang diwajibkan harus ada; `out` di contoh ini selalu `build`. Nomor version adalah metadata paket.
@@ -126,7 +126,7 @@ src/main.gex:3:23: error[E0101]: '_' in 1__0 does not stand alone between two di
     hint: write one '_' at a time, between two digits, as in 1_000 or 0xFFFF_FFFF
 ```
 
-**Di balik layar.** String C menyimpan byte dengan panjang eksplisit; byte NUL bukan penanda akhir output.
+**Di balik layar.** String pada kode hasil terjemahan menyimpan byte dengan panjang eksplisit; byte NUL bukan penanda akhir output.
 
 
 **Catatan.** Output di atas sengaja memuat dua karakter backslash dan n sebelum 65. File bukan UTF-8 masih diterima pada beberapa jalur: lihat QA-0.0.1-001; itu bug, bukan sintaks yang dibolehkan.
@@ -179,10 +179,10 @@ Pesan error compiler:
 src/main.gex:3:23: error[E0410]: literal value '128' does not fit in u7 (range [0, 127])
 ```
 
-**Di balik layar.** uN memakai wadah C yang sesuai dan pembatasan ke N bit pada operasi yang memerlukannya.
+**Di balik layar.** uN memakai wadah numerik yang sesuai dan pembatasan ke N bit pada operasi yang memerlukannya.
 
 
-**Catatan.** Nilai literal di luar rentang ditolak sebelum C dibangun. Pengujian numerik QA mencakup seluruh 68 tipe integer.
+**Catatan.** Nilai literal di luar rentang ditolak sebelum kode hasil terjemahan dibangun. Pengujian numerik QA mencakup seluruh 68 tipe integer.
 
 <a id="4-fungsi"></a>
 
@@ -228,7 +228,7 @@ src/main.gex:2:1: error[E0510]: function "value" must explicitly return a value 
     hint: add return statement before the end of the function body
 ```
 
-**Di balik layar.** Fungsi bernama di C diberi prefiks paket/modul; fungsi privat (tanpa `pub`) menjadi static.
+**Di balik layar.** Fungsi bernama di kode hasil terjemahan diberi prefiks paket/modul; fungsi privat (tanpa `pub`) menjadi static.
 
 
 **Catatan.** Rekursi v0.0.1 tidak disertifikasi. RFC-003 masih draft pada commit ini; tidak ada E0512 yang aktif.
@@ -278,10 +278,10 @@ Pesan error compiler:
 src/main.gex:3:26: error[E0502]: cannot assign to immutable 'const' binding "value"
 ```
 
-**Di balik layar.** Binding menjadi nilai lokal C; contoh ini tidak membutuhkan heap.
+**Di balik layar.** Binding menjadi nilai lokal pada kode hasil terjemahan; contoh ini tidak membutuhkan heap.
 
 
-**Catatan.** Inferensi tipe memerlukan konteks yang jelas. Literal integer tanpa konteks tidak otomatis menjadi int seperti C.
+**Catatan.** Inferensi tipe memerlukan konteks yang jelas. Literal integer tanpa konteks tidak memiliki tipe bawaan.
 
 <a id="6-operator"></a>
 
@@ -340,7 +340,7 @@ src/main.gex:3:25: error[E0102]: plain '+' operator is not allowed
     hint: use '+%', '+|', '+?', or '+~'
 ```
 
-**Di balik layar.** Wrap memakai aritmetika unsigned/mask; saturasi memakai helper pembatas; checked membawa tag error. Laporan QA menyertakan C dan assembly fungsi u32.
+**Di balik layar.** Wrap memakai aritmetika unsigned/mask; saturasi memakai helper pembatas; checked membawa tag error. Laporan QA menyertakan kode hasil terjemahan dan assembly fungsi u32.
 
 
 **Catatan.** Huruf O pada contoh dicetak helper explain untuk ArithE.Overflow. Itu pilihan program contoh, bukan format error otomatis runtime.
@@ -350,7 +350,7 @@ src/main.gex:3:25: error[E0102]: plain '+' operator is not allowed
 ## 7. Bitwise, logika, dan presedensi
 
 
-Jumlah shift dibatasi oleh tipe sehingga pergeseran tidak bergantung pada aturan UB C. Operator logika memakai and, or, dan not agar niat terbaca.
+Jumlah shift dibatasi oleh tipe sehingga pergeseran tidak bergantung pada aturan UB bahasa target. Operator logika memakai and, or, dan not agar niat terbaca.
 
 **Sintaks.** Untuk u8, jumlah shift variabel harus u3. uN yang bukan pangkat dua hanya menerima jumlah literal yang berada dalam rentang. Campuran and/or perlu tanda kurung.
 
@@ -509,7 +509,7 @@ src/main.gex:3:19: error[E0560]: break in nested loop requires a label
     hint: specify target loop label: 'break label;'
 ```
 
-**Di balik layar.** C menyimpan batas range dan menggunakan label untuk alur bersarang. Nilai checked disimpan sebelum digunakan di jalur berikutnya.
+**Di balik layar.** Kode hasil terjemahan menyimpan batas range dan menggunakan label untuk alur bersarang. Nilai checked disimpan sebelum digunakan di jalur berikutnya.
 
 
 **Catatan.** Range kosong tidak menjalankan body. Loop tidak berujung diuji dengan timeout; timeout yang disengaja tidak dianggap exit normal program.
@@ -519,7 +519,7 @@ src/main.gex:3:19: error[E0560]: break in nested loop requires a label
 ## 10. Main, never, dan panic
 
 
-panic berhenti segera, tanpa unwinding. Shim hosted dan panic memakai _Exit sehingga tidak memicu flush/atexit C.
+panic berhenti segera, tanpa unwinding. Shim hosted dan panic memakai _Exit sehingga tidak memicu flush/atexit bahasa target.
 
 **Sintaks.** panic adalah statement dengan kode u32. main wajib `pub`, tanpa parameter, dan boleh mengembalikan void, void ? E, atau never.
 
@@ -618,7 +618,7 @@ src/main.gex:4:19: error[E0602]: fallible result of type 'u8 ? ArithE' cannot be
     hint: handle immediately with '?', '?(Surface)', or 'match'
 ```
 
-**Di balik layar.** C memakai struct hasil berisi nilai, tag error, dan is_err. Propagasi menjadi pemeriksaan flag dan return awal.
+**Di balik layar.** Kode hasil terjemahan memakai struct hasil berisi nilai, tag error, dan is_err. Propagasi menjadi pemeriksaan flag dan return awal.
 
 
 **Catatan.** main contoh memakai std.IoE, sehingga ArithE ditangani dengan match. Error set buatan pengguna dan surface belum disertifikasi pada v0.0.1.
@@ -628,7 +628,7 @@ src/main.gex:4:19: error[E0602]: fallible result of type 'u8 ? ArithE' cannot be
 ## 12. Output standar
 
 
-Output standar memakai fungsi bertipe. Program tidak menulis format string C. Kegagalan write menjadi std.IoE.WriteFailed.
+Output standar memakai fungsi bertipe. Program tidak menulis format string bahasa target. Kegagalan write menjadi std.IoE.WriteFailed.
 
 **Sintaks.** std.print/std.eprint menerima string literal; std.print_uint menerima u64, std.print_int menerima i64, std.print_bool menerima bool. Perlebar integer lebih kecil secara eksplisit.
 

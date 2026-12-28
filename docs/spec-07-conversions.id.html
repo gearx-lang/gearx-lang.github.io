@@ -29,6 +29,7 @@
       <div class="language-control" hidden></div>
     </div>
   </header>
+  <div class="site-notice" role="note"><svg class="site-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>SITUS INI HANYA PREVIEW AWAL GEAR-X LANG — COMPILER BELUM DIPUBLIKASIKAN KARENA MASIH DALAM PENGEMBANGAN AWAL</span></div>
   <main class="site-main site-main--docs">
     <div class="docs-shell">
     <aside class="docs-sidebar">
@@ -165,7 +166,7 @@
 <p>Detail <code>wrap</code>:</p>
 <ul>
 <li><code>wrap(x)</code> = nilai <code>x</code> modulo 2^N dalam tipe tujuan (N = lebar tujuan, lebih kecil dari lebar sumber), dibaca sebagai tipe tujuan: <code>wrap(300: u16)</code> ke <code>u8</code> = 44; <code>wrap(-1: i16)</code> ke <code>u8</code> = 255. Artinya sejalan dengan operator <code>+%</code> <code>-%</code> <code>*%</code>.</li>
-<li>Hasil <code>wrap</code> identik dengan Rust <code>as</code> dan Zig <code>@truncate</code>, dan dengan C untuk tujuan tak bertanda. Untuk tujuan bertanda yang lebih sempit, C11 §6.3.1.3p3 menyebutnya implementation-defined; Gear-X menjamin hasilnya sama di semua compiler C.</li>
+<li>Hasil <code>wrap</code> mempertahankan pola bit modulo 2^N dan dibaca sebagai tipe tujuan. Untuk tipe tujuan bertanda yang lebih sempit, Gear-X menjamin hasilnya sama di semua compiler yang didukung.</li>
 <li><code>trunc</code> bukan fungsi konversi; nama itu dicadangkan (§5.1).</li>
 </ul>
 <p>Detail <code>narrow</code>:</p>

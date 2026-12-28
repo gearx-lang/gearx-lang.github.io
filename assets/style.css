@@ -89,6 +89,37 @@ a:hover {
   border-bottom: 1px solid var(--border-line);
 }
 
+.site-notice {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1.1rem;
+  background: #facc15;
+  color: #2b2100;
+  border-bottom: 1px solid #ca8a04;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.025em;
+  text-align: center;
+}
+
+.site-notice-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  display: block;
+}
+
+body.docs-page .site-notice {
+  top: var(--site-header-height, 80px);
+}
+
 .header-inner {
   max-width: none;
   margin: 0 auto;
@@ -518,7 +549,7 @@ body.docs-page .site-footer {
 
 .site-main--docs .docs-sidebar {
   position: fixed;
-  top: var(--site-header-height, 69px);
+  top: calc(var(--site-header-height, 80px) + var(--site-notice-height, 0px));
   left: 0;
   bottom: 0;
   width: var(--docs-sidebar-width, 280px);

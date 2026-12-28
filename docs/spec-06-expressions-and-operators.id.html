@@ -29,6 +29,7 @@
       <div class="language-control" hidden></div>
     </div>
   </header>
+  <div class="site-notice" role="note"><svg class="site-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>SITUS INI HANYA PREVIEW AWAL GEAR-X LANG — COMPILER BELUM DIPUBLIKASIKAN KARENA MASIH DALAM PENGEMBANGAN AWAL</span></div>
   <main class="site-main site-main--docs">
     <div class="docs-shell">
     <aside class="docs-sidebar">
@@ -331,7 +332,7 @@
 <li>Operand lain di operator biner yang tipenya sudah diketahui, di sisi mana pun: <code>x +% 1</code> dan <code>1 +% x</code> dengan <code>x: u32</code> → <code>1: u32</code>; <code>0 == x</code> dengan <code>x: u16</code> → <code>0: u16</code>. Kalau kedua operand literal, tidak ada konteks (<code>E0403</code>). Untuk shift, operand kiri mendapat tipe dari konteks luar, dan operand kanan dari tabel §6.4. Aturan ini berlaku untuk konversi di <strong>kedua sisi</strong> operator biner, termasuk perbandingan: <code>wrap(x) == b</code> dan <code>b == wrap(x)</code> sama-sama sah bila <code>b</code> bertipe jelas. Kalau tidak ada konteks dari sisi mana pun: <code>E0403</code>.</li>
 <li>Tipe field di struct literal, tipe elemen di array literal, tipe varian di konstruksi union.</li>
 </ol>
-<p>Kalau tidak ada konteks: <code>E0403</code>. Tidak ada tipe default seperti <code>i32</code> di C.</p>
+<p>Kalau tidak ada konteks: <code>E0403</code>. Tidak ada tipe default.</p>
 <p>Literal karakter selalu <code>u8</code> (§2.5); tipe dari konteks berarti konversi implisit. <code>const c: u16 = widen('a');</code></p>
 <h2 id="6-9-presedensi-tinggi-rendah">6.9 Presedensi (tinggi → rendah)</h2>
 <div class="table-wrap"><table>
@@ -401,7 +402,7 @@
 </tbody>
 </table></div>
 <p>Akibat penting: <code>?</code> mengikat lebih kuat dari operator biner. <code>a +? b?</code> berarti <code>a +? (b?)</code>, yang error karena <code>b</code> bukan hasil (<code>E0601</code>). <strong>Tulis <code>(a +? b)?</code>.</strong></p>
-<p><code>&amp;</code> lebih kuat dari perbandingan (seperti Go dan Rust, berbeda dari C): <code>x &amp; 1 == 1</code> berarti <code>(x &amp; 1) == 1</code>. Hal yang sama berlaku untuk <code>^</code> dan <code>|</code>.</p>
+<p><code>&amp;</code> lebih kuat dari perbandingan: <code>x &amp; 1 == 1</code> berarti <code>(x &amp; 1) == 1</code>. Hal yang sama berlaku untuk <code>^</code> dan <code>|</code>.</p>
 <p>Karena <code>&amp;</code>, <code>^</code>, dan <code>|</code> tidak boleh dicampur tanpa tanda kurung (<code>E0523</code>, §6.4), tingkat 6, 7, dan 8 hanya menentukan hubungan terhadap operator lain (shift, aritmetika, perbandingan), bukan hubungan di antara ketiganya.</p>
 <h2 id="6-10-ekspresi-lain">6.10 Ekspresi lain</h2>
 <div class="table-wrap"><table>

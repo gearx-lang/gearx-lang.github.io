@@ -29,6 +29,7 @@
       <div class="language-control" hidden></div>
     </div>
   </header>
+  <div class="site-notice" role="note"><svg class="site-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>SITUS INI HANYA PREVIEW AWAL GEAR-X LANG — COMPILER BELUM DIPUBLIKASIKAN KARENA MASIH DALAM PENGEMBANGAN AWAL</span></div>
   <main class="site-main site-main--docs">
     <div class="docs-shell">
     <aside class="docs-sidebar">
@@ -169,7 +170,7 @@ pub fn main() -&gt; void ? std.IoE {
 <pre><code class="language-text">src/main.gex:2:24: error[E0307]: module &quot;std&quot; is used without 'use std;'
     hint: add 'use std;' at the top of the file
 </code></pre>
-<p><strong>Di balik layar.</strong> C membentuk shim main, memanggil fungsi Gear-X, lalu <code>_Exit(0)</code> pada sukses atau <code>_Exit(1)</code> pada error.</p>
+<p><strong>Di balik layar.</strong> Kode hasil terjemahan membentuk shim main, memanggil fungsi Gear-X, lalu <code>_Exit(0)</code> pada sukses atau <code>_Exit(1)</code> pada error.</p>
 <p><strong>Catatan.</strong> Lima key konfigurasi build/paket yang diwajibkan harus ada; <code>out</code> di contoh ini selalu <code>build</code>. Nomor version adalah metadata paket.</p>
 <h2 id="2-leksikal">2. Leksikal dan literal</h2>
 <p>Identifier ASCII dan case-sensitive. File disimpan UTF-8 tanpa BOM; Unicode boleh berada di string dan komentar. Escape menyatakan byte secara eksplisit.</p>
@@ -197,7 +198,7 @@ pub fn main() -&gt; void {
 <pre><code class="language-text">src/main.gex:3:23: error[E0101]: '_' in 1__0 does not stand alone between two digits
     hint: write one '_' at a time, between two digits, as in 1_000 or 0xFFFF_FFFF
 </code></pre>
-<p><strong>Di balik layar.</strong> String C menyimpan byte dengan panjang eksplisit; byte NUL bukan penanda akhir output.</p>
+<p><strong>Di balik layar.</strong> String pada kode hasil terjemahan menyimpan byte dengan panjang eksplisit; byte NUL bukan penanda akhir output.</p>
 <p><strong>Catatan.</strong> Output di atas sengaja memuat dua karakter backslash dan n sebelum 65. File bukan UTF-8 masih diterima pada beberapa jalur: lihat QA-0.0.1-001; itu bug, bukan sintaks yang dibolehkan.</p>
 <p><a href="qa-0.0.1-001.id.html">Temuan UTF-8 QA-0.0.1-001</a>.</p>
 <h2 id="3-tipe">3. Tipe dan batas nilai</h2>
@@ -226,8 +227,8 @@ pub fn main() -&gt; void {
 <p>Pesan error compiler:</p>
 <pre><code class="language-text">src/main.gex:3:23: error[E0410]: literal value '128' does not fit in u7 (range [0, 127])
 </code></pre>
-<p><strong>Di balik layar.</strong> uN memakai wadah C yang sesuai dan pembatasan ke N bit pada operasi yang memerlukannya.</p>
-<p><strong>Catatan.</strong> Nilai literal di luar rentang ditolak sebelum C dibangun. Pengujian numerik QA mencakup seluruh 68 tipe integer.</p>
+<p><strong>Di balik layar.</strong> uN memakai wadah numerik yang sesuai dan pembatasan ke N bit pada operasi yang memerlukannya.</p>
+<p><strong>Catatan.</strong> Nilai literal di luar rentang ditolak sebelum kode hasil terjemahan dibangun. Pengujian numerik QA mencakup seluruh 68 tipe integer.</p>
 <h2 id="4-fungsi">4. Fungsi dan akhir body</h2>
 <p>Fungsi top-level bersifat privat secara default; tambahkan <code>pub</code> untuk membuatnya dapat dipakai dari modul lain. Fungsi bernilai harus mengembalikan nilai di semua jalur; void boleh mencapai akhir body sebagai sukses.</p>
 <p><strong>Sintaks.</strong> Parameter ditulis nama: T; hasil setelah -&gt;. Nilai dari pemanggilan fungsi tidak boleh dibuang tanpa aturan yang mengizinkannya.</p>
@@ -252,7 +253,7 @@ pub fn main() -&gt; void {
 <pre><code class="language-text">src/main.gex:2:1: error[E0510]: function &quot;value&quot; must explicitly return a value along all execution paths
     hint: add return statement before the end of the function body
 </code></pre>
-<p><strong>Di balik layar.</strong> Fungsi bernama di C diberi prefiks paket/modul; fungsi privat (tanpa <code>pub</code>) menjadi static.</p>
+<p><strong>Di balik layar.</strong> Fungsi bernama di kode hasil terjemahan diberi prefiks paket/modul; fungsi privat (tanpa <code>pub</code>) menjadi static.</p>
 <p><strong>Catatan.</strong> Rekursi v0.0.1 tidak disertifikasi. RFC-003 masih draft pada commit ini; tidak ada E0512 yang aktif.</p>
 <h2 id="5-binding">5. Binding dan nama</h2>
 <p>const tidak dapat ditugasi ulang; var dapat. Keduanya wajib diinisialisasi. Larangan shadowing mencegah nama berubah arti diam-diam.</p>
@@ -279,8 +280,8 @@ pub fn main() -&gt; void {
 <p>Pesan error compiler:</p>
 <pre><code class="language-text">src/main.gex:3:26: error[E0502]: cannot assign to immutable 'const' binding &quot;value&quot;
 </code></pre>
-<p><strong>Di balik layar.</strong> Binding menjadi nilai lokal C; contoh ini tidak membutuhkan heap.</p>
-<p><strong>Catatan.</strong> Inferensi tipe memerlukan konteks yang jelas. Literal integer tanpa konteks tidak otomatis menjadi int seperti C.</p>
+<p><strong>Di balik layar.</strong> Binding menjadi nilai lokal pada kode hasil terjemahan; contoh ini tidak membutuhkan heap.</p>
+<p><strong>Catatan.</strong> Inferensi tipe memerlukan konteks yang jelas. Literal integer tanpa konteks tidak memiliki tipe bawaan.</p>
 <h2 id="6-operator">6. Operator integer</h2>
 <p>Pilihan overflow wajib ditulis: % untuk wrap, | untuk saturasi, ? untuk error. Pilihan tersebut mengubah hasil dan biaya.</p>
 <p><strong>Sintaks.</strong> Untuk tambah, kurang, kali: +% / -% / *%, +| / -| / *|, +? / -? / *?. Bagi dan sisa memakai /? dan %?.</p>
@@ -318,10 +319,10 @@ pub fn main() -&gt; void {
 <pre><code class="language-text">src/main.gex:3:25: error[E0102]: plain '+' operator is not allowed
     hint: use '+%', '+|', '+?', or '+~'
 </code></pre>
-<p><strong>Di balik layar.</strong> Wrap memakai aritmetika unsigned/mask; saturasi memakai helper pembatas; checked membawa tag error. Laporan QA menyertakan C dan assembly fungsi u32.</p>
+<p><strong>Di balik layar.</strong> Wrap memakai aritmetika unsigned/mask; saturasi memakai helper pembatas; checked membawa tag error. Laporan QA menyertakan kode hasil terjemahan dan assembly fungsi u32.</p>
 <p><strong>Catatan.</strong> Huruf O pada contoh dicetak helper explain untuk ArithE.Overflow. Itu pilihan program contoh, bukan format error otomatis runtime.</p>
 <h2 id="7-shift-logika">7. Bitwise, logika, dan presedensi</h2>
-<p>Jumlah shift dibatasi oleh tipe sehingga pergeseran tidak bergantung pada aturan UB C. Operator logika memakai and, or, dan not agar niat terbaca.</p>
+<p>Jumlah shift dibatasi oleh tipe sehingga pergeseran tidak bergantung pada aturan UB bahasa target. Operator logika memakai and, or, dan not agar niat terbaca.</p>
 <p><strong>Sintaks.</strong> Untuk u8, jumlah shift variabel harus u3. uN yang bukan pangkat dua hanya menerima jumlah literal yang berada dalam rentang. Campuran and/or perlu tanda kurung.</p>
 <p><strong>Contoh.</strong></p>
 <pre><code class="language-gex">use std;
@@ -418,10 +419,10 @@ pub fn main() -&gt; void {
 <pre><code class="language-text">src/main.gex:3:19: error[E0560]: break in nested loop requires a label
     hint: specify target loop label: 'break label;'
 </code></pre>
-<p><strong>Di balik layar.</strong> C menyimpan batas range dan menggunakan label untuk alur bersarang. Nilai checked disimpan sebelum digunakan di jalur berikutnya.</p>
+<p><strong>Di balik layar.</strong> Kode hasil terjemahan menyimpan batas range dan menggunakan label untuk alur bersarang. Nilai checked disimpan sebelum digunakan di jalur berikutnya.</p>
 <p><strong>Catatan.</strong> Range kosong tidak menjalankan body. Loop tidak berujung diuji dengan timeout; timeout yang disengaja tidak dianggap exit normal program.</p>
 <h2 id="10-panic">10. Main, never, dan panic</h2>
-<p>panic berhenti segera, tanpa unwinding. Shim hosted dan panic memakai _Exit sehingga tidak memicu flush/atexit C.</p>
+<p>panic berhenti segera, tanpa unwinding. Shim hosted dan panic memakai _Exit sehingga tidak memicu flush/atexit bahasa target.</p>
 <p><strong>Sintaks.</strong> panic adalah statement dengan kode u32. main wajib <code>pub</code>, tanpa parameter, dan boleh mengembalikan void, void ? E, atau never.</p>
 <p><strong>Contoh.</strong></p>
 <pre><code class="language-gex">pub fn main() -&gt; never {
@@ -481,10 +482,10 @@ pub fn main() -&gt; void {
 <pre><code class="language-text">src/main.gex:4:19: error[E0602]: fallible result of type 'u8 ? ArithE' cannot be stored directly in a binding
     hint: handle immediately with '?', '?(Surface)', or 'match'
 </code></pre>
-<p><strong>Di balik layar.</strong> C memakai struct hasil berisi nilai, tag error, dan is_err. Propagasi menjadi pemeriksaan flag dan return awal.</p>
+<p><strong>Di balik layar.</strong> Kode hasil terjemahan memakai struct hasil berisi nilai, tag error, dan is_err. Propagasi menjadi pemeriksaan flag dan return awal.</p>
 <p><strong>Catatan.</strong> main contoh memakai std.IoE, sehingga ArithE ditangani dengan match. Error set buatan pengguna dan surface belum disertifikasi pada v0.0.1.</p>
 <h2 id="12-output">12. Output standar</h2>
-<p>Output standar memakai fungsi bertipe. Program tidak menulis format string C. Kegagalan write menjadi std.IoE.WriteFailed.</p>
+<p>Output standar memakai fungsi bertipe. Program tidak menulis format string bahasa target. Kegagalan write menjadi std.IoE.WriteFailed.</p>
 <p><strong>Sintaks.</strong> std.print/std.eprint menerima string literal; std.print_uint menerima u64, std.print_int menerima i64, std.print_bool menerima bool. Perlebar integer lebih kecil secara eksplisit.</p>
 <p><strong>Contoh.</strong></p>
 <pre><code class="language-gex">use std;

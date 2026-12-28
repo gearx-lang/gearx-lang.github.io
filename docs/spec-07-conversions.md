@@ -26,8 +26,8 @@ Detail `widen` (`E0450` kalau tidak sah):
 Detail `wrap`:
 
 - `wrap(x)` = nilai `x` modulo 2^N dalam tipe tujuan (N = lebar tujuan, lebih kecil dari lebar sumber), dibaca sebagai tipe tujuan: `wrap(300: u16)` ke `u8` = 44; `wrap(-1: i16)` ke `u8` = 255. Artinya sejalan dengan operator `+%` `-%` `*%`.
-- Hasil `wrap` identik dengan Rust `as` dan Zig `@truncate`, dan dengan C untuk tujuan tak bertanda. Untuk tujuan bertanda yang lebih sempit,
-  C11 §6.3.1.3p3 menyebutnya implementation-defined; Gear-X menjamin hasilnya sama di semua compiler C.
+- Hasil `wrap` mempertahankan pola bit modulo 2^N dan dibaca sebagai tipe tujuan. Untuk tipe tujuan bertanda yang lebih sempit,
+  Gear-X menjamin hasilnya sama di semua compiler yang didukung.
 - `trunc` bukan fungsi konversi; nama itu dicadangkan (§5.1).
 
 Detail `narrow`:

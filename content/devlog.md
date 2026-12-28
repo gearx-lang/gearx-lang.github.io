@@ -17,7 +17,7 @@ A record of changes to the Gear-X language and compiler over time.
 
 - Raw text direction characters in strings and comments are now rejected with `E0101`.
 - `u64` indices are never treated as safe without checks, and non-literal indices are considered able to overlap any other index.
-- Build configuration was hardened: `build.out` segments starting with `-` or `@` are rejected, and the file path passed to the C compiler must be a valid relative or absolute path.
+- Build configuration was hardened: `build.out` segments starting with `-` or `@` are rejected, and the file path passed to the system compiler must be a valid relative or absolute path.
 - Programs terminated by a signal now report exit code 128 + signal number instead of 255.
 
 ### November 26, 2026
@@ -53,7 +53,7 @@ A record of changes to the Gear-X language and compiler over time.
 - The hint on `E0105` no longer points users to `#[blueprint]`.
 - A binding of the wrong type in `return error e;` is reported as `E0620`.
 - Duplicate source variants in `surface` are reported as `E0611`, `#[sail]` is rejected with `E0290`, and `#!` produces only one error.
-- The hint for build error `E0706` now mentions a possible compiler bug or C compiler limitation.
+- The hint for build error `E0706` now mentions a possible compiler bug or system compiler limitation.
 
 ### November 21, 2026
 

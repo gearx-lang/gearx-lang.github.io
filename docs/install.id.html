@@ -29,6 +29,7 @@
       <div class="language-control" hidden></div>
     </div>
   </header>
+  <div class="site-notice" role="note"><svg class="site-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>SITUS INI HANYA PREVIEW AWAL GEAR-X LANG — COMPILER BELUM DIPUBLIKASIKAN KARENA MASIH DALAM PENGEMBANGAN AWAL</span></div>
   <main class="site-main site-main--docs">
     <div class="docs-shell">
     <aside class="docs-sidebar">
@@ -117,12 +118,12 @@
     <article class="docs-article">
       <div class="md-body">
         <h1 id="instalasi-gear-x">Instalasi Gear-X</h1>
-<p>Compiler Gear-X bernama <code>rotor</code>. Compiler ini menerjemahkan kode sumber <code>.gex</code> menjadi C11, lalu memanggil compiler C di sistem Anda untuk menghasilkan program biner.</p>
+<p>Compiler Gear-X bernama <code>rotor</code>. Compiler ini menerjemahkan kode sumber <code>.gex</code> menjadi kode sumber portabel, lalu memanggil compiler sistem di sistem Anda untuk menghasilkan program biner.</p>
 <h2 id="1-kebutuhan-sistem">1. Kebutuhan Sistem</h2>
 <ul>
 <li><strong>Sistem Operasi:</strong> Linux (<code>x86_64</code>) adalah target utama saat ini. Windows melalui WSL2 hanya jalan pintas; build native Windows belum tercakup.</li>
-<li><strong>Compiler C:</strong> GCC (minimal versi 9) atau Clang (minimal versi 10).</li>
-<li><strong>Go:</strong> Minimal versi 1.22 (lihat <code>go.mod</code>).</li>
+<li><strong>Compiler sistem:</strong> GCC (minimal versi 9) atau Clang (minimal versi 10).</li>
+<li><strong>Toolchain build:</strong> Minimal versi 1.22 (lihat <code>go.mod</code>).</li>
 <li><strong>Perkakas build:</strong> <code>git</code> dan <code>make</code>.</li>
 </ul>
 <blockquote class="warning-callout" data-footer="Jangan gunakan di produksi">
@@ -130,7 +131,7 @@
 </blockquote>
 <p class="warning-help">Menemukan masalah? <a href="https://github.com/gearx-lang/gearx">Bantu kami di GitHub</a>.</p>
 <h2 id="2-membangun-rotor-dari-source">2. Membangun <code>rotor</code> dari Source</h2>
-<p><code>rotor</code> ditulis dalam Go. Target <code>build</code> pada Makefile menjalankan <code>go build -o bin/rotor ./cmd/rotor</code>.</p>
+<p>Target <code>build</code> pada Makefile membangun <code>rotor</code> dari source proyek.</p>
 <pre><code class="language-bash">git clone https://example.org/gearx.git
 cd gearx
 make build
@@ -145,7 +146,7 @@ make build
 <pre><code class="language-bash">make test
 make check
 </code></pre>
-<p><code>make check</code> menjalankan pemeriksaan hiddenchars, <code>gofmt</code>, <code>go vet</code>, lalu seluruh test. Makefile tidak menyediakan target <code>install</code>; jalankan <code>./bin/rotor</code> langsung atau salin binary ke direktori yang ada di <code>PATH</code>, misalnya:</p>
+<p><code>make check</code> menjalankan pemeriksaan hiddenchars, pemeriksaan format, analisis statis, lalu seluruh test. Makefile tidak menyediakan target <code>install</code>; jalankan <code>./bin/rotor</code> langsung atau salin binary ke direktori yang ada di <code>PATH</code>, misalnya:</p>
 <pre><code class="language-bash">sudo install -m 755 bin/rotor /usr/local/bin/rotor
 </code></pre>
 <h2 id="3-membuat-proyek-pertama">3. Membuat Proyek Pertama</h2>
@@ -180,7 +181,7 @@ pub fn main() -&gt; void ? std.IoE {
 <p>Output:</p>
 <pre><code class="language-text">let's build and soar 🚀
 </code></pre>
-<p>Hasil kompilasi disimpan di dalam folder <code>build/bin/hello</code>, sedangkan kode C11 hasil terjemahannya dapat dilihat di <code>build/gen/</code>.</p>
+<p>Hasil kompilasi disimpan di dalam folder <code>build/bin/hello</code>, sedangkan kode sumber portabel hasil terjemahannya dapat dilihat di <code>build/gen/</code>.</p>
 
       </div>
     </article>

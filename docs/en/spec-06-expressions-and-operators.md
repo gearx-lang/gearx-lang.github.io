@@ -124,7 +124,7 @@ with no hint.
    `b == wrap(x)` are both valid if `b` has a clear type. If there is no context from either side: `E0403`.
 5. Field type in a struct literal, element type in an array literal, variant type in union construction.
 
-If there is no context: `E0403`. There is no default type like `i32` in C.
+If there is no context: `E0403`. There is no default type.
 
 Character literals are always `u8` (§2.5); a type from context means implicit conversion. `const c: u16 = widen('a');`
 
@@ -147,7 +147,7 @@ Character literals are always `u8` (§2.5); a type from context means implicit c
 An important consequence: `?` binds tighter than binary operators. `a +? b?` means `a +? (b?)`, which is an error
 because `b` is not a result (`E0601`). **Write `(a +? b)?`.**
 
-`&` binds tighter than comparison (like Go and Rust, unlike C): `x & 1 == 1` means `(x & 1) == 1`. The same applies to `^`
+`&` binds tighter than comparison: `x & 1 == 1` means `(x & 1) == 1`. The same applies to `^`
 and `|`.
 
 Because `&`, `^`, and `|` may not be mixed without parentheses (`E0523`, §6.4), levels 6, 7, and 8 only determine their relation to

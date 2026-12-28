@@ -29,6 +29,7 @@
       <div class="language-control" hidden></div>
     </div>
   </header>
+  <div class="site-notice" role="note"><svg class="site-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>THIS SITE IS AN EARLY PREVIEW OF GEAR-X LANG — THE COMPILER IS NOT PUBLISHED YET BECAUSE IT IS STILL IN EARLY DEVELOPMENT</span></div>
   <main class="site-main site-main--docs">
     <div class="docs-shell">
     <aside class="docs-sidebar">
@@ -117,12 +118,12 @@
     <article class="docs-article">
       <div class="md-body">
         <h1 id="installing-gear-x">Installing Gear-X</h1>
-<p>The Gear-X compiler is called <code>rotor</code>. It translates <code>.gex</code> source code into C11, then invokes the C compiler on your system to produce a binary program.</p>
+<p>The Gear-X compiler is called <code>rotor</code>. It translates <code>.gex</code> source code into portable source code, then invokes the system compiler to produce a binary program.</p>
 <h2 id="1-system-requirements">1. System Requirements</h2>
 <ul>
 <li><strong>Operating System:</strong> Linux (<code>x86_64</code>) is the current primary target. Windows through WSL2 is only a workaround; native Windows builds are not covered yet.</li>
-<li><strong>C Compiler:</strong> GCC (version 9 minimum) or Clang (version 10 minimum).</li>
-<li><strong>Go:</strong> Version 1.22 minimum (see <code>go.mod</code>).</li>
+<li><strong>System compiler:</strong> GCC (version 9 minimum) or Clang (version 10 minimum).</li>
+<li><strong>Build toolchain:</strong> Version 1.22 minimum (see <code>go.mod</code>).</li>
 <li><strong>Build tools:</strong> <code>git</code> and <code>make</code>.</li>
 </ul>
 <blockquote class="warning-callout" data-footer="Do not use in production">
@@ -130,7 +131,7 @@
 </blockquote>
 <p class="warning-help">Find an issue? <a href="https://github.com/gearx-lang/gearx">Help us on GitHub</a>.</p>
 <h2 id="2-building-rotor-from-source">2. Building <code>rotor</code> from Source</h2>
-<p><code>rotor</code> is written in Go. The Makefile's <code>build</code> target runs <code>go build -o bin/rotor ./cmd/rotor</code>.</p>
+<p>The Makefile's <code>build</code> target builds <code>rotor</code> from the project source.</p>
 <pre><code class="language-bash">git clone https://example.org/gearx.git
 cd gearx
 make build
@@ -145,7 +146,7 @@ make build
 <pre><code class="language-bash">make test
 make check
 </code></pre>
-<p><code>make check</code> runs the hidden-character check, <code>gofmt</code>, <code>go vet</code>, and the full test suite. The Makefile has no <code>install</code> target; run <code>./bin/rotor</code> directly or copy the binary into a directory on <code>PATH</code>, for example:</p>
+<p><code>make check</code> runs the hidden-character check, formatting checks, static analysis, and the full test suite. The Makefile has no <code>install</code> target; run <code>./bin/rotor</code> directly or copy the binary into a directory on <code>PATH</code>, for example:</p>
 <pre><code class="language-bash">sudo install -m 755 bin/rotor /usr/local/bin/rotor
 </code></pre>
 <h2 id="3-creating-your-first-project">3. Creating Your First Project</h2>
@@ -180,7 +181,7 @@ pub fn main() -&gt; void ? std.IoE {
 <p>Output:</p>
 <pre><code class="language-text">let's build and soar 🚀
 </code></pre>
-<p>The compiled output is stored in <code>build/bin/hello</code>, while the translated C11 code can be viewed in <code>build/gen/</code>.</p>
+<p>The compiled output is stored in <code>build/bin/hello</code>, while the translated portable source code can be viewed in <code>build/gen/</code>.</p>
 
       </div>
     </article>

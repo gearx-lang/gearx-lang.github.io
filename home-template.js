@@ -1,5 +1,6 @@
 const messages = require("./assets/home-content");
 const examples = require("./assets/home-examples");
+const { renderSiteNotice } = require("./site-notice");
 const escape = value => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function renderHome(language = "en") {
@@ -36,6 +37,7 @@ function renderHome(language = "en") {
       <noscript><p><a href="index.html" lang="en">English</a> | <a href="index.id.html" lang="id">Bahasa Indonesia</a></p></noscript>
     </div>
   </header>
+  ${renderSiteNotice(language)}
   <main class="site-main" id="main">
     <section class="hero-grid">
       <div class="hero-left">

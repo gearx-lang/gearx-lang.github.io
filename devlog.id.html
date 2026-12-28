@@ -29,6 +29,7 @@
       <div class="language-control" hidden></div>
     </div>
   </header>
+  <div class="site-notice" role="note"><svg class="site-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>SITUS INI HANYA PREVIEW AWAL GEAR-X LANG — COMPILER BELUM DIPUBLIKASIKAN KARENA MASIH DALAM PENGEMBANGAN AWAL</span></div>
   <main class="site-main site-main--docs">
     <div class="docs-shell">
     <aside class="docs-sidebar">
@@ -55,7 +56,7 @@
 <ul>
 <li>Karakter arah teks mentah di string dan komentar kini ditolak dengan error <code>E0101</code>.</li>
 <li>Indeks <code>u64</code> tidak pernah dianggap aman tanpa pengecekan, dan indeks non-literal dianggap bisa tumpang tindih dengan indeks lain.</li>
-<li>Konfigurasi build diperketat: segmen <code>build.out</code> yang diawali <code>-</code> atau <code>@</code> ditolak, dan jalur berkas ke compiler C harus relatif atau absolut yang valid.</li>
+<li>Konfigurasi build diperketat: segmen <code>build.out</code> yang diawali <code>-</code> atau <code>@</code> ditolak, dan jalur berkas ke compiler sistem harus relatif atau absolut yang valid.</li>
 <li>Program yang dihentikan oleh sinyal kini melaporkan kode keluar 128 + nomor sinyal, bukan 255.</li>
 </ul>
 <h3 id="26-november-2026">26 November 2026</h3>
@@ -91,7 +92,7 @@
 <li>Hint pada <code>E0105</code> tidak lagi mengarahkan pengguna ke <code>#[blueprint]</code>.</li>
 <li>Binding dengan tipe yang salah pada <code>return error e;</code> dilaporkan sebagai <code>E0620</code>.</li>
 <li>Varian sumber ganda pada <code>surface</code> dilaporkan sebagai <code>E0611</code>, <code>#[sail]</code> ditolak dengan <code>E0290</code>, dan <code>#!</code> hanya menghasilkan satu error.</li>
-<li>Hint untuk error build <code>E0706</code> kini menyebut kemungkinan bug compiler atau batasan compiler C.</li>
+<li>Hint untuk error build <code>E0706</code> kini menyebut kemungkinan bug compiler atau batasan compiler sistem.</li>
 </ul>
 <h3 id="21-november-2026">21 November 2026</h3>
 <ul>

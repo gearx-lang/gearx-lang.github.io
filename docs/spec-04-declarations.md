@@ -97,7 +97,7 @@ pub type Cmd union {
   - tipe varian **MUST NOT** `[]T` (`E0530`);
   - union `pub` **MUST NOT** punya varian bertipe privat (`E0312`, aturan A3 RFC-006);
   - varian bernama `ok` atau `err` = `E0423` dengan hint `ok/err are reserved for result patterns; choose another variant name`.
-- Nama varian `PascalCase` menurut konvensi, tidak dipaksa (sama dengan enum); nama varian tidak terkena larangan nama bawaan (§5.1), kecuali `ok` dan `err` (di atas). Tidak ada larangan tambahan karena nama C: cgen menjaga nama C tidak bentrok, jadi varian bernama `tag`, `payload`, `Tag`, `None`, `p_Set`, dan `Set` boleh ada dalam satu union.
+- Nama varian `PascalCase` menurut konvensi, tidak dipaksa (sama dengan enum); nama varian tidak terkena larangan nama bawaan (§5.1), kecuali `ok` dan `err` (di atas). Tidak ada larangan tambahan karena nama keluaran: backend menjaga nama keluaran tidak bentrok, jadi varian bernama `tag`, `payload`, `Tag`, `None`, `p_Set`, dan `Set` boleh ada dalam satu union.
 - **Konstruksi:** `Cmd.Set(x)`, `Cmd.Target(2500)`; varian `void`: `Cmd.Status` tanpa kurung. Dari modul lain: `m.Cmd.Set(x)`, `m.Cmd.Status`, hanya untuk union `pub` (union privat modul lain = `E0305`).
   - Argumen **MUST** bertipe persis tipe varian; tidak ada konversi implisit (`E0412`; literal yang tidak muat = `E0410`).
   - Jumlah argumen **MUST** sesuai varian (`E0412`, sama dengan panggilan fungsi yang jumlah argumennya salah): varian berdata tanpa argumen (`Cmd.Set`), varian `void` dengan argumen (`Cmd.Status(1)`), atau lebih dari satu argumen (`Cmd.Set(1, 2)`). Pesannya memakai satu pola, `variant Set of union Cmd ...`.
