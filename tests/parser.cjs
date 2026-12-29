@@ -95,6 +95,13 @@ test("tables keep the responsive wrapper", () => {
   assert.match(html, /<td>y<\/td>/);
 });
 
+test("tables merge grouped rows with blank first cells", () => {
+  const html = renderMarkdown("| OS | Arch |\n|---|---|\n| Linux | x86_64 |\n| | ARM |", true, "en");
+  assert.match(html, /<tbody>/);
+  assert.match(html, /<td rowspan="2">Linux<\/td>/);
+  assert.match(html, /<tr>\n<td>ARM<\/td>/);
+});
+
 test("fenced code keeps its language class and escapes content", () => {
   const html = renderMarkdown('```gex\nstd.print("hi");\n```', true, "en");
   assert.match(html, /<pre><code class="language-gex">/);

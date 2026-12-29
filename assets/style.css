@@ -944,6 +944,17 @@ body.docs-page .site-footer {
   color: var(--text-soft);
 }
 
+#current-version-0-0-3 + .table-wrap th:first-child,
+#current-version-0-0-3 + .table-wrap td[rowspan],
+#current-version-0-0-3 + .table-wrap tbody tr:last-child td:first-child,
+#versi-saat-ini-0-0-3 + .table-wrap th:first-child,
+#versi-saat-ini-0-0-3 + .table-wrap td[rowspan],
+#versi-saat-ini-0-0-3 + .table-wrap tbody tr:last-child td:first-child {
+  min-width: 11rem;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
 .blank-canvas {
   min-height: 55vh;
 }

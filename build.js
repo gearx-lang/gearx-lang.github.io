@@ -135,6 +135,39 @@ markdown.renderer.rules.softbreak = () => " ";
 markdown.renderer.rules.table_open = () => '<div class="table-wrap"><table>\n';
 markdown.renderer.rules.table_close = () => "</table></div>\n";
 
+function applyTableRowspans(html) {
+  return html.replace(/<tbody>([\s\S]*?)<\/tbody>/g, (match, body) => {
+    const segments = body.split(/(?=<tr>)/);
+    const spans = new Map();
+    let group = -1;
+
+    for (let i = 0; i < segments.length; i += 1) {
+      const segment = segments[i];
+      if (!segment.startsWith("<tr>")) continue;
+      const cell = segment.match(/^<tr>\s*<td[^>]*>([\s\S]*?)<\/td>/);
+      if (!cell) continue;
+
+      if (cell[1].trim() !== "") {
+        group = i;
+        continue;
+      }
+      if (group === -1) continue;
+
+      segments[i] = segment.replace(/^<tr>\s*<td[^>]*>[\s\S]*?<\/td>/, "<tr>");
+      spans.set(group, (spans.get(group) || 1) + 1);
+    }
+
+    for (const [index, span] of spans) {
+      segments[index] = segments[index].replace(
+        /^<tr>(\s*)<td/,
+        `<tr>$1<td rowspan="${span}"`
+      );
+    }
+
+    return `<tbody>${segments.join("")}</tbody>`;
+  });
+}
+
 markdown.core.ruler.after("inline", "callouts", (state) => {
   const tokens = state.tokens;
   const warningMarker = /^\[!WARNING\]\s*/;
@@ -276,7 +309,7 @@ function renderMarkdown(mdText, isInsideDocsDir, lang) {
   };
   const tokens = markdown.parse(prepared.text, env);
   insertAnchorTokens(tokens, prepared.inlineAnchors);
-  return markdown.renderer.render(tokens, markdown.options, env);
+  return applyTableRowspans(markdown.renderer.render(tokens, markdown.options, env));
 }
 
 function extractTitle(mdText, fallbackSlug) {

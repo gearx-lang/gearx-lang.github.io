@@ -130,6 +130,59 @@
 <p><strong>Honest note:</strong> Development and builds currently focus on Linux <code>x86_64</code> first because Gear-X is still experimental. Other platforms and architectures, including Windows (with or without WSL2), are not yet tested or guaranteed and may break without notice.</p>
 </blockquote>
 <p class="warning-help">Find an issue? <a href="https://github.com/gearx-lang/gearx">Help us on GitHub</a>.</p>
+<h2 id="current-version-0-0-3">Current Version (0.0.3)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">OS</th>
+<th>Architecture</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td rowspan="2" style="text-align:center"><strong>Linux</strong></td>
+<td><code>x86_64</code></td>
+<td>✅ Live</td>
+</tr>
+<tr>
+<td>ARM</td>
+<td>🚧 Work in progress</td>
+</tr>
+<tr>
+<td rowspan="2" style="text-align:center"><strong>Windows</strong></td>
+<td><code>x86_64</code></td>
+<td>⚠️ Unstable, but can run</td>
+</tr>
+<tr>
+<td>ARM</td>
+<td>❌ Do not use</td>
+</tr>
+<tr>
+<td rowspan="2" style="text-align:center"><strong>BSD</strong></td>
+<td><code>x86_64</code></td>
+<td>❌ Do not use</td>
+</tr>
+<tr>
+<td>ARM</td>
+<td>❌ Do not use</td>
+</tr>
+<tr>
+<td rowspan="2" style="text-align:center"><strong>macOS</strong></td>
+<td><code>x86_64</code></td>
+<td>❌ Do not use</td>
+</tr>
+<tr>
+<td>ARM</td>
+<td>❌ Do not use</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>No OS (bare-metal)</strong></td>
+<td>—</td>
+<td>⏳ In progress</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="2-building-rotor-from-source">2. Building <code>rotor</code> from Source</h2>
 <p>The Makefile's <code>build</code> target builds <code>rotor</code> from the project source.</p>
 <pre><code class="language-bash">git clone https://example.org/gearx.git
@@ -140,7 +193,7 @@ make build
 <pre><code class="language-bash">./bin/rotor --version
 </code></pre>
 <p>Output:</p>
-<pre><code class="language-text">rotor 0.0.2
+<pre><code class="language-text">rotor 0.0.3
 </code></pre>
 <p>Optionally, run the tests or the project's full checks:</p>
 <pre><code class="language-bash">make test

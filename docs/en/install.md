@@ -14,6 +14,20 @@ The Gear-X compiler is called `rotor`. It translates `.gex` source code into por
 
 [!HELP] Find an issue? [Help us on GitHub](gearx://github).
 
+## Current Version (0.0.3)
+
+| OS | Architecture | Status |
+|:---:|---|---|
+| **Linux** | `x86_64` | ✅ Live |
+| | ARM | 🚧 Work in progress |
+| **Windows** | `x86_64` | ⚠️ Unstable, but can run |
+| | ARM | ❌ Do not use |
+| **BSD** | `x86_64` | ❌ Do not use |
+| | ARM | ❌ Do not use |
+| **macOS** | `x86_64` | ❌ Do not use |
+| | ARM | ❌ Do not use |
+| **No OS (bare-metal)** | — | ⏳ In progress |
+
 ## 2. Building `rotor` from Source
 
 The Makefile's `build` target builds `rotor` from the project source.
@@ -33,7 +47,7 @@ This produces the binary at `bin/rotor` (on native Windows: `bin/rotor.exe`). Ch
 Output:
 
 ```text
-rotor 0.0.2
+rotor 0.0.3
 ```
 
 Optionally, run the tests or the project's full checks:

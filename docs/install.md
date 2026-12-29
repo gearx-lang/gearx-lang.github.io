@@ -14,6 +14,20 @@ Compiler Gear-X bernama `rotor`. Compiler ini menerjemahkan kode sumber `.gex` m
 
 [!HELP] Menemukan masalah? [Bantu kami di GitHub](gearx://github).
 
+## Versi Saat Ini (0.0.3)
+
+| OS | Arsitektur | Status |
+|:---:|---|---|
+| **Linux** | `x86_64` | ✅ Live |
+| | ARM | 🚧 Sedang dikerjakan |
+| **Windows** | `x86_64` | ⚠️ Tidak stabil, tetapi bisa berjalan |
+| | ARM | ❌ Jangan digunakan |
+| **BSD** | `x86_64` | ❌ Jangan digunakan |
+| | ARM | ❌ Jangan digunakan |
+| **macOS** | `x86_64` | ❌ Jangan digunakan |
+| | ARM | ❌ Jangan digunakan |
+| **Tanpa OS (bare-metal)** | — | ⏳ Sedang dikerjakan |
+
 ## 2. Membangun `rotor` dari Source
 
 Target `build` pada Makefile membangun `rotor` dari source proyek.
@@ -33,7 +47,7 @@ Perintah tersebut menghasilkan binary di `bin/rotor` (di Windows native: `bin/ro
 Output:
 
 ```text
-rotor 0.0.2
+rotor 0.0.3
 ```
 
 Opsional, jalankan test atau pemeriksaan lengkap proyek:

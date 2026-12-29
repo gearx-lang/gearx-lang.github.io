@@ -130,6 +130,59 @@
 <p><strong>Catatan jujur:</strong> Pengembangan dan build saat ini masih difokuskan untuk Linux <code>x86_64</code> terlebih dahulu karena Gear-X masih eksperimental. Platform dan arsitektur lain, termasuk Windows (dengan atau tanpa WSL2), belum teruji atau terjamin dan bisa rusak tanpa pemberitahuan.</p>
 </blockquote>
 <p class="warning-help">Menemukan masalah? <a href="https://github.com/gearx-lang/gearx">Bantu kami di GitHub</a>.</p>
+<h2 id="versi-saat-ini-0-0-3">Versi Saat Ini (0.0.3)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">OS</th>
+<th>Arsitektur</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td rowspan="2" style="text-align:center"><strong>Linux</strong></td>
+<td><code>x86_64</code></td>
+<td>✅ Live</td>
+</tr>
+<tr>
+<td>ARM</td>
+<td>🚧 Sedang dikerjakan</td>
+</tr>
+<tr>
+<td rowspan="2" style="text-align:center"><strong>Windows</strong></td>
+<td><code>x86_64</code></td>
+<td>⚠️ Tidak stabil, tetapi bisa berjalan</td>
+</tr>
+<tr>
+<td>ARM</td>
+<td>❌ Jangan digunakan</td>
+</tr>
+<tr>
+<td rowspan="2" style="text-align:center"><strong>BSD</strong></td>
+<td><code>x86_64</code></td>
+<td>❌ Jangan digunakan</td>
+</tr>
+<tr>
+<td>ARM</td>
+<td>❌ Jangan digunakan</td>
+</tr>
+<tr>
+<td rowspan="2" style="text-align:center"><strong>macOS</strong></td>
+<td><code>x86_64</code></td>
+<td>❌ Jangan digunakan</td>
+</tr>
+<tr>
+<td>ARM</td>
+<td>❌ Jangan digunakan</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>Tanpa OS (bare-metal)</strong></td>
+<td>—</td>
+<td>⏳ Sedang dikerjakan</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="2-membangun-rotor-dari-source">2. Membangun <code>rotor</code> dari Source</h2>
 <p>Target <code>build</code> pada Makefile membangun <code>rotor</code> dari source proyek.</p>
 <pre><code class="language-bash">git clone https://example.org/gearx.git
@@ -140,7 +193,7 @@ make build
 <pre><code class="language-bash">./bin/rotor --version
 </code></pre>
 <p>Output:</p>
-<pre><code class="language-text">rotor 0.0.2
+<pre><code class="language-text">rotor 0.0.3
 </code></pre>
 <p>Opsional, jalankan test atau pemeriksaan lengkap proyek:</p>
 <pre><code class="language-bash">make test
