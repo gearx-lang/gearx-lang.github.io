@@ -55,6 +55,8 @@
       diveContributeTitle: "Kontribusi untuk Gear-X",
       diveContributeBody: "Gear-X terbuka untuk semua komunitas. Setiap kontribusi Anda sangat kami hargai. Mari bersama-sama menjadikan Gear-X lebih baik.",
       diveContributeAction: "Kontribusi sekarang",
+      social: "Sosial",
+      github: "GitHub",
       footer: "Bahasa pemrograman Gear-X"
     },
     en: {
@@ -111,6 +113,8 @@
       diveContributeTitle: "Contribute to Gear-X",
       diveContributeBody: "Gear-X welcomes every community. We appreciate every contribution you make. Join us in making Gear-X better together.",
       diveContributeAction: "Contribute now",
+      social: "Social",
+      github: "GitHub",
       footer: "Gear-X programming language"
     }
   };

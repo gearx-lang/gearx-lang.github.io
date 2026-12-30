@@ -74,3 +74,71 @@ a:focus-visible, button:focus-visible, select:focus-visible {
   .hero-brand-lockup { gap: .75rem; }
   .hero-brand-logo { width: 56px; height: 56px; }
 }
+
+/* Homepage footer: larger, pure black, with a Social section. */
+.site-footer--home {
+  background-color: #000;
+  padding: clamp(3rem, 6vw, 5rem) 1.5rem;
+}
+.site-footer--home .footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  font-size: .95rem;
+  line-height: 1.6;
+}
+.site-footer--home .footer-brand {
+  gap: .85rem;
+  color: #fff;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.site-footer--home .footer-logo-img { width: 36px; height: 36px; }
+.site-footer--home .footer-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: .7rem 2rem;
+  justify-content: start;
+}
+.site-footer--home .footer-links a {
+  color: rgba(255, 255, 255, .72);
+  font-size: .95rem;
+}
+.site-footer--home .footer-links a:hover { color: #fff; }
+.site-footer--home .footer-rss-icon { width: 1rem; height: 1rem; }
+.site-footer--home .footer-social { justify-self: end; }
+.site-footer--home .footer-social-title {
+  margin-bottom: .85rem;
+  color: rgba(255, 255, 255, .5);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.site-footer--home .footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: #fff;
+  font-size: .95rem;
+  font-weight: 500;
+}
+.site-footer--home .footer-social-link:hover { text-decoration: underline; text-underline-offset: .2em; }
+.site-footer--home .footer-social-icon { width: 1.2rem; height: 1.2rem; flex: none; }
+@media (max-width: 900px) {
+  .site-footer--home .footer-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem;
+  }
+  .site-footer--home .footer-links { grid-column: 1 / -1; grid-row: 2; }
+  .site-footer--home .footer-social { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 560px) {
+  .site-footer--home { padding: 2.5rem 1.5rem; }
+  .site-footer--home .footer-inner { grid-template-columns: 1fr; gap: 1.75rem; }
+  .site-footer--home .footer-links { grid-column: auto; grid-row: auto; }
+  .site-footer--home .footer-social { grid-column: auto; grid-row: auto; justify-self: start; }
+}

@@ -1,5 +1,6 @@
 const messages = require("./assets/home-content");
 const examples = require("./assets/home-examples");
+const SITE_LINKS = require("./site-links");
 const { renderSiteNotice } = require("./site-notice");
 const escape = value => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -100,9 +101,16 @@ function renderHome(language = "en") {
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="footer-inner">
+  <footer class="site-footer site-footer--home"><div class="footer-inner">
     <div class="footer-brand">${image("gearx-logo-white", "logoAlt", "footer-logo-img")}${text("footer")}</div>
     <div class="footer-links">${nav(["install", "docs", "support", "community", "blog"])}<a class="footer-rss" href="feed${suffix}.xml" type="application/rss+xml" title="${language === "id" ? "Feed RSS DevLog" : "RSS feed for DevLog"}"><svg class="footer-rss-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>RSS</a></div>
+    <section class="footer-social" aria-labelledby="footer-social-title">
+      <h2 class="footer-social-title" id="footer-social-title">${text("social")}</h2>
+      <a class="footer-social-link" href="${escape(SITE_LINKS.github)}" target="_blank" rel="noopener noreferrer">
+        <svg class="footer-social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
+        <span data-i18n="github">${escape(dictionary.github)}</span>
+      </a>
+    </section>
   </div></footer>
   <script src="assets/highlight.js"></script>
   <script src="assets/home-content.js"></script>
